@@ -1,0 +1,48 @@
+{
+  "_description": "Functional power inputs. Height and mass are imported from reviewed clinical forms. Supply measured chair_height_m or reviewed chair_height_video geometry; never assume a standard chair height. Per-subject settings and clips/trials override defaults. See README.rst.",
+  "defaults": {
+    "sts_protocol": {
+      "reviewed": true,
+      "fastest": true,
+      "arm_assistance": false,
+      "source": "User confirmed fastest-possible sit-to-stand repetitions without arm assistance, 2026-10-20."
+    }
+  },
+  "Sub003": {
+    "chair_height_video": {
+      "reviewed": true,
+      "same_depth_approximation": true,
+      "standing_height_px": 757,
+      "seat_to_floor_px": 196,
+      "standing_head_top_xy_px": [
+        1096,
+        49
+      ],
+      "standing_floor_xy_px": [
+        1119,
+        806
+      ],
+      "chair_seat_xy_px": [
+        1255,
+        581
+      ],
+      "chair_floor_xy_px": [
+        1255,
+        777
+      ],
+      "up_direction_image": [
+        0,
+        -1
+      ],
+      "source_video": "/mnt/TeamShare/Data_Masterfile/H20-00572_All-Dressed/Zahra-Thesis-Data/fall_datasets/preprocessed/Sub003/ch1/Sit_to_Stand.mp4",
+      "source_video_sha256": "cc8ebf5115c0314770b18f0eccbeabde1a5b55220dce60c3776e14f5685a8588",
+      "frame_time_s": 2.64,
+      "frame_size_px": [
+        2688,
+        1520
+      ],
+      "sensitivity_fraction": 0.15,
+      "notes": "Manual approximate pixel selections from an upright standing frame with the seat/front chair leg visible. High oblique camera; body and chair depth are only approximately matched. The 15% sensitivity is an analyst-selected scenario, not measured accuracy. Applies to this subject recording only."
+    }
+  }
+}

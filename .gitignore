@@ -1,0 +1,29 @@
+# Local environments and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+
+# Restricted inputs and generated artifacts
+/data/
+/work/
+**/dependencies/vendor/
+**/results/
+!/results/
+!/results/**
+*.log
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.mp4
+*.mov
+*.dav

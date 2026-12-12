@@ -1,0 +1,123 @@
+{
+  "dataset": "FallStudy15",
+  "gravity_m_s2": [
+    0.0,
+    -9.81,
+    0.0
+  ],
+  "default_acc_noise_std_m_s2": 0.0,
+  "default_gyro_noise_std_rad_s": 0.0,
+  "sensors": [
+    {
+      "name": "6306",
+      "segment_start_joint": "Left_hip",
+      "segment_end_joint": "Left_knee",
+      "segment_fraction": 0.5,
+      "orientation_joint": "Left_hip"
+    },
+    {
+      "name": "6307",
+      "segment_start_joint": "Right_hip",
+      "segment_end_joint": "Right_knee",
+      "segment_fraction": 0.5,
+      "orientation_joint": "Right_hip"
+    },
+    {
+      "name": "6360",
+      "attach_joint": "Spine1",
+      "offset_m": [
+        0.0,
+        0.0,
+        -0.08
+      ]
+    },
+    {
+      "name": "7445",
+      "segment_start_joint": "Right_elbow",
+      "segment_end_joint": "Right_wrist",
+      "segment_fraction": 1.0,
+      "orientation_joint": "Right_elbow"
+    },
+    {
+      "name": "7449",
+      "segment_start_joint": "Left_elbow",
+      "segment_end_joint": "Left_wrist",
+      "segment_fraction": 1.0,
+      "orientation_joint": "Left_elbow"
+    },
+    {
+      "name": "7450",
+      "segment_start_joint": "Left_knee",
+      "segment_end_joint": "Left_ankle",
+      "segment_fraction": 0.65,
+      "orientation_joint": "Left_knee"
+    },
+    {
+      "name": "7452",
+      "segment_start_joint": "Right_ankle",
+      "segment_end_joint": "Right_foot",
+      "segment_fraction": 0.5,
+      "orientation_joint": "Right_ankle"
+    },
+    {
+      "name": "7457",
+      "segment_start_joint": "Left_shoulder",
+      "segment_end_joint": "Left_elbow",
+      "segment_fraction": 0.5,
+      "orientation_joint": "Left_shoulder"
+    },
+    {
+      "name": "7461",
+      "segment_start_joint": "Right_shoulder",
+      "segment_end_joint": "Right_elbow",
+      "segment_fraction": 0.5,
+      "orientation_joint": "Right_shoulder"
+    },
+    {
+      "name": "7464",
+      "segment_start_joint": "Right_knee",
+      "segment_end_joint": "Right_ankle",
+      "segment_fraction": 0.65,
+      "orientation_joint": "Right_knee"
+    },
+    {
+      "name": "7467",
+      "segment_start_joint": "Right_elbow",
+      "segment_end_joint": "Right_wrist",
+      "segment_fraction": 0.9,
+      "orientation_joint": "Right_elbow"
+    },
+    {
+      "name": "7468",
+      "segment_start_joint": "Left_elbow",
+      "segment_end_joint": "Left_wrist",
+      "segment_fraction": 0.9,
+      "orientation_joint": "Left_elbow"
+    },
+    {
+      "name": "7469",
+      "segment_start_joint": "Left_ankle",
+      "segment_end_joint": "Left_foot",
+      "segment_fraction": 0.5,
+      "orientation_joint": "Left_ankle"
+    },
+    {
+      "name": "7490",
+      "attach_joint": "Spine3",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "name": "7507",
+      "attach_joint": "Head",
+      "offset_m": [
+        0.0,
+        0.08,
+        0.08
+      ]
+    }
+  ]
+}
