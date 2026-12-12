@@ -21,8 +21,8 @@ from shared.inputs import PARTS, RUN, STORAGE, catalog, torso_size
 from shared.scoreboard import shared_validity
 from shared.tracking import centers, seed
 from tracker_benchmark.tracker_pilot import cotracker, deltas, load_model, upstream
-from walking.tracking import SIZE, crop_geometry, estimate
-from walking.walking import accelerations, observations, sensor_parts, view_geometry, walking_basis
+from walking_reconstruction.tracking import SIZE, crop_geometry, estimate
+from walking_reconstruction.walking import accelerations, observations, sensor_parts, view_geometry, walking_basis
 from multisite_tracking.experiment import OUT, TRACKERS, WALK
 from multisite_tracking.tracking import lk
 from simulate_track_imu import variant

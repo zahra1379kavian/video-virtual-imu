@@ -12,7 +12,7 @@ from simulate_track_imu import gravity, moving_values, sos_low, variant
 from shared.background import view_data
 from shared.evaluation import band, load_paired_clip
 from shared.inputs import RUN, landmarks
-from walking.walking import on_clock, view_geometry, walking_basis
+from walking_reconstruction.walking import on_clock, view_geometry, walking_basis
 from turns_and_chair_rises.tracking import OUT
 from preprocessing.imu.movement_phase.algorithms import extract
 

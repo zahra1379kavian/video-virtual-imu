@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fusion_workflow import *
 from motion import POSE_2D, POSE_3D
 from shared.inputs import landmarks
-from walking.walking import view_geometry
+from walking_reconstruction.walking import view_geometry
 from scipy.ndimage import gaussian_filter1d
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation

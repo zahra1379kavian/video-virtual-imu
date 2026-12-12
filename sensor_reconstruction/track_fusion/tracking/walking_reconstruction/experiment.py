@@ -22,7 +22,7 @@ from shared.background import view_data
 from shared.evaluation import CLIP_KEYS, FEATURE_KEYS, GRAVITY, agreement, band, extract_features, feature_agreement, feature_rows, load_pair, load_paired_clip, longest, rms, signal_scores, summarize_signals
 from shared.inputs import RUN, catalog
 from shared.scoreboard import shared_validity
-from walking.walking import TRACKERS, accelerations, foot_landings, match, observations, sensor_parts, view_geometry, walking_basis
+from walking_reconstruction.walking import TRACKERS, accelerations, foot_landings, match, observations, sensor_parts, view_geometry, walking_basis
 
 OUT = TRACKING_CACHE / 'stage_3/results'
 LEVELS = (.2, .5, .8)

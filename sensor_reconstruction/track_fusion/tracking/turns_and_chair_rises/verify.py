@@ -11,7 +11,7 @@ from motion import FEET, THIGHS, TRUNK
 from simulate_track_imu import gravity
 from shared.evaluation import CLIP_KEYS, FEATURE_KEYS, agreement, load_paired_clip
 from shared.inputs import PARTS, RUN, catalog
-from walking.walking import walking_basis
+from walking_reconstruction.walking import walking_basis
 from turns_and_chair_rises.reconstruct import CHAIR, TURN
 from turns_and_chair_rises.tracking import OUT, TASKS
 

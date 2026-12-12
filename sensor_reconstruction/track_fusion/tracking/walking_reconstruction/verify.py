@@ -9,7 +9,7 @@ import pandas as pd
 
 from shared.evaluation import CLIP_KEYS, FEATURE_KEYS, load_paired_clip
 from shared.inputs import PARTS, RUN, catalog
-from walking.experiment import OUT
+from walking_reconstruction.experiment import OUT
 
 
 def verify():

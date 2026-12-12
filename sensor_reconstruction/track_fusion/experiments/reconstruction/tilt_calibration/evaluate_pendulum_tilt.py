@@ -23,7 +23,7 @@ from functools import lru_cache
 from collections import defaultdict
 from motion import TRUNK, THIGHS
 from simulate_track_imu import gravity
-from walking.walking import walking_basis, sensor_parts, accelerations
+from walking_reconstruction.walking import walking_basis, sensor_parts, accelerations
 from turns_and_chair_rises.experiment import prepared
 from turns_and_chair_rises.reconstruct import fuse_posture, moving_swaps
 

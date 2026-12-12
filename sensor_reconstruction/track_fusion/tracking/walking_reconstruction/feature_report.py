@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 
 from shared.evaluation import FEATURE_KEYS, agreement, icc
-from walking.experiment import OUT
+from walking_reconstruction.experiment import OUT
 
 
 def paired_results(features):

@@ -18,7 +18,7 @@ from simulate_track_imu import export_file, gravity, variant
 from shared.evaluation import CLIP_KEYS, FEATURE_KEYS, GRAVITY, band, extract_features, feature_agreement, feature_rows, load_pair, longest, summarize_signals, signal_scores
 from shared.inputs import RUN, catalog
 from shared.scoreboard import shared_validity
-from walking.walking import walking_basis
+from walking_reconstruction.walking import walking_basis
 from turns_and_chair_rises.reconstruct import CHAIR, TURN, TUG, TRACKERS, chair_swaps, moving_swaps, phase_components, prepare, slow_sources
 from turns_and_chair_rises.tracking import OUT, TASKS
 

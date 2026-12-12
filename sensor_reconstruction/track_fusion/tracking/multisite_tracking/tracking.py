@@ -15,7 +15,7 @@ from motion import FEET, INDEX
 from shared.inputs import PARTS, RUN, STORAGE, torso_size
 from shared.tracking import centers, seed
 from tracker_benchmark.tracker_pilot import cotracker, deltas, load_model, upstream
-from walking.tracking import CHUNK, SIZE, estimate
+from walking_reconstruction.tracking import CHUNK, SIZE, estimate
 
 OUT = TRACKING_CACHE / 'stage_9/results'
 TRACKERS = ['lk','cotracker','alltracker']

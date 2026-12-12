@@ -15,7 +15,7 @@ from simulate_track_imu import gravity
 from shared.background import view_data
 from shared.evaluation import GRAVITY, band
 from shared.inputs import RUN
-from walking.walking import on_clock
+from walking_reconstruction.walking import on_clock
 from camera_geometry.geometry import transform
 
 # (cutoff Hz, relative camera precision, fraction blended into the accepted sensor)

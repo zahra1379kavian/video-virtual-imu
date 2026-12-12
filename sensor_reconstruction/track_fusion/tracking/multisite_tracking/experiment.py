@@ -19,7 +19,7 @@ from simulate_track_imu import export_file
 from shared.background import view_data
 from shared.evaluation import band, load_pair, load_paired_clip, longest, rms
 from shared.inputs import HERE, PARTS, RUN, catalog
-from walking.walking import accelerations, sensor_parts, walking_basis
+from walking_reconstruction.walking import accelerations, sensor_parts, walking_basis
 from turns_and_chair_rises.experiment import prepared
 from turns_and_chair_rises.reconstruct import chair_swaps, moving_swaps
 from multisite_tracking.tracking import OUT, SITES, TRACKERS

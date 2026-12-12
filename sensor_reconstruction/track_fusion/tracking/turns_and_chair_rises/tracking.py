@@ -14,7 +14,7 @@ import torch
 
 from motion import INDEX, THIGHS, TRUNK
 from shared.inputs import PARTS, RUN, STORAGE, landmarks, torso_size
-from walking.tracking import CHUNK, SIZE, cotracker, estimate, load_model, upstream
+from walking_reconstruction.tracking import CHUNK, SIZE, cotracker, estimate, load_model, upstream
 
 OUT = TRACKING_CACHE / 'stage_4_5/results'
 TASKS = ['sit_to_stand', 'turn_360', 'tug']

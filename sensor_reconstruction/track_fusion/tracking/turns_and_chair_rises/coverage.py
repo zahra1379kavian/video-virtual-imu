@@ -5,7 +5,7 @@ import pandas as pd
 
 from shared.evaluation import load_trial
 from shared.inputs import RUN, catalog, pose
-from walking.walking import on_clock
+from walking_reconstruction.walking import on_clock
 from turns_and_chair_rises.tracking import OUT
 from preprocessing.imu.movement_phase.algorithms import extract
 

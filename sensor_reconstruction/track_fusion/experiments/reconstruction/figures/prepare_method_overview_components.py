@@ -141,7 +141,7 @@ def build():
     from motion import integrated, INDEX
     from shared.inputs import PARTS, torso_size
     from shared.tracking import centers
-    from walking.walking import view_geometry
+    from walking_reconstruction.walking import view_geometry
 
     assert m.PATHS == PATHS and m.SIGNALS == SIGNALS
 
