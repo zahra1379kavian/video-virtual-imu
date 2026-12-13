@@ -1,0 +1,21 @@
+signal,bin,"Left the 3D body, it helped","Left the 3D body, it was worse","Kept the 3D body, another was better","Kept the 3D body, it was best"
+Accelerometer,<1,73.7,26.3,0.0,0.0
+Accelerometer,1–2,78.7,21.3,0.0,0.0
+Accelerometer,2–4,76.1,23.9,0.0,0.0
+Accelerometer,4–8,70.1,29.9,0.0,0.0
+Accelerometer,8–16,7.1,17.9,60.7,14.3
+Accelerometer,16–32,0.8,4.2,72.5,22.5
+Accelerometer,32–64,0.0,0.0,54.0,46.0
+Accelerometer,64–128,0.0,0.0,58.6,41.4
+Accelerometer,128–256,0.0,0.0,48.7,51.3
+Accelerometer,>256,0.0,0.0,46.4,53.6
+Gyroscope,<1,69.8,30.2,0.0,0.0
+Gyroscope,1–2,74.3,25.3,0.4,0.0
+Gyroscope,2–4,61.7,31.1,6.7,0.6
+Gyroscope,4–8,22.1,26.0,37.7,14.3
+Gyroscope,8–16,7.1,19.6,57.1,16.1
+Gyroscope,16–32,4.2,4.2,69.2,22.5
+Gyroscope,32–64,0.4,0.0,49.4,50.2
+Gyroscope,64–128,0.0,0.0,44.9,55.1
+Gyroscope,128–256,0.0,0.0,30.4,69.6
+Gyroscope,>256,0.0,0.0,26.2,73.8

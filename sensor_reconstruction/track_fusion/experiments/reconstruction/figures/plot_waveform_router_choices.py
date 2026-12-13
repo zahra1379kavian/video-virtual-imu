@@ -19,18 +19,13 @@ Panels
                     (another method had a lower error / body motion alone had the lowest). Top: range holding the middle 95 % of each task's choices.
 One choice = one signal type at one sensor in one clip. Evaluation people only (each routed by a model that never saw them).
 
-Run from method1_fixed/:  ../../../../.venv/bin/python -B main_figures/plot_waveform_router_choices.py
-Output: main_figures/paper_router_choices/ (figS_router_choices.png/.pdf + the numbers as CSV).
+Writes figS_router_choices.png/.pdf and aggregate CSVs to waveform_router_choices
+under the configured figure output directory.
 """
 
-from study_paths import FIGURE_OUTPUT
-
-from study_paths import FIGURE_OUTPUT
-
-from study_paths import PAPER_OUTPUT
+from study_paths import FIGURE_OUTPUT, PAPER_OUTPUT
 
 import pickle
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -39,7 +34,6 @@ from matplotlib.patches import Patch
 
 from feature_families import PLOT_STYLE
 
-HERE = Path(__file__).resolve().parent
 RUN = PAPER_OUTPUT
 OUT = FIGURE_OUTPUT / "waveform_router_choices"
 plt.rcParams.update(PLOT_STYLE)
@@ -314,7 +308,7 @@ def draw(S, c):
         handlelength=1.6,
         labelspacing=0.3,
     )
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(OUT / f"figS_router_choices.{ext}")
     plt.close(fig)
@@ -359,4 +353,4 @@ print(
     .assign(n=table.sum(1))
     .to_string()
 )
-print("saved", OUT.relative_to(HERE), flush=True)
+print("saved", OUT, flush=True)
