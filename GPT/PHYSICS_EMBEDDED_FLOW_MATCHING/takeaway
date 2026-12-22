@@ -1,0 +1,7 @@
+Keep the current router for measuring how much people sway. For sway frequency, test adding horizontal acceleration from tracked lower-back motion to the gravity estimate from tilt.
+
+Across 64 quiet-standing clips from 32 held-out participants, this simple correction reduced mean absolute frequency error by 21.3%, from 0.1913 to 0.1506 Hz. It helped 31 of 32 people, though agreement across individuals remained weak. Used for the whole waveform, it increased sway magnitude error from 0.0353 to 0.0442 m/s².
+
+We adapted Physics-Embedded Flow Matching (PEFM) to check each predicted correction against the physics of leaning. Adding this check to ordinary flow matching reduced fixed-axis waveform error by 7.1%, but the model underestimated sway magnitude. A one-pass network using the same physics check had lower waveform error than 50-step PEFM.
+
+Reversing the tilt sign alone explained about 83% of PEFM’s fixed-axis improvement over the router. The project report had already identified this sign issue. The smoke test does not justify adopting the full flow model. Pipeline defaults remain unchanged.

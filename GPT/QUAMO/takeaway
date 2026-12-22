@@ -1,0 +1,5 @@
+Keep the current pipeline. It already uses quaternions. A simple filter gave lower lumbar gyroscope error than the QuaMo-inspired controller on all four moving tasks and nearly identical error during standing.
+
+The offline controller smoothed away real sway. Across 32 participants, mean sway frequency error rose from 0.191 to 0.222 Hz. Peak turning speed estimates improved slightly, but the evidence was inconclusive.
+
+We tested a fixed-gain adaptation of QuaMo’s equations. We did not run the authors’ trained model.

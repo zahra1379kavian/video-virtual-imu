@@ -1,0 +1,10 @@
+Hand kinematics and virtual IMUs — takeaways
+
+For walking speed, raise the virtual foot’s stillness cutoff from 20°/s to 60°/s. Keep worn IMUs at 20°/s. Keep the acceleration tolerance at 1.5 m/s² and minimum duration at 60 ms for both.
+
+- All five training folds selected 60°/s for stride detection. Matched strides rose from 681 to 1,394. Unmatched virtual strides also rose from 260 to 597. Relaxing the acceleration tolerance added little.
+- On 663 strides matched by both settings, mean absolute speed error fell from 0.174 to 0.153 m/s. Stride length error barely changed. Agreement across participants improved on the left but remained uncertain on the right.
+- KIPS helped identify missed periods of foot stillness. Adding joint derivatives and four-phase filtering showed no consistent advantage over simpler methods.
+- Keep the existing contact detector. The GRU increased step-time error from 24.8 to 30.9 ms. Using it only to fill gaps barely improved contact detection.
+
+The study compared 792 walking clips from 35 people against worn-IMU estimates. Ground contact was not independently measured. Pipeline defaults remain unchanged.

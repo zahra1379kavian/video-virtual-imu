@@ -1,0 +1,5 @@
+Keep AllTracker and calibrated tilt for measuring how much people sway. For estimating how fast they sway, adding horizontal acceleration from the tracked lower-back motion looks promising.
+
+On 32 evaluation participants, a spline inspired by Trace Anything reduced mean sway frequency error by 39% versus sign-corrected calibrated tilt (0.191 to 0.117 Hz). It improved estimates for 27 people, but sway magnitude error rose from 0.035 to 0.045 m/s².
+
+A simple filter with numerical derivatives matched the spline. The improvement appears to come from including translational acceleration. We tested the paper’s trajectory idea using existing tracks and did not run its neural network.
