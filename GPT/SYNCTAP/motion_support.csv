@@ -1,0 +1,5 @@
+task,pairs,velocity,epi_init,sampson
+sit_to_stand,13,13,12,13
+tug,24,17,24,24
+turn_360,10,8,10,10
+walk,17,12,17,17

@@ -1,0 +1,6 @@
+method,clips,people,median_abs_ms
+epi_init,30,16,15.878534206688087
+quiet_epi_init,4,4,22.39785874436776
+quiet_sampson,4,4,48.93159731115911
+sampson,30,16,11.930249448649256
+velocity,28,15,14.650330495335457

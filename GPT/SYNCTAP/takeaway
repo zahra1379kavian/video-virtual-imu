@@ -1,0 +1,13 @@
+Keep the current IMU pipeline. SyncTAP's camera timing idea is useful for
+checking whether views agree during fast movement.
+
+I adapted the paper's EpiInit calculation to existing body landmarks. Fitting
+on the first half of a walk reduced disagreement on unseen heel and toe
+observations by 8.85% in the second half. Reversing the shift made it worse.
+
+This did not improve the virtual IMUs. Across 186 walking clips, acceleration
+RMSE in the track correction branch went from 6.42 to 6.44 m/s². The body
+estimate already chosen by the router scored 3.73 m/s². On 69 standing clips,
+transferring the timing correction changed lumbar RMSE by only −0.02%.
+
+I tested the timing method without the learned SyncTAP network.
