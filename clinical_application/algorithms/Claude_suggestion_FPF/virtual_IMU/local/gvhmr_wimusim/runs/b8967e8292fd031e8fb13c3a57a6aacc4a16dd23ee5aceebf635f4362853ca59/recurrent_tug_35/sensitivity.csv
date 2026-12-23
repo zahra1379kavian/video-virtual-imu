@@ -1,0 +1,10 @@
+label,analysis,task,modality,arm,auc_C_0.01,auc_C_100
+recurrent,paired,tug,combined,embedding,0.528,0.312
+recurrent,paired,tug,combined,embedding+features,0.44,0.296
+recurrent,paired,tug,combined,features,0.404,0.376
+recurrent,paired,tug,imu,embedding,0.608,0.396
+recurrent,paired,tug,imu,embedding+features,0.52,0.376
+recurrent,paired,tug,imu,features,0.308,0.416
+recurrent,paired,tug,video,embedding,0.368,0.388
+recurrent,paired,tug,video,embedding+features,0.408,0.288
+recurrent,paired,tug,video,features,0.472,0.368

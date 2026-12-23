@@ -1,0 +1,10 @@
+label,analysis,task,modality,arm,auc_C_0.01,auc_C_100
+prior2,paired,tug,combined,embedding,0.7043010752688172,0.489247311827957
+prior2,paired,tug,combined,embedding+features,0.6075268817204301,0.3655913978494624
+prior2,paired,tug,combined,features,0.521505376344086,0.3548387096774194
+prior2,paired,tug,imu,embedding,0.7688172043010753,0.6182795698924731
+prior2,paired,tug,imu,embedding+features,0.6989247311827957,0.45161290322580644
+prior2,paired,tug,imu,features,0.5591397849462365,0.41935483870967744
+prior2,paired,tug,video,embedding,0.3225806451612903,0.510752688172043
+prior2,paired,tug,video,embedding+features,0.3387096774193548,0.34408602150537637
+prior2,paired,tug,video,features,0.3655913978494624,0.3548387096774194

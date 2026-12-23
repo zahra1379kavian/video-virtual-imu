@@ -1,0 +1,101 @@
+{
+  "created_utc": "2026-12-22T20:56:41.452880+00:00",
+  "elapsed_s": 193.21788332611322,
+  "subjects": [
+    "Sub001",
+    "Sub002",
+    "Sub003",
+    "Sub004",
+    "Sub005",
+    "Sub006",
+    "Sub007",
+    "Sub008",
+    "Sub009",
+    "Sub010",
+    "Sub011",
+    "Sub012",
+    "Sub013",
+    "Sub014",
+    "Sub015",
+    "Sub016",
+    "Sub017",
+    "Sub018",
+    "Sub019",
+    "Sub020",
+    "Sub021",
+    "Sub022",
+    "Sub023",
+    "Sub024",
+    "Sub025",
+    "Sub026",
+    "Sub028",
+    "Sub029",
+    "Sub030",
+    "Sub031",
+    "Sub032",
+    "Sub033",
+    "Sub034",
+    "Sub035",
+    "Sub036",
+    "Sub037",
+    "Sub038",
+    "Sub039",
+    "Sub040",
+    "Sub041"
+  ],
+  "checkpoint": "/Data/zkavian/unimts_task_probe/checkpoint/UniMTS.pth",
+  "checkpoint_sha256": "a9858c0084d936655240407e30ff9db9adeded6a67dc5650e3f667578e93b220",
+  "code_sha256": {
+    "embed.py": "026b6c7eeda224675741ddf47dc63bf2a1266fe616dca625e16ec9481b1f3a4e",
+    "signals.py": "5a904c5f42788649181a933f3dfe5424452c637ff744bc112dd365e8087db14d",
+    "encoder.py": "cae8b6a1df5541fdf0fc78ce845dbd25d4379470d9ae6d43a9f6b1767a3a6e12",
+    "third_party/unimts_model.py": "3a389e01deac50628939c78165ed3b8939e66b87a5d0a5baf67e0ac4f6ec7554"
+  },
+  "fall_labels_read": false,
+  "encoder_weights_changed": false,
+  "model_hz": 20,
+  "window_samples": 200,
+  "site_to_joint": {
+    "Lumbar": 9,
+    "Sternum": 11,
+    "Forehead": 13,
+    "Left Upper Leg": 1,
+    "Right Upper Leg": 5,
+    "Left Foot": 3,
+    "Right Foot": 7,
+    "Left Upper Arm": 15,
+    "Right Upper Arm": 19,
+    "Left Wrist": 17,
+    "Right Wrist": 21
+  },
+  "files": {
+    "embeddings_imu_core4.csv": {
+      "sha256": "aaa4bce32e458e985397cca568657268dc23e1a04ebe56f7e7fcee5a0624292b",
+      "rows": 238,
+      "participants": 40,
+      "by_task": {
+        "sit_to_stand": 40,
+        "sway_eyes_closed": 40,
+        "sway_eyes_open": 38,
+        "tug": 40,
+        "turn_360": 40,
+        "walking": 40
+      }
+    },
+    "embeddings_imu_lumbar.csv": {
+      "sha256": "0396ff2f8d9f393099776b27cba59c8a3d9c108c469da6e354f26be97bbc2c43",
+      "rows": 238,
+      "participants": 40,
+      "by_task": {
+        "sit_to_stand": 40,
+        "sway_eyes_closed": 40,
+        "sway_eyes_open": 38,
+        "tug": 40,
+        "turn_360": 40,
+        "walking": 40
+      }
+    }
+  },
+  "torch": "2.1.2+cu118",
+  "device": "cpu"
+}

@@ -1,0 +1,10 @@
+label,analysis,task,modality,arm,auc_C_0.01,auc_C_100
+prior2,paired,sway_eyes_open,combined,embedding,0.6451612903225806,0.5376344086021505
+prior2,paired,sway_eyes_open,combined,embedding+features,0.7258064516129032,0.6021505376344086
+prior2,paired,sway_eyes_open,combined,features,0.7741935483870968,0.7043010752688172
+prior2,paired,sway_eyes_open,imu,embedding,0.7526881720430108,0.8064516129032258
+prior2,paired,sway_eyes_open,imu,embedding+features,0.7741935483870968,0.8279569892473119
+prior2,paired,sway_eyes_open,imu,features,0.8118279569892473,0.7849462365591398
+prior2,paired,sway_eyes_open,video,embedding,0.3817204301075269,0.23118279569892472
+prior2,paired,sway_eyes_open,video,embedding+features,0.7526881720430108,0.45698924731182794
+prior2,paired,sway_eyes_open,video,features,0.7849462365591398,0.6075268817204301

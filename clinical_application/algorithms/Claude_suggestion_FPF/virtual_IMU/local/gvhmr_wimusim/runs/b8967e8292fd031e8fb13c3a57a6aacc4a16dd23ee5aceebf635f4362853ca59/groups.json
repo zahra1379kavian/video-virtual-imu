@@ -1,0 +1,98 @@
+[
+  {
+    "label": "prior2",
+    "task": "walking",
+    "analysis": "paired",
+    "folder": "prior2_walking_40"
+  },
+  {
+    "label": "prior2",
+    "task": "turn_360",
+    "analysis": "paired",
+    "folder": "prior2_turn_360_38"
+  },
+  {
+    "label": "prior2",
+    "task": "sit_to_stand",
+    "analysis": "paired",
+    "folder": "prior2_sit_to_stand_38"
+  },
+  {
+    "label": "prior2",
+    "task": "tug",
+    "analysis": "paired",
+    "folder": "prior2_tug_40"
+  },
+  {
+    "label": "prior2",
+    "task": "tug",
+    "analysis": "strict_3s",
+    "folder": "prior2_tug_37"
+  },
+  {
+    "label": "prior2",
+    "task": "sway_eyes_open",
+    "analysis": "paired",
+    "folder": "prior2_sway_eyes_open_37"
+  },
+  {
+    "label": "prior2",
+    "task": "sway_eyes_open",
+    "analysis": "all_available",
+    "folder": "prior2_sway_eyes_open_39"
+  },
+  {
+    "label": "prior2",
+    "task": "sway_eyes_closed",
+    "analysis": "paired",
+    "folder": "prior2_sway_eyes_closed_39"
+  },
+  {
+    "label": "recurrent",
+    "task": "walking",
+    "analysis": "paired",
+    "folder": "recurrent_walking_38"
+  },
+  {
+    "label": "recurrent",
+    "task": "turn_360",
+    "analysis": "paired",
+    "folder": "recurrent_turn_360_37"
+  },
+  {
+    "label": "recurrent",
+    "task": "sit_to_stand",
+    "analysis": "paired",
+    "folder": "recurrent_sit_to_stand_37"
+  },
+  {
+    "label": "recurrent",
+    "task": "tug",
+    "analysis": "paired",
+    "folder": "recurrent_tug_38"
+  },
+  {
+    "label": "recurrent",
+    "task": "tug",
+    "analysis": "strict_3s",
+    "folder": "recurrent_tug_35"
+  },
+  {
+    "label": "recurrent",
+    "task": "sway_eyes_open",
+    "analysis": "paired",
+    "folder": "recurrent_sway_eyes_open_35"
+  },
+  {
+    "label": "recurrent",
+    "task": "sway_eyes_open",
+    "analysis": "all_available",
+    "folder": "recurrent_sway_eyes_open_37"
+  },
+  {
+    "label": "recurrent",
+    "task": "sway_eyes_closed",
+    "analysis": "paired",
+    "folder": "recurrent_sway_eyes_closed_37"
+  }
+]

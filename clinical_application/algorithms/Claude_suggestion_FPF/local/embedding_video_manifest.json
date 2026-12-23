@@ -1,0 +1,63 @@
+{
+  "created_utc": "2026-12-22T20:53:15.111944+00:00",
+  "checkpoint": "/Data/zkavian/unimts_task_probe/motionbert/MB_release_latest_epoch.bin",
+  "checkpoint_sha256": "02a9ee017e5c9d688b5dd41e0055bddb75b6eee7f5eed326a8cdc6e5bf08eaf8",
+  "fall_labels_read": false,
+  "encoder_weights_changed": false,
+  "frames": 243,
+  "minimum_usable": 0.85,
+  "gap_frames": 15,
+  "shortest_frames": 90,
+  "minimum_people": 0.9,
+  "pooling": "mean over frames, windows, joints; then mean over the cameras",
+  "parts_sha256": "02c6bf16cdc21232c69245ec9320696e723dada615bc2ab90cb60f2ca5295d7c",
+  "code_sha256": {
+    "embed_video.py": "3bbe50d842fa7f675412f72167fd4764bdc16c32f639bd6c9ffea8fbc6ee7920",
+    "pose.py": "e3a5ee9f8ac085981be2aa4e396486a1cb42079753f91aae637172393428daf8",
+    "third_party/motionbert_dstformer.py": "abd338580a1c63d8b7300c75998c83a45167bcc959b030e2e215951085e94c14",
+    "third_party/motionbert_drop.py": "44b1af7912ae46c62c5b74712dae31697afc697e788c8dd9c5050602a2397173"
+  },
+  "cameras": {
+    "walking": [
+      "ch1",
+      "ch2",
+      "ch5"
+    ],
+    "turn_360": [
+      "ch1",
+      "ch2",
+      "ch3",
+      "ch5"
+    ],
+    "sit_to_stand": [
+      "ch1",
+      "ch2",
+      "ch3"
+    ],
+    "tug": [
+      "ch5"
+    ],
+    "sway_eyes_open": [
+      "ch1",
+      "ch2",
+      "ch3",
+      "ch5"
+    ],
+    "sway_eyes_closed": [
+      "ch1",
+      "ch2",
+      "ch3",
+      "ch5"
+    ]
+  },
+  "sha256": "8c2cb6d72ebb7fea06becd78286d7a3323d8448c198aac878b723bcda32826cb",
+  "rows": 234,
+  "by_task": {
+    "sit_to_stand": 38,
+    "sway_eyes_closed": 39,
+    "sway_eyes_open": 39,
+    "tug": 40,
+    "turn_360": 38,
+    "walking": 40
+  }
+}
