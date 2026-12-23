@@ -1,0 +1,81 @@
+{
+  "clips": 69,
+  "participants": 34,
+  "views": 199,
+  "frames": 56832,
+  "verified_tilt_signals": 1418,
+  "max_tracker_difference_px": 0.0,
+  "mask_mismatches": 0,
+  "training": {
+    "steps": 2000,
+    "seed": 42136,
+    "torch": "2.1.2+cu118",
+    "device": "cpu",
+    "parameters": 60104,
+    "holdout_patches_per_condition": 128,
+    "validation": [
+      {
+        "input": "clean",
+        "method": "linear",
+        "position_rmse_px": 0.0,
+        "median_step_rmse_px": 0.0
+      },
+      {
+        "input": "clean",
+        "method": "smooth",
+        "position_rmse_px": 0.00804725382477045,
+        "median_step_rmse_px": 0.007237359881401062
+      },
+      {
+        "input": "clean",
+        "method": "repair",
+        "position_rmse_px": 0.009576026350259781,
+        "median_step_rmse_px": 0.00240529072470963
+      },
+      {
+        "input": "corrupted",
+        "method": "linear",
+        "position_rmse_px": 0.07855873554944992,
+        "median_step_rmse_px": 0.008065878413617611,
+        "missing_rmse_px": 0.09270377457141876
+      },
+      {
+        "input": "corrupted",
+        "method": "smooth",
+        "position_rmse_px": 0.07294300943613052,
+        "median_step_rmse_px": 0.008817242458462715,
+        "missing_rmse_px": 0.09264510124921799
+      },
+      {
+        "input": "corrupted",
+        "method": "repair",
+        "position_rmse_px": 0.03386862948536873,
+        "median_step_rmse_px": 0.005978584289550781,
+        "missing_rmse_px": 0.03530808538198471
+      }
+    ]
+  },
+  "sha256": {
+    "repair.py": "e28cad347328a75d974d2e4d3543064c9b8618986e4bb416bad27e0b43837650",
+    "capture.py": "89f1cab8d8d9b5b22b8cfcc610ccc4d6a031bba8e7ba139d16223f81cfbad834",
+    "smoke.py": "c83d2c4a9f06aa9c8720ad25cd732f6f805c52f65f870108aaf731dc8afe56d0",
+    "plot.py": "6bbc22160e5a4847fe26c8ff9df187c19067289fe6a9811ff7cb09eda9dab7be",
+    "moving.py": "c30f2db422b37129b94911ec10e6259d7b11c68a1d749cf05ec320b29cb7c1c5",
+    "train.py": "bb874fab39ac16f1a1061665824e6912862540c5a07dc7e5bee736365771a59b",
+    "test_repair.py": "a13a7aed60fbf9f22fbe8ffad37eab3840426f17b5ce3b066415ec8f86383245",
+    "paired.py": "b5cca10c53256fa44f2ebc994d7a8e58774fddd7e417d58432ff055cc58034db",
+    "replay.py": "7240752b34db40d3df6faf8c4f727810d0026770036366a0f803bb404a68c5b1",
+    "run_local.sh": "623127b8b130f30023fab4dc6afc60aa00b54ab5423164011c65a7bacf67325a",
+    "reconstruct_virtual_imus.py": "6647ce9fcaf3d1725adb0dae1fbe38519532de358739f201fd488e079d86566d",
+    "followup.py": "d7f2f3853881038ed389ae709ed28e895c89c98fce6268bbf0299f8a308abffd",
+    "fusion_workflow.py": "86649e801d27b680df15de4db7538e598c27279c2ea55a0d786dedb8c4c1ff30",
+    "fuse_body_and_tracks.py": "9ee2975f4274ea8f38ecbbc34deec0fdb61fc58e71f1caa45fd9aa802894bb4e",
+    "motion.py": "57275d913740d7b45288c5701b58a093e3fd99846a1bb31dc285ef8afc931f34",
+    "tracking.py": "48bc84d6937a9c270f72c4548a7fa084935f4c1cd2e2805c6a8491a76caababe",
+    "tracker_pilot.py": "8759379bc95faed3564da0073a7e46ba36d69b448b17611e17a28717ae2fb282",
+    "calibration.csv": "a008990440ea048875e76e1263f262fe34b7a7772f267a725b870a17ccca048d",
+    "routes.csv.gz": "a4afb161ce584a1cac255c8a4599864c408a29b3cc470d5ccb7c596d5b1d50b9",
+    "virtual_imu_catalog.csv": "682eee118bc8af719ae924bab0cb655a013304ff461b2be64982c3298f66aecb",
+    "alltracker.pth": "ffd9ebcfb6d206d594b646999a150540f92c049cf9b2bf940facf7123f62aa1d"
+  }
+}

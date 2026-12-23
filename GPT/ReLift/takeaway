@@ -1,0 +1,15 @@
+Keep the current router. ReLift's most useful idea here is to repair unreliable
+3D corrections before turning them into acceleration.
+
+On 72 Timed Up and Go clips, ignoring 100 ms on both sides of a change in
+camera support and filling the gap reduced the tracking branch's acceleration
+RMSE from 4.73 to 4.16 m/s². The body estimate already selected by the router
+scored 3.61. It also won on turns.
+
+For standing, I trained a small 2D version of the corrector on simulated patch
+trajectories. Across 69 clips it lowered lumbar acceleration RMSE by 0.5%.
+Sway frequency error barely changed. Gaussian smoothing lowered waveform
+error slightly more but made frequency error worse for 31 of 32 people.
+
+The study defaults are unchanged. I tested adaptations of the paper and used
+the project's AllTracker checkpoint. I did not run the authors' 3D network.

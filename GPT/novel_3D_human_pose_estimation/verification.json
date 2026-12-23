@@ -1,0 +1,39 @@
+{
+  "seed": 14525,
+  "participants": 12,
+  "conditions": {
+    "eyes_open": 6,
+    "eyes_closed": 6
+  },
+  "sites": [
+    "lumbar",
+    "sternum"
+  ],
+  "seconds_per_clip": 20,
+  "baseline_checks": 24,
+  "camera_phase_tracks": 108,
+  "frames": 31536,
+  "new_frames": 21015,
+  "median_nonreference_bound_ms": 99.99993642171515,
+  "calibration_gains": {
+    "lumbar": 1.9529103613221537,
+    "sternum": 2.0248774503971623
+  },
+  "python": "3.10.12",
+  "numpy": "1.24.4",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sha256": {
+    "retrack.py": "c129f1227e29508f3fd646ddf416d6ad4604d160a44a3710d5919d4515d93a80",
+    "sampling.py": "2c878b9b6423fb6a503cb0f159749fa4129574d95946f0113203800b8411afb0",
+    "smoke.py": "c9ba76bea9b68a26837902f5b92b0c0c811ebebe0b6bbcac60ed48e1d8339cdb",
+    "temporal.py": "9cc293fd2b2cd322af6b953a3f0c4191ede6efb9979594067119a92102c6002d",
+    "test_temporal.py": "d903941b06faeb918a432e29eb9cdd0caea74830e051eee057fc209916115e2d",
+    "reconstruct_virtual_imus.py": "6647ce9fcaf3d1725adb0dae1fbe38519532de358739f201fd488e079d86566d",
+    "fusion_workflow.py": "86649e801d27b680df15de4db7538e598c27279c2ea55a0d786dedb8c4c1ff30",
+    "tracking.py": "6f869a4e785ebe6eb203b43b7543097eb62d973f85ae3a7529e349841928364d",
+    "calibration.csv": "a008990440ea048875e76e1263f262fe34b7a7772f267a725b870a17ccca048d",
+    "virtual_imu_catalog.csv": "682eee118bc8af719ae924bab0cb655a013304ff461b2be64982c3298f66aecb",
+    "alltracker.pth": "ffd9ebcfb6d206d594b646999a150540f92c049cf9b2bf940facf7123f62aa1d"
+  }
+}

@@ -81,6 +81,8 @@ def evaluate(job):
         for name in paths:
             gain = gains["current" if setting == "fixed" else name]
             x = predict(name, gain)[sl]
+            if not np.isfinite(x).all():
+                raise ValueError(f"Non-finite acceleration from {name}")
             if name == "current":
                 np.testing.assert_allclose(
                     x, lumbar(routed)[ACC][sl], rtol=0, atol=1e-7
@@ -92,6 +94,8 @@ def evaluate(job):
             scale = np.linalg.norm(est) / np.linalg.norm(baseline)
             size_only = aligned_baseline * scale
             rms, hz = features(t[sl], fs, x)
+            if (hz is None) != (ref_hz is None):
+                raise ValueError(f"Unequal frequency coverage for {name}")
             records.append(
                 meta
                 | {

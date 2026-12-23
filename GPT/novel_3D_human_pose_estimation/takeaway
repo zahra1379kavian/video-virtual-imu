@@ -1,0 +1,15 @@
+Keep the current standing pipeline. Staggering frames across three cameras
+at the same tracking cost showed no reliable improvement in virtual IMUs.
+
+- Across 12 participants, acceleration RMSE against worn IMUs fell by only
+  0.016% at the lumbar sensor and 0.165% at the sternum. Both 95% intervals
+  included zero. Sway frequency error rose slightly at both sites.
+- Using another camera to fill gaps performed slightly worse on average
+  than using each camera's own neighboring frames.
+- The median camera clock uncertainty bound was 100 ms, versus 33 ms
+  between planned samples. The existing 10 Hz tracks already cover the
+  0.1–2 Hz sway band.
+
+The test adapted DenseWarper's sampling and temporal fusion ideas. It did
+not run the trained pose model. Prioritize camera synchronization and
+separating trunk translation from tilt.

@@ -1,0 +1,17 @@
+Keep the current virtual IMU pipeline. GeoMVT suggests checking whether cameras
+agree before combining their tracks. The test found no reliable improvement in
+lumbar sway from using the estimated camera geometry.
+
+- A usable camera pair was available for 32 of 69 evaluation standing clips.
+  On those clips the soft epipolar correction changed acceleration RMSE from
+  0.06493 to 0.06511 m/s². Lower is better.
+- Fitting one motion to all views with planar agreement weights reduced RMSE
+  from 0.05459 to 0.05251 m/s² across all 34 people. Giving the current
+  waveform the same amplitude scored 0.05237. The joint fit increased mean
+  frequency error and three-axis amplitude error.
+- Use camera consistency as a quality check. Before trying the full network,
+  verify calibration and point correspondence on the actual standing views.
+
+This experiment reused the cached AllTracker displacements. It did not run
+the trained GeoMVT tracker. The existing routing and study exports are unchanged.
+See README.md for the methods, controls and aggregate results.
