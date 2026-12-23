@@ -1,0 +1,16 @@
+Keep GVHMR and the current router. Ray-Flow HMR prompted a useful test of
+depth jitter. There was no clear advantage to using camera rays.
+
+Across 792 walks from 35 evaluation participants, smoothing each sensor
+along its ray lowered acceleration RMSE from 3.70 to 3.29 m/s². Smoothing
+only the pelvis in 3D achieved the same reduction while keeping the body
+together. Smoothing every sensor in 3D reached 3.01 m/s² but weakened the
+already underestimated foot accelerations.
+
+For stride integration, ordinary smoothing reduced stride length error from
+17.47 to 15.55 cm with the original virtual stride intervals held fixed.
+The ray method reached 15.81 cm. I would keep detection on the original
+signals and validate smoothing separately for integration.
+
+This experiment adapted the paper's geometry. It used the project's saved
+motion and worn IMUs and left the study defaults and exports unchanged.

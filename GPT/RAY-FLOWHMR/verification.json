@@ -1,0 +1,22 @@
+{
+  "cohort": "evaluation",
+  "cutoff_hz": 3,
+  "seed": 40758,
+  "participants": 35,
+  "workers": 8,
+  "backend": "CPU",
+  "python": "3.10.12",
+  "numpy": "1.24.4",
+  "pandas": "2.3.3",
+  "opencv": "4.10.0",
+  "scipy": "1.15.3",
+  "sha256": {
+    "smoke.py": "1bef5a471784a40d3b557c01be8f8b13d552a53cc625c3e0d62a025bcc5c52f2",
+    "rays.py": "29a61f9846e216ed7d98b7c3ac0e0e4528d1156477df73fecc9d0a90d99c35c4",
+    "followup.py": "d7f2f3853881038ed389ae709ed28e895c89c98fce6268bbf0299f8a308abffd",
+    "reconstruct_virtual_imus.py": "6647ce9fcaf3d1725adb0dae1fbe38519532de358739f201fd488e079d86566d",
+    "fuse_body_and_tracks.py": "9ee2975f4274ea8f38ecbbc34deec0fdb61fc58e71f1caa45fd9aa802894bb4e",
+    "imu_feature_math.py": "d6d5c87cd376588f54f9f65e75a8235e9eb7b7766bd2e7fff9d9c0dffaa47f6d",
+    "virtual_imu_catalog.csv": "682eee118bc8af719ae924bab0cb655a013304ff461b2be64982c3298f66aecb"
+  }
+}
