@@ -134,7 +134,7 @@ def process(job):
     )
     for key, parts in [("body_tilt", f.body_lean(row, base)), ("tilt", points)]:
         trials[key + "_unit"] = m.tilt_values(base, parts, {})
-        trials[key] = m.tilt_values(base, parts, gains[key].to_dict())
+        trials[key] = m.tilt_values(base, parts, m.gain_map(gains, key + "_"))
     trials["routed"] = routed
     meta = {key: row[key] for key in m.p.CLIP_KEYS}
     tables = []

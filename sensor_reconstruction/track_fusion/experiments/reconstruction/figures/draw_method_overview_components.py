@@ -1,9 +1,10 @@
-"""Drawing half of prepare_method_overview_components.py: one function per component, one SVG + PNG pair per component. See prepare_method_overview_components.py."""
+"""Drawing half of prepare_method_overview_components.py: one function per component, one PNG per component. See prepare_method_overview_components.py."""
 
 from study_paths import FIGURE_OUTPUT
 
 from pathlib import Path
 import json
+import os
 
 import matplotlib
 
@@ -98,8 +99,10 @@ def canvas(w, h):
 
 
 def save(fig, name):
-    for ext in ("svg", "png"):
-        fig.savefig(ICONS / f"{name}.{ext}", transparent=True, dpi=DPI)
+    if os.getenv("VIRTUAL_IMU_VECTOR_ICONS") == "1":
+        # Optional editable components used by the older vector layout.
+        fig.savefig(ICONS / f"{name}.svg", transparent=True)
+    fig.savefig(ICONS / f"{name}.png", transparent=True, dpi=DPI)
     w, h = fig.get_size_inches()
     MADE.append((name, round(float(w), 3), round(float(h), 3)))
     plt.close(fig)
@@ -649,7 +652,7 @@ def mechanisms(d, meta):
     square(ax, site, side, fc=COLOURS[2], ec=WHITE, lw=0.5, zorder=8)
     save(fig, "4_candidate3_mechanism")
 
-    # 4 inverted-pendulum tilt: a lean about the ankles turns gravity in the sensor axes
+    # 4 inverted-pendulum tilt: the same lean defines the lever trajectory and gravity projection
     lean = np.radians(18.0)
     c, s = np.cos(lean), np.sin(lean)
     pivot = joints[[7, 8]].mean(0)
@@ -862,7 +865,7 @@ def equations():
         ),
         "4_candidate4_eq": (
             [
-                r"$\mathbf{b}=\mathbf{0},\;\;R=\bar{R}_{s}\,Q(\theta),\;\;\theta=\gamma\,d/h$"
+                r"$\mathbf{b}=\ddot{\mathbf{p}}^{(4)},\;\;R=H Q H^\top\bar{R}_{s}$"
             ],
             1.50,
             0.17,

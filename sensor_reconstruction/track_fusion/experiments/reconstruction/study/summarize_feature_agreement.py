@@ -18,7 +18,7 @@ LABEL = {
     "tracks": "AllTracker correcting the body",
     "routed": "Router",
     "frozen": "AllTracker on a fixed body",
-    "tilt": "Gravity from tilt",
+    "tilt": "Tracked pendulum",
 }
 KEY = ["task", "condition", *m.p.FEATURE_KEYS]
 PERSON = ["subject", *KEY]

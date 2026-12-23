@@ -98,7 +98,7 @@ def main():
     files += list((Path.home() / ".cache/fall_pose_models").glob("rtmw*.pth"))
     files.append(m.STORAGE / "upstream/checkpoints/alltracker.pth")
     hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
-    result = dict(cases=cases, device="Linux CPU and NVIDIA TITAN RTX", hashes=hashes)
+    result = dict(cases=cases, device="Linux CPU (cached video inference)", hashes=hashes)
     (WORK / "checks.json").write_text(json.dumps(result, indent=2))
     print("Passed", len(cases), "clips,", sum(c["frames"] for c in cases), "frames")
 

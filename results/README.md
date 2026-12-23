@@ -1,5 +1,7 @@
 # Paper figures
 
+The [Problem 2 rerun](problem2/README.md) contains the corrected sway results and a [before-and-after comparison](problem2/figures/sway_before_after.png). The original exports remain below.
+
 The 11 files below are byte-for-byte copies of the figures included by [`main.tex`](https://github.com/zahra1379kavian/DL_project_report/blob/78cb73e0bc28e76eb237fb2f48783537bc3e733d/main.tex). The LaTeX paths identify the corresponding files in the manuscript repository.
 
 | Location | Figure | LaTeX filename |

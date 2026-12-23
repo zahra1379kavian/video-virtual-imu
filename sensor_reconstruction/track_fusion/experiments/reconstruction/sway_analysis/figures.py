@@ -122,7 +122,7 @@ def controlled():
     methods = [
         ("Body", "Body model (1)"),
         ("Fixed", "Fixed-pose tracks (3)"),
-        ("Tilt", "Gravity from tilt (4)"),
+        ("Tilt", "Tracked pendulum (4)"),
     ]
     for i, (key, label, target) in enumerate(metrics):
 
@@ -204,12 +204,12 @@ def example():
         ("Reference", "Reference", "#1d2130", "-"),
         ("Body", "Body (1)", "#c0562a", "-"),
         ("Fixed", "Tracks (3)", "#1164a2", "-"),
-        ("Tilt", "Tilt (4)", "#13806e", "--"),
-        ("Inverted", "Reversed tilt", "#743980", ":"),
+        ("Tilt", "Calibrated (4)", "#13806e", "--"),
+        ("Unit", "Unit gain", "#743980", ":"),
     ]:
         t, x, force = traces[k]
         for j, ax in enumerate(axes):
-            if j == 0 and k == "Inverted":
+            if j == 0 and k == "Unit":
                 continue
             ax.plot(
                 t,

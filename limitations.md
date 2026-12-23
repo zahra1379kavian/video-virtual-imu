@@ -7,13 +7,13 @@ Your camera measures position, while an accelerometer measures acceleration. To 
 \text{Position}\rightarrow\text{Velocity}\rightarrow\text{Acceleration}
 \]
 Each differentiation amplifies measurement noise. Consequently, even small errors in 3D position can produce large acceleration errors.
-
+###############################################################################################
 - Problem 2. Your sway reconstruction has a mathematical problem
 The analysis identifies three issues with your tracking-based sway reconstruction.
 1) Incorrect sign: When the participant moves in one direction, the reconstructed acceleration may point in the opposite direction.
 2) Missing translational acceleration: Your model considers the gravitational effect of body tilting but ignores part of the acceleration caused by actual body displacement.
 3) Fixed gain: You multiply the estimated angle by 1.95 regardless of movement frequency.
-
+###############################################################################################
 - Problem 3. Some sway movements may be too small for your cameras to capture
 This is potentially one of your most important limitations.
 According to the analysis:
@@ -32,7 +32,8 @@ Tracking-based model	0.23 Hz
 Your 3D model overestimates the frequency, while your tracking-based method underestimates it.
 
 Takeaway: You need to investigate which movement frequencies your camera setup can reliably capture.
-
+## 10 FPS, although your original video contains 30 FPS.
+###############################################################################################
 - Problem 4. Your learned router provides limited improvement
 Your router is supposed to select the better reconstruction method between the 3D body model and image tracking.
 However, the results suggest that a simple movement threshold performs better than the more complicated selection strategies.
@@ -43,7 +44,7 @@ The overall improvement is therefore limited.
 Even an oracle router, which hypothetically knows the best candidate beforehand, only reduces the reported loss from 0.854 to 0.743.
 This suggests that improving the individual reconstruction methods may be more valuable than improving the router.
 There is another issue. Your router can select acceleration from one method and angular velocity from another. These two signals might describe physically inconsistent body movements.
-
+###############################################################################################
 - Problem 6. Your evaluation methodology has weaknesses
 Several factors may affect your reported results.
 Issue	Simple explanation

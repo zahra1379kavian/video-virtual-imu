@@ -107,11 +107,9 @@ def evaluate(folder, a, f, traces=None):
     finally:
         m.TRACKING = original
     assert parts[LUMBAR][1][keep].all()
-    gains = pd.read_csv(WORK / "standing/gains.csv", dtype={"sensor": str}).set_index(
-        "sensor"
-    )
-    tilt = m.tilt_values(base, parts, gains.tilt.to_dict())
-    reversed_tilt = m.tilt_values(base, parts, (-gains.tilt).to_dict())
+    calibration = pd.read_csv(m.OUT / "calibration.csv", dtype={"sensor": str})
+    tilt = m.tilt_values(base, parts, m.fit_gains(calibration))
+    unit = m.tilt_values(base, parts, {})
     left = np.median(kin["joints"][:, 1] - kin["joints"][:, 2], axis=0)
     left[2] = 0.0
     left /= np.linalg.norm(left)
@@ -123,7 +121,7 @@ def evaluate(folder, a, f, traces=None):
         ("Body", base, kin[LUMBAR + "_position"] @ left),
         ("Fixed", frozen, m.p.interp(t, grid, corr[:, j]) @ left),
         ("Tilt", tilt, parts[LUMBAR][2][:, 1]),
-        ("Inverted", reversed_tilt, parts[LUMBAR][2][:, 1]),
+        ("Unit", unit, parts[LUMBAR][2][:, 1]),
     ]
     for key, trial, path in sources:
         v = trial["sensors"][LUMBAR]["values"]

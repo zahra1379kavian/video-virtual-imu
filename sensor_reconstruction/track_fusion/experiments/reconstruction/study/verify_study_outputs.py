@@ -1,6 +1,6 @@
 """Verify the persisted signals, participant split, source coverage and Figure 2 values."""
 
-from study_paths import REPORT_RESULTS
+from study_paths import REPORT_RESULTS, STUDY_STORE
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -257,6 +257,7 @@ def verify(initial=False):
         im.verify()
     files = [
         HERE / "reconstruct_virtual_imus.py",
+        r.m.p.EXT / "motion.py",
         HERE / "summarize_feature_agreement.py",
         Path(r.m.extractor.__file__),
         ROOTS["evaluation"] / "task_inventory.csv",
@@ -269,7 +270,7 @@ def verify(initial=False):
         out / "table1_named_measures.csv",
         out / "fig2_named_measures_agreement.png",
     ]
-    storage = OUT.parents[1]
+    storage = STUDY_STORE
     files += [
         storage / "upstream/checkpoints/alltracker.pth",
         storage / "checkpoints/gvhmr/gvhmr_siga24_release.ckpt",

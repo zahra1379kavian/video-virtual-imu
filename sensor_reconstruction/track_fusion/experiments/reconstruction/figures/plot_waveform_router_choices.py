@@ -19,7 +19,7 @@ Panels
                     (another method had a lower error / body motion alone had the lowest). Top: range holding the middle 95 % of each task's choices.
 One choice = one signal type at one sensor in one clip. Evaluation people only (each routed by a model that never saw them).
 
-Writes figS_router_choices.png/.pdf and aggregate CSVs to waveform_router_choices
+Writes figS_router_choices.png and aggregate CSVs to waveform_router_choices
 under the configured figure output directory.
 """
 
@@ -53,7 +53,7 @@ METHODS = [
         "#257de0",
     ),  # names as in alltracker/fig4 (user, 10 Dec)
     ("Tracks on a fixed body", "#f47230"),
-    ("Gravity from tilt", "#00b894"),
+    ("Tracked pendulum", "#00b894"),
 ]
 TASKS = [
     ("walk", "6min", "Walking"),
@@ -309,8 +309,7 @@ def draw(S, c):
         labelspacing=0.3,
     )
     OUT.mkdir(parents=True, exist_ok=True)
-    for ext in ("png", "pdf"):
-        fig.savefig(OUT / f"figS_router_choices.{ext}")
+    fig.savefig(OUT / "figS_router_choices.png", dpi=450)
     plt.close(fig)
     return table, split
 

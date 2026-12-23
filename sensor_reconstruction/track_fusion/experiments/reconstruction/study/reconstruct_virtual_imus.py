@@ -23,6 +23,7 @@ import extract_imu_features as extractor
 sys.path.insert(0, str(HERE.parent))
 import fusion_workflow as p
 import simulate_track_imu as run
+from motion import SWAY_EDGES
 from importlib.util import spec_from_file_location, module_from_spec
 from shared.evaluation import normalize_feature_ids
 from shared.inputs import STORAGE
@@ -199,11 +200,43 @@ def tilt_values(base, parts, gains):
     }
     for sid, (height, mask, x) in parts.items():
         orig = base["sensors"][sid]["values"]
+        # Avoid differentiating steps into zero at the edges of camera support.
+        # Only supported samples are used in the result below.
+        if not mask.all():
+            x = p.interp(t, t[mask], x[mask])
         values = p.standing_values(orig, x, height, np.diff(t), gains.get(sid, 1.0))
         changes[sid] = {
             k: np.where(mask[:, None], v, orig[k]) for k, v in values.items()
         }
     return p.replace(base, changes)
+
+
+GAIN_COLUMNS = [f"gain_{lo:g}_{hi:g}" for lo, hi in zip(SWAY_EDGES, SWAY_EDGES[1:])]
+
+
+def band_ratios(estimated, measured, fs):
+    """Development-only ratios of vector RMS in each frequency band."""
+    n = len(estimated)
+    hz = np.fft.rfftfreq(n, 1 / fs)
+    waves = np.stack([estimated, measured], axis=1)
+    waves = (waves - waves.mean(axis=0)) * np.hanning(n)[:, None, None]
+    power = np.abs(np.fft.rfft(waves, axis=0) / n) ** 2
+    ratios = {}
+    for key, lo, hi in zip(GAIN_COLUMNS, SWAY_EDGES, SWAY_EDGES[1:]):
+        predicted, target = np.sqrt(power[(hz >= lo) & (hz < hi)].sum(axis=(0, 2)))
+        ratios[key] = target / predicted if predicted > 1e-7 else np.nan
+    return ratios
+
+
+def gain_map(table, prefix=""):
+    cols = [prefix + key for key in GAIN_COLUMNS]
+    return dict(zip(table.index, table[cols].fillna(1.0).to_numpy()))
+
+
+def fit_gains(calibration):
+    medians = (calibration.groupby(["subject", "sensor"])[GAIN_COLUMNS].median()
+               .groupby("sensor").median().clip(lower=0.15))
+    return gain_map(medians)
 
 
 def calibration(row):
@@ -227,16 +260,8 @@ def calibration(row):
             continue
         x = est["sensors"][sid]["values"]["Accelerometer"][sl]
         y = actual["values"]["Accelerometer"][sl]
-        size = p.rms(p.band(x, base["fs"], 0.1, 1.0))
-        if size > 1.0e-7:
-            rows.append(
-                dict(
-                    subject=row["subject"],
-                    clip_id=row["clip_id"],
-                    sensor=sid,
-                    ratio=p.rms(p.band(y, base["fs"], 0.1, 1.0)) / size,
-                )
-            )
+        rows.append(dict(subject=row["subject"], clip_id=row["clip_id"], sensor=sid)
+                    | band_ratios(x, y, base["fs"]))
     return rows
 
 
@@ -298,15 +323,7 @@ def clip_paths(row):
     )
     frozen = p.replace(static, fusion.reconstruct(static, still, grid, corr, bones))
     cal = pd.read_csv(OUT / "calibration.csv", dtype={"sensor": str})
-    gains = (
-        cal[cal.subject != row["subject"]]
-        .groupby(["subject", "sensor"])
-        .ratio.median()
-        .groupby("sensor")
-        .median()
-        .clip(lower=0.15)
-        .to_dict()
-    )
+    gains = fit_gains(cal[cal.subject != row["subject"]])
     parts = displacement(row, base, kin, root, frames)
     tilt = tilt_values(base, parts, gains)
     trials = dict(body=base, tracks=tracks, frozen=frozen, tilt=tilt)
@@ -372,7 +389,7 @@ def route_fold(job):
         )
         kind, risk = router.choose_kind(train, INPUTS, PATHS)
         pred = router.fit(kind, train, INPUTS, PATHS)(test)
-        # The gravity candidate already uses the body where no tilt can be observed.
+        # The pendulum candidate already uses the body where no tilt can be observed.
         pred[~test.tilt_supported.to_numpy(bool), PATHS.index("tilt") - 1] = 0.0
         test["pathway"] = np.array(PATHS)[router.route(pred)]
         test["router"] = kind

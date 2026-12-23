@@ -69,9 +69,9 @@ def calibrate(rows):
         ("tilt", m.OUT / "calibration.csv"),
         ("body_tilt", f.WORK / "body_tilt_calibration.csv"),
     ]:
-        ratios = pd.read_csv(path, dtype={"sensor": str}).set_index(keys).ratio
+        ratios = pd.read_csv(path, dtype={"sensor": str}).set_index(keys)[m.GAIN_COLUMNS]
         assert table.index.sort_values().equals(ratios.index.sort_values())
-        table[name] = ratios
+        table = table.join(ratios.add_prefix(name + "_"), validate="one_to_one")
     assert not table.isna().any().any()
     return (
         table.groupby(["subject", "sensor"])
@@ -146,7 +146,7 @@ def evaluate(job):
     trials = dict(worn=real, body=base, body_scaled=scale_body(base, gains.body_scaled))
     for name, parts in [("body_tilt", body), ("tilt", points)]:
         trials[name + "_unit"] = m.tilt_values(base, parts, {})
-        trials[name] = m.tilt_values(base, parts, gains[name].to_dict())
+        trials[name] = m.tilt_values(base, parts, m.gain_map(gains, name + "_"))
     trials["routed"] = routed
     meta = {key: row[key] for key in m.p.CLIP_KEYS}
     frames = []

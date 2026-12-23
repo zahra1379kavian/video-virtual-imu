@@ -4,7 +4,7 @@ import matplotlib as mpl
 
 mpl.use("Agg")
 from matplotlib import font_manager, pyplot as plt
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, MaxNLocator
 import pandas as pd
 
 from paths import FIGURES
@@ -15,39 +15,11 @@ from study_paths import PAPER_OUTPUT
 
 
 MEASURES = (
-    (
-        "sway_acceleration_rms_AP",
-        "AP RMS",
-        "m/s²",
-        (0, 0.325),
-        [0, 0.1, 0.2, 0.3],
-        (-0.135, 0.163),
-    ),
-    (
-        "sway_acceleration_rms_ML",
-        "ML RMS",
-        "m/s²",
-        (0, 0.175),
-        [0, 0.05, 0.1, 0.15],
-        (-0.074, 0.159),
-    ),
-    ("sway_jerk_cost", "Jerk cost", "m²/s$^5$", (-0.5, 14.6), [0, 4, 8, 12], (-26, 9)),
-    (
-        "sway_acceleration_ellipse_95_area",
-        "Sway area",
-        "m²/s$^4$",
-        (-0.02, 0.63),
-        [0, 0.2, 0.4, 0.6],
-        (-0.21, 0.47),
-    ),
-    (
-        "sway_extended_lumbar_acceleration_spectral_30_planar",
-        "Mean frequency",
-        "Hz",
-        (0.14, 1.08),
-        [0.2, 0.4, 0.6, 0.8, 1],
-        (-1.23, 0.27),
-    ),
+    ("sway_acceleration_rms_AP", "AP RMS", "m/s²"),
+    ("sway_acceleration_rms_ML", "ML RMS", "m/s²"),
+    ("sway_jerk_cost", "Jerk cost", "m²/s$^5$"),
+    ("sway_acceleration_ellipse_95_area", "Sway area", "m²/s$^4$"),
+    ("sway_extended_lumbar_acceleration_spectral_30_planar", "Mean frequency", "Hz"),
 )
 CONDITIONS = ("eyes_open", "eyes_closed")
 METHODS = ("body", "tilt", "routed")
@@ -105,16 +77,19 @@ def agreement_table(pairs):
     return pd.DataFrame(rows)
 
 
-def draw_panel(ax, participant, xlim, xticks, ylim, precision):
+def draw_panel(ax, participant, xmax, precision):
     mean = (participant.tilt + participant.worn) / 2
     difference = participant.tilt - participant.worn
-    assert mean.between(*xlim, inclusive="neither").all()
-    assert difference.between(*ylim, inclusive="neither").all()
     bias = difference.mean()
     half_width = 1.96 * difference.std(ddof=1)
     limits = (bias - half_width, bias + half_width)
 
-    ax.set(xlim=xlim, ylim=ylim, xticks=xticks)
+    # Include the extreme pairs as well as both limits of agreement.
+    bottom = min(0, difference.min(), limits[0])
+    top = max(0, difference.max(), limits[1])
+    pad = 0.10 * (top - bottom)
+    ax.set(xlim=(-0.035 * xmax, xmax * 1.05), ylim=(bottom - pad, top + pad))
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=5, min_n_ticks=3))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}"))
     ax.axhline(0, color="#c1c9d0", lw=0.84, zorder=0)
     for limit in limits:
@@ -170,12 +145,12 @@ def main():
     fig, axes = plt.subplots(
         len(MEASURES),
         len(CONDITIONS),
-        figsize=(9, 6.25),
+        figsize=(9, 7.2),
         gridspec_kw=dict(
-            left=left, right=right, top=0.943, bottom=0.103, wspace=0.2, hspace=0.31
+            left=left, right=right, top=0.943, bottom=0.103, wspace=0.23, hspace=0.36
         ),
     )
-    for row, (feature, label, unit, xlim, xticks, ylim) in zip(axes, MEASURES):
+    for row, (feature, label, unit) in zip(axes, MEASURES):
         box = row[0].get_position()
         center = (box.y0 + box.y1) / 2
         fig.text(
@@ -188,13 +163,11 @@ def main():
             weight="bold",
         )
         fig.text(0.161, center - 0.019, unit, ha="right", va="center", fontsize=13)
-        panel_ranges = [(xlim, xticks, ylim), (xlim, xticks, ylim)]
-        precision = 3
-        if feature == "sway_jerk_cost":
-            panel_ranges[0] = ((0, 5.65), [0, 1, 2, 3, 4, 5], (-4.2, 1.5))
-            precision = 2
-        for ax, condition, ranges in zip(row, CONDITIONS, panel_ranges):
-            draw_panel(ax, pairs.loc[(feature, condition)], *ranges, precision)
+        data = pairs.loc[feature]
+        xmax = ((data.tilt + data.worn) / 2).max()
+        precision = 2 if feature == "sway_jerk_cost" else 3
+        for ax, condition in zip(row, CONDITIONS):
+            draw_panel(ax, data.loc[condition], xmax, precision)
 
     for ax, title in zip(axes[0], ("Eyes open", "Eyes closed")):
         ax.set_title(title, fontsize=15, weight="bold", pad=5)

@@ -28,3 +28,4 @@ __pycache__/
 *.mov
 *.dav
 docs
+results/problem2/figures

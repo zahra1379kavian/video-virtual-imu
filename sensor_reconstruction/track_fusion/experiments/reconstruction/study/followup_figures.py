@@ -250,10 +250,6 @@ def waveforms(work, output):
     fig.legend(
         handles=handles, loc="outside lower center", ncols=4, frameon=False, fontsize=12
     )
-    with plt.rc_context({"pdf.fonttype": 42}):
-        fig.savefig(
-            output / "waveform_benchmark.pdf", bbox_inches="tight", pad_inches=0.06
-        )
     save(fig, output, "waveform_benchmark")
 
 

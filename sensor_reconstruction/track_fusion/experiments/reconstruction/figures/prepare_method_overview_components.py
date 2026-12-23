@@ -1,7 +1,6 @@
 """Separate visual components (icons) for the method overview figure of the report (Layout A: one pipeline strip).
 
-Nothing is assembled here. Every component is one file pair (SVG + 1200 dpi PNG, transparent background) in
-/home/zkavian/DL_project_report/icons/. Words are left out of the components on purpose (only mathematical symbols),
+Nothing is assembled here. Every component is a transparent PNG in the configured overview_components/icons directory. Words are left out of the components on purpose (only mathematical symbols),
 so the wording of the pipeline can still change when the figure is put together.
 
 Run of the paper: paper/model.py (four candidates, AllTracker, one routing choice per sensor AND signal type,
@@ -38,14 +37,14 @@ Names used for the candidates (my proposal for the paper's wording; the files ar
   1 body-model kinematics            b = p'' ,        R = R
   2 residual-corrected kinematics    b = p'' + u'' ,  R = Q R        (u from the reprojection residual of the tracks)
   3 track-driven kinematics          b = u'' ,        R = Q Rbar     (pose held static)
-  4 inverted-pendulum tilt           b = 0 ,          R = Rbar Q(theta),  theta = gamma d / h
+  4 tracked tilt and translation     b = (h H Q e_z)'', R = H Q H^T Rbar
 
 Run from method1_fixed/:
     OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 ../../../../.venv/bin/python -B main_figures/prepare_method_overview_components.py build   (about 5 min)
     ../../../../.venv/bin/python -B main_figures/prepare_method_overview_components.py draw                                             (about 1 min)
 Cache: main_figures/overview_icons/ (data npz, routing table, meta.json, draw_notes.json with scales and sizes).
 The drawing code is in draw_method_overview_components.py.
-draw_method_overview.py assembles the components into the figure (DL_project_report/figures/fig1_method_overview.svg, .pdf).
+plot_study_overview.py assembles the current report PNG. Set VIRTUAL_IMU_VECTOR_ICONS=1 for the legacy vector layout.
 """
 
 from study_paths import FIGURE_OUTPUT

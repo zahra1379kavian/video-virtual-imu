@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 
 import numpy as np
+from scipy.fft import dst, idst
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import find_peaks
 from scipy.spatial.transform import Rotation
@@ -271,6 +272,52 @@ def motion_inputs(row, views, native, kinematics, rotation):
     return position, events, rise, diagnostics
 
 
+# The four bands span the same 2 Hz passband as the tracking noise model.
+SWAY_EDGES = np.array([0.1, 0.5, 1.0, 1.5, 2.0])
+SWAY_CENTERS = (SWAY_EDGES[1:] + SWAY_EDGES[:-1]) / 2
+
+
+def sway_motion(displacement, dt, gain):
+    """Filter horizontal metres before differentiating, with odd end reflection.
+
+    Interpolate development-set amplitude corrections in frequency. The
+    cosine taper removes the interpolation and view-switching noise that
+    a second difference would otherwise magnify above the tracker band.
+    """
+    n = len(displacement)
+    # Remove the line through the endpoints before the sine transform.
+    # The reflected path then has continuous position and velocity.
+    trend = np.linspace(displacement[0], displacement[-1], n)
+    hz = np.arange(1, n - 1) / (2 * (n - 1) * np.median(dt))
+    gain = np.broadcast_to(gain, SWAY_CENTERS.shape)
+    weights = np.interp(hz, SWAY_CENTERS, gain)
+    taper = np.clip((hz - SWAY_CENTERS[-1]) / (SWAY_EDGES[-1] - SWAY_CENTERS[-1]), 0, 1)
+    weights *= 0.5 * (1 + np.cos(np.pi * taper))
+    spectrum = dst((displacement - trend)[1:-1], type=1, axis=0)
+    result = trend * gain[0]
+    result[1:-1] += idst(spectrum * weights[:, None], type=1, axis=0)
+    return result
+
+
+def pendulum_values(mean, xy, height, dt):
+    """Ankle-pivot motion in upright forward, left, up axes. Rotations map local to world."""
+    # Keep the static sensor mount separate from the upright heading.
+    forward = mean.apply([1., 0., 0.])
+    heading = Rotation.from_euler('z', np.arctan2(forward[1], forward[0]))
+    # Up crossed with displacement. A positive left lean rotates about -forward.
+    axes = np.column_stack((-xy[:, 1], xy[:, 0], np.zeros(len(xy)))) / height
+    lean = Rotation.from_rotvec(axes)
+    rot = heading * lean * heading.inv() * mean
+    # Use the same rotation for the lever trajectory (including vertical
+    # motion) and the angular rates. Differentiate on the native clock.
+    position = lean.apply([0., 0., height])
+    t = np.r_[0., np.cumsum(dt)]
+    velocity = np.gradient(position, t, axis=0, edge_order=2)
+    acceleration = np.gradient(velocity, t, axis=0, edge_order=2)
+    force = rot.inv().apply(heading.apply(acceleration) + GRAVITY)
+    return kinematics_values(rot, force, dt)
+
+
 def standing_values(base, displacement, height, dt, gain, foot=False):
     n = len(base['Accelerometer'])
     q = Rotation.from_quat(base['Orientation'][:, [1, 2, 3, 0]])
@@ -279,13 +326,8 @@ def standing_values(base, displacement, height, dt, gain, foot=False):
         rot = Rotation.from_quat(np.repeat(mean.as_quat()[None], n, axis=0))
         force = rot.inv().apply(np.tile(GRAVITY, (n, 1)))
         return kinematics_values(rot, force, dt)
-    zeros = np.zeros(n)
-    lean = gain * displacement / height
-    # Keep the measured static pose and encode dynamic gravity in its forward/left axes.
-    perturbation = Rotation.from_rotvec(np.column_stack([lean[:, 1], -lean[:, 0], zeros]))
-    rot = mean * perturbation
-    force = rot.inv().apply(np.tile(GRAVITY, (n, 1)))
-    return kinematics_values(rot, force, dt)
+    xy = sway_motion(displacement, dt, gain)
+    return pendulum_values(mean, xy, height, dt)
 
 
 def kinematics_values(rot, acceleration, dt):

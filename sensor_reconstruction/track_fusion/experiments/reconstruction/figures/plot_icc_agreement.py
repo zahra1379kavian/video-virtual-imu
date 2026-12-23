@@ -21,7 +21,7 @@ Run from method1_fixed/ (about 5 s):
 Add `draw` to redraw from the saved table without the bootstrap. Reads agreement_atlas/agreement_atlas_features.csv
 (written by icc_agreement.py) and stops if its ICCs differ from the ones recomputed here.
 
-Writes into main_figures/agreement_atlas/: icc_body_model.png/.pdf, icc_router_change.png/.pdf and
+Writes into main_figures/agreement_atlas/: icc_body_model.png, icc_router_change.png and
 router_change_features.csv (every feature: floored change, its interval, effect).
 
 Neither figure has an axis title or legend (user, 10 Dec); the caption must give them. Figure A: x = agreement of the 3D body
@@ -279,8 +279,7 @@ def draw_body(
                 fontsize=7.8,
                 color=INK,
             )
-        for suffix in ("png", "pdf"):
-            fig.savefig(f"{path}.{suffix}")
+        fig.savefig(f"{path}.png", dpi=450)
         plt.close(fig)
     print(f"Saved {path}.png ({W} x {H:.2f} in)")
 
@@ -393,8 +392,7 @@ def draw_change(feat, path=OUT / "icc_router_change"):
                 fontsize=7.8,
                 color=INK,
             )
-        for suffix in ("png", "pdf"):
-            fig.savefig(f"{path}.{suffix}")
+        fig.savefig(f"{path}.png", dpi=450)
         plt.close(fig)
     print(f"Saved {path}.png ({W} x {H:.2f} in)")
 

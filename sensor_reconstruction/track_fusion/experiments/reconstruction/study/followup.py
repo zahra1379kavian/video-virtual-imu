@@ -412,15 +412,7 @@ def control_clip(job):
             continue
         a = worn["values"]["Accelerometer"][sl]
         b = control["sensors"][sensor]["values"]["Accelerometer"][sl]
-        size = m.p.rms(m.p.band(b, base["fs"], 0.1, 1.0))
-        if size > 1.0e-7:
-            rows.append(
-                meta
-                | dict(
-                    sensor=sensor,
-                    ratio=m.p.rms(m.p.band(a, base["fs"], 0.1, 1.0)) / size,
-                )
-            )
+        rows.append(meta | dict(sensor=sensor) | m.band_ratios(b, a, base["fs"]))
     return rows
 
 
@@ -488,15 +480,9 @@ def ablation(work, workers):
             [value for batch in pool.map(control_clip, train) for value in batch]
         )
         assert calibration.subject.nunique() == 5
-        gains = (
-            calibration.groupby(["subject", "sensor"])
-            .ratio.median()
-            .groupby("sensor")
-            .median()
-            .clip(lower=0.15)
-        )
+        gains = m.fit_gains(calibration)
         evaluation = [
-            (row, gains.to_dict())
+            (row, gains)
             for row in rows.query("cohort == 'evaluation'").to_dict("records")
         ]
         control = pd.DataFrame(
@@ -596,7 +582,7 @@ def recording_rows():
 
 @lru_cache(maxsize=160)
 def rerouted_sway(clip, choices):
-    from reconstruct_sensors_by_camera import compare_pilot as ext
+    from sensor_reconstruction import compare_pilot as ext
 
     row = recording_rows()[clip] | dict(clip_id=clip)
     base = m.p.original(row)
