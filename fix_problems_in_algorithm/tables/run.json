@@ -1,0 +1,41 @@
+{
+  "source_sha256": {
+    "fix_problems_in_algorithm/analytic_pendulum.py": "92220f7f959de48aa63293d8d2a62a989c4f48f100594323bbb74896a013e722",
+    "fix_problems_in_algorithm/environment.sh": "45c4acb9701949930c47b4ed37eb4fa478ca4c02f1fb7fefe3064ddae92cb05c",
+    "fix_problems_in_algorithm/experiment.py": "4fce194623d093082e8bd498f172174866c4e21dd6ab52eb127ab8c16136b325",
+    "fix_problems_in_algorithm/physics_checks.py": "443fa4449b89996a1177aeb43f23092ad8db6b78dc7aef015fbbe5436ed7dead",
+    "fix_problems_in_algorithm/plot_results.py": "95e8f6c8151eeb56fc444f885e4bb6f4d00feabc062fc59e12ce7012e9379358",
+    "fix_problems_in_algorithm/run.sh": "d4056fd4e4c267b48fe7bac498e3bfeb6089cf6ea0b8a2b60a52a31a65b29441",
+    "fix_problems_in_algorithm/summarize.py": "6c0364b6a8c5c37f14040ad3b34bd399039fb685ceb218f4cb97bc64b6060095",
+    "fix_problems_in_algorithm/test_physics.py": "990f896391caff39826266fbfc87a6281bf02a072f59dd468c974b74f927d691",
+    "movement_features/main_code/imu_feature_math.py": "d6d5c87cd376588f54f9f65e75a8235e9eb7b7766bd2e7fff9d9c0dffaa47f6d",
+    "movement_features/main_code/sway_extraction.py": "1b532638b90e045f9a3ba65dc7714c805250e3cd373f92bc2e3c1dc65749908d",
+    "movement_features/main_code/sway_math.py": "427c16f90c9520573678f398a297dd6f7704880f4a4966eaffaa71b8565c6695",
+    "sensor_reconstruction/track_fusion/experiments/reconstruction/fusion_workflow.py": "86649e801d27b680df15de4db7538e598c27279c2ea55a0d786dedb8c4c1ff30",
+    "sensor_reconstruction/track_fusion/experiments/reconstruction/study/reconstruct_virtual_imus.py": "6c58fe4100bd78ce1d4b2f28e80f5e58c8acf3e7843e34d4e9ce044acfc8b884",
+    "sensor_reconstruction/track_fusion/experiments/reconstruction/sway_analysis/controlled.py": "74976b451a19f5c3d56a1765b146dbeab055dbcfa3a0f891cc98fea1f653ec02",
+    "sensor_reconstruction/track_fusion/tracking/motion.py": "1e24f9aae2d9a46cea70f7104eafa2f3931adf21baa189a297cef55fc3d34c18",
+    "sensor_reconstruction/track_fusion/tracking/shared/evaluation.py": "b2effc74b11129f5cfde795f5b9b5ef4bc3bf56a429fcfa7a10f76ab46f2b905"
+  },
+  "device": "CPU",
+  "workers": 6,
+  "python": "3.10.12",
+  "methods": [
+    "body",
+    "legacy",
+    "sign_only",
+    "repo_unit",
+    "repo_bands",
+    "gravity_unit",
+    "analytic_unit",
+    "joint"
+  ],
+  "numpy": "1.24.4",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "development_people": 5,
+  "development_clips": 10,
+  "evaluation_people": 34,
+  "evaluation_clips": 69,
+  "catalog_sha256": "514b3be4f316ba09568dd8e0b9d18610b2214a4a5d55aa0902e66259028e8cb2"
+}

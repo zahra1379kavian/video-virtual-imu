@@ -8,11 +8,11 @@ Your camera measures position, while an accelerometer measures acceleration. To 
 \]
 Each differentiation amplifies measurement noise. Consequently, even small errors in 3D position can produce large acceleration errors.
 ###############################################################################################
-- Problem 2. Your sway reconstruction has a mathematical problem
+<!-- - Problem 2. Your sway reconstruction has a mathematical problem
 The analysis identifies three issues with your tracking-based sway reconstruction.
 1) Incorrect sign: When the participant moves in one direction, the reconstructed acceleration may point in the opposite direction.
 2) Missing translational acceleration: Your model considers the gravitational effect of body tilting but ignores part of the acceleration caused by actual body displacement.
-3) Fixed gain: You multiply the estimated angle by 1.95 regardless of movement frequency.
+3) Fixed gain: You multiply the estimated angle by 1.95 regardless of movement frequency. -->
 ###############################################################################################
 - Problem 3. Some sway movements may be too small for your cameras to capture
 This is potentially one of your most important limitations.
