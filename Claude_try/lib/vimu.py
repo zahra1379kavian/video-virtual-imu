@@ -120,8 +120,9 @@ def waveform_rows(clip, estimate, signal, fs=None, bands=BANDS, lag=0):
         for label, (lo, hi) in bands.items():
             a, b = band(x[sl], fs, lo, hi), band(y[sl], fs, lo, hi)
             row = scores(cross_half(a, b), b)
+            fixed = scores(a, b)          # no fitting to the test clip at all
             row.update(site=name, signal=signal, band=label, seconds=(sl.stop - sl.start) / fs,
-                       r_fixed=scores(a, b)["r"])
+                       r_fixed=fixed["r"], rmse_fixed=fixed["rmse"])
             rows.append(row)
     return rows
 

@@ -72,6 +72,8 @@ def export(row):
             data["body_joints"] = kin["joints"][sl].astype(np.float32)
     source = row.get("motion_source")
     motion = Path(source) if isinstance(source, str) else Path(row["simulated_imu"]).parent / "motion.npz"
+    if motion.is_dir():  # recovered clips point at the folder of the earlier run
+        motion = motion / "simulation/motion.npz"
     if motion.is_file():
         with np.load(motion, allow_pickle=True) as m:
             for key in ("times", "translation", "rotations", "rest", "parents", "betas"):

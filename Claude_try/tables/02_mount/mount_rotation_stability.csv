@@ -1,0 +1,16 @@
+site,angle_from_nominal_deg,spread_between_folds_deg
+lumbar,6.3,6.8
+sternum,9.6,4.9
+forehead,14.2,5.4
+thigh_L,24.6,8.9
+thigh_R,19.6,8.2
+shank_L,37.8,4.0
+shank_R,38.3,5.1
+foot_L,9.9,4.1
+foot_R,10.7,7.3
+upperarm_L,49.6,7.0
+upperarm_R,52.4,8.1
+wrist_L,33.0,5.3
+wrist_R,39.2,5.4
+hand_L,39.5,5.3
+hand_R,45.1,7.7

@@ -1,0 +1,11 @@
+{
+ "name": "pilot_v1",
+ "config": {
+  "steps": 3000,
+  "log_every": 500
+ },
+ "folds": "0",
+ "roles": [
+  "explore"
+ ]
+}
