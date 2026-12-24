@@ -25,7 +25,8 @@ $py Claude_try/lib/dataset.py                          # once: model-ready array
 | `06_features` | Agreement of descriptors and clinical features | `lib/features.py`, `lib/site_features.py` | `06_features/*`, `08_final/*` | Calibration raises ICC; no method raises ranking across people |
 | `07_classification` | Transfer between worn and virtual | `lib/classify.py` | `07_classification/*`, `08_final/*` | Frame and spectrum calibration carry most of the gain |
 | `08_confirm` | Frozen recipe on untouched people | `run_confirm.sh`, `evaluate.py` | `08_final/confirm/*` | See `README.md` at the top of `Claude_try` |
-| `09_report` | Figures | `fig_*.py` | `figures/` | — |
+| `09_report` | Figures and README tables | `fig_*.py`, `make_tables.py` | `figures/`, `08_final/summary_*.md` | — |
+| `10_export` | Virtual IMU files in the study's layout | `export_h5.py` | `private/export/<method>/` | 1,000 files, 35 people, readable by `load_paired_clip` |
 
 Translator runs (`03_translator/run.py --name <name> --config '<json>'`), all with 5 participant-held-out folds on the
 explore people unless stated:

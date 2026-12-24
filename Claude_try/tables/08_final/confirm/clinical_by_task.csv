@@ -1,0 +1,55 @@
+cell,method,icc,pearson,share_icc_at_least_0_5,features
+sit_to_stand,body,0.215,0.5,0.119,126
+sit_to_stand,hyb2_eq2,0.213,0.5,0.167,126
+sit_to_stand,hyb3,0.213,0.5,0.167,126
+sit_to_stand,hyb4,0.213,0.5,0.167,126
+sit_to_stand,hyb5,0.213,0.5,0.167,126
+sit_to_stand,r_mount,0.214,0.526,0.119,126
+sit_to_stand,r_mount_eq2,0.213,0.5,0.167,126
+sit_to_stand,rout,0.215,0.5,0.119,126
+sit_to_stand,tr_v2,0.214,0.413,0.198,126
+sway closed,body,0.111,0.221,0.179,268
+sway closed,hyb2_eq2,0.188,0.308,0.25,268
+sway closed,hyb3,0.149,0.426,0.153,268
+sway closed,hyb4,0.183,0.305,0.134,268
+sway closed,hyb5,0.183,0.305,0.134,268
+sway closed,r_mount,0.084,0.316,0.164,268
+sway closed,r_mount_eq2,0.133,0.354,0.127,268
+sway closed,rout,0.072,0.331,0.149,268
+sway closed,tr_v2,0.117,0.271,0.16,268
+sway open,body,0.164,0.423,0.148,270
+sway open,hyb2_eq2,0.265,0.376,0.189,270
+sway open,hyb3,0.139,0.305,0.133,270
+sway open,hyb4,0.239,0.419,0.215,270
+sway open,hyb5,0.239,0.419,0.215,270
+sway open,r_mount,0.088,0.321,0.137,270
+sway open,r_mount_eq2,0.146,0.33,0.137,270
+sway open,rout,0.076,0.28,0.156,270
+sway open,tr_v2,0.152,0.31,0.122,270
+tug,body,0.56,0.711,0.559,118
+tug,hyb2_eq2,0.612,0.746,0.678,118
+tug,hyb3,0.612,0.746,0.678,118
+tug,hyb4,0.612,0.746,0.678,118
+tug,hyb5,0.612,0.746,0.678,118
+tug,r_mount,0.565,0.703,0.559,118
+tug,r_mount_eq2,0.612,0.746,0.678,118
+tug,rout,0.56,0.711,0.559,118
+tug,tr_v2,0.459,0.643,0.424,118
+turn_360,body,0.363,0.628,0.373,126
+turn_360,hyb2_eq2,0.438,0.668,0.444,126
+turn_360,hyb3,0.438,0.662,0.444,126
+turn_360,hyb4,0.438,0.668,0.444,126
+turn_360,hyb5,0.438,0.662,0.444,126
+turn_360,r_mount,0.358,0.617,0.373,126
+turn_360,r_mount_eq2,0.438,0.662,0.444,126
+turn_360,rout,0.363,0.628,0.373,126
+turn_360,tr_v2,0.362,0.551,0.286,126
+walk,body,0.341,0.515,0.343,140
+walk,hyb2_eq2,0.313,0.492,0.35,140
+walk,hyb3,0.313,0.492,0.35,140
+walk,hyb4,0.313,0.492,0.35,140
+walk,hyb5,0.313,0.492,0.35,140
+walk,r_mount,0.322,0.534,0.35,140
+walk,r_mount_eq2,0.313,0.492,0.35,140
+walk,rout,0.341,0.515,0.343,140
+walk,tr_v2,0.208,0.412,0.257,140

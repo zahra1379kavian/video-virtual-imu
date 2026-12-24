@@ -1,4 +1,28 @@
 direction,value,lower,upper,people,decisions,method,label,sites
+virtual -> virtual,0.8657,0.833,0.9035,23,3423,body,task,all 15 sites
+virtual -> worn,0.799,0.7643,0.8417,23,3423,body,task,all 15 sites
+worn -> virtual,0.6341,0.6121,0.6568,23,3423,body,task,all 15 sites
+worn -> worn,0.9331,0.8824,0.9684,23,3423,body,task,all 15 sites
+virtual -> virtual,0.8563,0.8324,0.8857,23,3423,body,task,lumbar
+virtual -> worn,0.6918,0.6643,0.7222,23,3423,body,task,lumbar
+worn -> virtual,0.6707,0.6359,0.7054,23,3423,body,task,lumbar
+worn -> worn,0.8356,0.8129,0.8658,23,3423,body,task,lumbar
+virtual -> virtual,0.77,0.7239,0.8096,23,3423,body,task,wrist (right)
+virtual -> worn,0.5018,0.4661,0.5315,23,3423,body,task,wrist (right)
+worn -> virtual,0.5526,0.5158,0.5889,23,3423,body,task,wrist (right)
+worn -> worn,0.8556,0.8087,0.8989,23,3423,body,task,wrist (right)
+virtual -> virtual,0.8575,0.8299,0.8932,23,3423,body,task,legs and feet
+virtual -> worn,0.8227,0.792,0.8553,23,3423,body,task,legs and feet
+worn -> virtual,0.7522,0.7265,0.7769,23,3423,body,task,legs and feet
+worn -> worn,0.9385,0.9142,0.9616,23,3423,body,task,legs and feet
+virtual -> virtual,0.4012,0.2691,0.5413,22,45,body,eyes,all 15 sites
+virtual -> worn,0.5356,0.4091,0.6488,22,45,body,eyes,all 15 sites
+worn -> virtual,0.5296,0.4174,0.6423,22,45,body,eyes,all 15 sites
+worn -> worn,0.7095,0.6198,0.8202,22,45,body,eyes,all 15 sites
+virtual -> virtual,0.4032,0.2652,0.5434,22,45,body,eyes,lumbar
+virtual -> worn,0.5731,0.4731,0.6779,22,45,body,eyes,lumbar
+worn -> virtual,0.5158,0.392,0.6325,22,45,body,eyes,lumbar
+worn -> worn,0.7708,0.686,0.8678,22,45,body,eyes,lumbar
 virtual -> virtual,0.866,0.8395,0.8991,23,3423,rout,task,all 15 sites
 virtual -> worn,0.5686,0.53,0.6063,23,3423,rout,task,all 15 sites
 worn -> virtual,0.6356,0.6138,0.6567,23,3423,rout,task,all 15 sites
@@ -23,6 +47,30 @@ virtual -> virtual,0.6087,0.5059,0.7252,22,45,rout,eyes,lumbar
 virtual -> worn,0.5099,0.4071,0.6156,22,45,rout,eyes,lumbar
 worn -> virtual,0.5652,0.4876,0.6621,22,45,rout,eyes,lumbar
 worn -> worn,0.7708,0.686,0.8678,22,45,rout,eyes,lumbar
+virtual -> virtual,0.9397,0.9132,0.9693,23,3423,r_mount,task,all 15 sites
+virtual -> worn,0.6512,0.6142,0.6896,23,3423,r_mount,task,all 15 sites
+worn -> virtual,0.7508,0.7112,0.7929,23,3423,r_mount,task,all 15 sites
+worn -> worn,0.9331,0.8824,0.9684,23,3423,r_mount,task,all 15 sites
+virtual -> virtual,0.8471,0.8206,0.8727,23,3423,r_mount,task,lumbar
+virtual -> worn,0.659,0.6259,0.6962,23,3423,r_mount,task,lumbar
+worn -> virtual,0.6722,0.6361,0.7052,23,3423,r_mount,task,lumbar
+worn -> worn,0.8356,0.8129,0.8658,23,3423,r_mount,task,lumbar
+virtual -> virtual,0.8432,0.7953,0.8957,23,3423,r_mount,task,wrist (right)
+virtual -> worn,0.608,0.5886,0.6334,23,3423,r_mount,task,wrist (right)
+worn -> virtual,0.6056,0.5608,0.6464,23,3423,r_mount,task,wrist (right)
+worn -> worn,0.8556,0.8087,0.8989,23,3423,r_mount,task,wrist (right)
+virtual -> virtual,0.9449,0.9195,0.9695,23,3423,r_mount,task,legs and feet
+virtual -> worn,0.7511,0.7175,0.7829,23,3423,r_mount,task,legs and feet
+worn -> virtual,0.7959,0.7525,0.8459,23,3423,r_mount,task,legs and feet
+worn -> worn,0.9385,0.9142,0.9616,23,3423,r_mount,task,legs and feet
+virtual -> virtual,0.5534,0.3822,0.7253,22,45,r_mount,eyes,all 15 sites
+virtual -> worn,0.4792,0.4318,0.5038,22,45,r_mount,eyes,all 15 sites
+worn -> virtual,0.4941,0.4109,0.5744,22,45,r_mount,eyes,all 15 sites
+worn -> worn,0.7095,0.6198,0.8202,22,45,r_mount,eyes,all 15 sites
+virtual -> virtual,0.6166,0.498,0.7459,22,45,r_mount,eyes,lumbar
+virtual -> worn,0.4911,0.3977,0.581,22,45,r_mount,eyes,lumbar
+worn -> virtual,0.587,0.5059,0.6759,22,45,r_mount,eyes,lumbar
+worn -> worn,0.7708,0.686,0.8678,22,45,r_mount,eyes,lumbar
 virtual -> virtual,0.9706,0.9601,0.983,23,3423,r_mount_eq2,task,all 15 sites
 virtual -> worn,0.7328,0.7015,0.7638,23,3423,r_mount_eq2,task,all 15 sites
 worn -> virtual,0.9074,0.8857,0.9267,23,3423,r_mount_eq2,task,all 15 sites
@@ -47,6 +95,30 @@ virtual -> virtual,0.5217,0.3916,0.6529,22,45,r_mount_eq2,eyes,lumbar
 virtual -> worn,0.4802,0.3926,0.5474,22,45,r_mount_eq2,eyes,lumbar
 worn -> virtual,0.6047,0.5496,0.6856,22,45,r_mount_eq2,eyes,lumbar
 worn -> worn,0.7708,0.686,0.8678,22,45,r_mount_eq2,eyes,lumbar
+virtual -> virtual,0.9726,0.9558,0.9868,23,3423,tr_v2,task,all 15 sites
+virtual -> worn,0.7279,0.6767,0.7696,23,3423,tr_v2,task,all 15 sites
+worn -> virtual,0.7843,0.7633,0.8017,23,3423,tr_v2,task,all 15 sites
+worn -> worn,0.9331,0.8824,0.9684,23,3423,tr_v2,task,all 15 sites
+virtual -> virtual,0.9134,0.8922,0.9379,23,3423,tr_v2,task,lumbar
+virtual -> worn,0.5865,0.5305,0.6432,23,3423,tr_v2,task,lumbar
+worn -> virtual,0.7971,0.7683,0.8303,23,3423,tr_v2,task,lumbar
+worn -> worn,0.8356,0.8129,0.8658,23,3423,tr_v2,task,lumbar
+virtual -> virtual,0.8492,0.7966,0.8982,23,3423,tr_v2,task,wrist (right)
+virtual -> worn,0.7323,0.69,0.7698,23,3423,tr_v2,task,wrist (right)
+worn -> virtual,0.6951,0.6566,0.7366,23,3423,tr_v2,task,wrist (right)
+worn -> worn,0.8556,0.8087,0.8989,23,3423,tr_v2,task,wrist (right)
+virtual -> virtual,0.919,0.8931,0.947,23,3423,tr_v2,task,legs and feet
+virtual -> worn,0.7629,0.7247,0.8044,23,3423,tr_v2,task,legs and feet
+worn -> virtual,0.7778,0.7588,0.7972,23,3423,tr_v2,task,legs and feet
+worn -> worn,0.9385,0.9142,0.9616,23,3423,tr_v2,task,legs and feet
+virtual -> virtual,0.4664,0.3527,0.583,22,45,tr_v2,eyes,all 15 sites
+virtual -> worn,0.581,0.4943,0.6839,22,45,tr_v2,eyes,all 15 sites
+worn -> virtual,0.6008,0.4901,0.7292,22,45,tr_v2,eyes,all 15 sites
+worn -> worn,0.7095,0.6198,0.8202,22,45,tr_v2,eyes,all 15 sites
+virtual -> virtual,0.585,0.4691,0.7169,22,45,tr_v2,eyes,lumbar
+virtual -> worn,0.5455,0.4822,0.6193,22,45,tr_v2,eyes,lumbar
+worn -> virtual,0.6779,0.5197,0.8221,22,45,tr_v2,eyes,lumbar
+worn -> worn,0.7708,0.686,0.8678,22,45,tr_v2,eyes,lumbar
 virtual -> virtual,0.9647,0.9519,0.9803,23,3423,hyb2_eq2,task,all 15 sites
 virtual -> worn,0.816,0.7771,0.8497,23,3423,hyb2_eq2,task,all 15 sites
 worn -> virtual,0.8244,0.7828,0.8601,23,3423,hyb2_eq2,task,all 15 sites

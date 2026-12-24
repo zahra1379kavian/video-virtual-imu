@@ -31,7 +31,8 @@ def grouped(ax, table, value, tasks, ylim, label_fmt="{:.2f}"):
                 if np.isfinite(bar.get_height()):
                     ax.text(bar.get_x() + bar.get_width() / 2, max(bar.get_height(), 0) + 0.012 * (ylim[1] - ylim[0]) * 1.2, label_fmt.format(bar.get_height()),
                             ha="center", va="bottom", fontsize=6.5)
-    ax.set_xticks(x, [style.TASK_LABEL[t].replace("Timed Up and Go", "TUG").replace("Standing sway", "Sway") for t in tasks])
+    short = {"walk": "Walking", "tug": "TUG", "turn_360": "360°\nturn", "sit_to_stand": "Sit-to-\nstand", "sway": "Sway"}
+    ax.set_xticks(x, [short[t] for t in tasks])
     ax.set_ylim(*ylim)
     ax.grid(axis="x", visible=False)
 
@@ -76,8 +77,10 @@ for ax, (signal, name) in zip(axes, (("acc", "Accelerometer"), ("gyr", "Gyroscop
     ax.grid(axis="x", visible=False)
 axes[0].set_ylabel("Virtual / worn amplitude")
 handles, names = axes[0].get_legend_handles_labels()
-fig.legend(handles, names, loc="upper left", bbox_to_anchor=(0.005, 1.0), ncol=2, fontsize=8)
-fig.tight_layout(rect=(0, 0, 1, 0.86))
+fig.suptitle("Amplitude by frequency band in walking", x=0.01, y=1.0, ha="left", fontsize=11, fontweight="bold")
+fig.legend(handles, names, loc="upper left", bbox_to_anchor=(0.005, 0.95), ncol=4, fontsize=7.5)
+fig.text(0.01, -0.02, f"{PEOPLE}. Dashed line: equal amplitude.", fontsize=7.5, color=style.MUTED)
+fig.tight_layout(rect=(0, 0, 1, 0.88))
 style.save(fig, F / f"fig5_amplitude_by_band_{GROUP}.png")
 
 # Figure 6: classification transfer
@@ -101,13 +104,16 @@ for ax, direction, title in zip(axes, ("worn -> virtual", "virtual -> worn"), ("
     ax.text(x[-1] + 0.46, ref.iloc[-1], "worn on\nworn", fontsize=7, va="center", ha="left", color=style.INK)
     ax.set_xticks(x, [s.replace(" (right)", "") for s in sets])
     ax.set_title(title, fontsize=9.5)
-    ax.set_ylim(0.2, 1.05)
+    ax.set_ylim(0, 1.08)
+    ax.set_xlim(-0.85, len(sets) - 0.25)
+    ax.axhline(0.2, color=style.MUTED, lw=0.8, ls=(0, (4, 3)), zorder=0)
     ax.grid(axis="x", visible=False)
+axes[0].text(-0.83, 0.215, "chance", fontsize=7, color=style.MUTED, va="bottom")
 axes[0].set_ylabel("Balanced accuracy, five tasks")
 handles, names = axes[0].get_legend_handles_labels()
-fig.suptitle("Task recognition across worn and virtual signals (chance 0.20)", x=0.01, y=1.0, ha="left", fontsize=11, fontweight="bold")
+fig.suptitle("Task recognition across worn and virtual signals", x=0.01, y=1.0, ha="left", fontsize=11, fontweight="bold")
 fig.legend(handles, names, loc="upper left", bbox_to_anchor=(0.005, 0.95), ncol=4, fontsize=8)
-fig.text(0.01, -0.02, f"{PEOPLE}. Bars: 95% intervals from participant resamples. Black line: worn-trained, worn-tested with the same features.", fontsize=7.5, color=style.MUTED)
+fig.text(0.01, -0.02, f"{PEOPLE}. Whiskers: 95% intervals from participant resamples. Black line: worn-trained, worn-tested with the same features.", fontsize=7.5, color=style.MUTED)
 fig.tight_layout(rect=(0, 0, 0.97, 0.9))
 style.save(fig, F / f"fig6_classification_{GROUP}.png")
 
@@ -127,7 +133,7 @@ for k, (key, label) in enumerate(METHODS):
     bars = axes[2].bar(x + (k - (len(METHODS) - 1) / 2) * width, v, width * 0.92, color=COLOR[key], edgecolor="white", linewidth=0.8)
     if key in ("body", RECOMMENDED):
         style.bar_labels(axes[2], bars, dy=0.012, size=6.5)
-axes[2].set_xticks(x, ["Walking", "TUG", "360° turn", "Sit-to-\nstand", "Sway,\nopen", "Sway,\nclosed"])
+axes[2].set_xticks(x, ["Walking", "TUG", "360°\nturn", "Sit-to-\nstand", "Sway,\nopen", "Sway,\nclosed"])
 axes[2].set_ylim(0, 1)
 axes[2].grid(axis="x", visible=False)
 axes[2].set_title("The report's clinical features: median ICC(A,1)", fontsize=9.5)
