@@ -22,7 +22,10 @@ import vimu
 UP = np.array([0.0, 0.0, 1.0])
 LO, HI = 0.1, 6.0
 HI_TARGET = 12.0
-FILE = vimu.PRIVATE / "dataset_v2.pkl"
+import os
+# dataset_v2: the report's routed export as the second input block. dataset_v3 (experiments/15_sway/b_build_rout2.py):
+# the same with the standing clips' block rebuilt from 30 Hz full-resolution tracks. Select with CLAUDE_TRY_DATASET.
+FILE = vimu.PRIVATE / (os.environ.get("CLAUDE_TRY_DATASET", "dataset_v2") + ".pkl")
 
 
 def target_band(x, fs):

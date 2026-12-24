@@ -1,0 +1,33 @@
+{
+ "name": "tr_tat",
+ "config": {
+  "width": 96,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32
+  ],
+  "dropout": 0.3,
+  "weight_decay": 0.05,
+  "mirror": 0.5,
+  "steps": 800,
+  "lr": 0.001,
+  "noise": 0.1,
+  "site_drop": 0.15,
+  "log_every": 400,
+  "inputs": [
+   "body",
+   "rout",
+   "grav",
+   "x:tat_all_x1",
+   "task"
+  ]
+ },
+ "folds": "0,1,2,3,4",
+ "roles": [
+  "explore"
+ ]
+}

@@ -64,6 +64,21 @@ def kat(clip_id):
     return _KAT[clip_id]
 
 
+_EXTRA = {}
+
+
+def extra(name, clip_id):
+    """Any further (T, 45) accelerometer-like input block stored as private/<name>.pkl, {clip_id: array}.
+
+    Used as "x:<name>" in a config's inputs, e.g. "x:tat_all_x1" for the track-anchored translation of experiment 13.
+    """
+    if name not in _EXTRA:
+        import pickle
+        with (vimu.PRIVATE / f"{name}.pkl").open("rb") as f:
+            _EXTRA[name] = pickle.load(f)
+    return _EXTRA[name][clip_id]
+
+
 def features(item, scales, use=("body", "rout", "grav", "task")):
     """(T, C) network input for one clip."""
     k = TASKS.index(item["task"])
@@ -77,6 +92,9 @@ def features(item, scales, use=("body", "rout", "grav", "task")):
         cols.append(item["x_grav"])
     if "kat" in use:
         cols.append(kat(item["clip_id"]) / scales.x[k][:45])        # scaled like the body accelerometer
+    for name in use:
+        if name.startswith("x:"):
+            cols.append(extra(name[2:], item["clip_id"]) / scales.x[k][:45])
     if "task" in use:
         onehot = np.zeros((len(x), len(TASKS)), np.float32)
         onehot[:, k] = 1
@@ -167,6 +185,7 @@ def input_layout(use):
         layout += ["acc"]
     if "kat" in use:
         layout += ["acc"]
+    layout += ["acc" for name in use if name.startswith("x:")]
     if "task" in use:
         layout += ["task"]
     return layout

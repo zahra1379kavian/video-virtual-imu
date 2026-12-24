@@ -1,0 +1,513 @@
+task,band,group,oracle,r,ratio,people
+sit_to_stand,0.1-1,arm,depth,0.969,1.011,33
+sit_to_stand,0.1-1,arm,image plane,0.979,0.982,33
+sit_to_stand,0.1-1,arm,"image plane, no fast depth",0.982,0.964,33
+sit_to_stand,0.1-1,arm,lateral,0.96,1.017,33
+sit_to_stand,0.1-1,arm,lateral+depth,0.982,1.034,33
+sit_to_stand,0.1-1,arm,vertical,0.965,0.959,33
+sit_to_stand,0.1-1,arm,video,0.944,0.994,33
+sit_to_stand,0.1-1,arm,"video, no fast depth",0.947,0.974,33
+sit_to_stand,0.1-1,foot,depth,0.895,1.076,33
+sit_to_stand,0.1-1,foot,image plane,0.932,1.029,33
+sit_to_stand,0.1-1,foot,"image plane, no fast depth",0.948,1.004,33
+sit_to_stand,0.1-1,foot,lateral,0.881,1.091,33
+sit_to_stand,0.1-1,foot,lateral+depth,0.943,1.064,33
+sit_to_stand,0.1-1,foot,vertical,0.882,1.035,33
+sit_to_stand,0.1-1,foot,video,0.835,1.096,33
+sit_to_stand,0.1-1,foot,"video, no fast depth",0.846,1.073,33
+sit_to_stand,0.1-1,leg,depth,0.977,0.996,33
+sit_to_stand,0.1-1,leg,image plane,0.987,0.977,33
+sit_to_stand,0.1-1,leg,"image plane, no fast depth",0.988,0.965,33
+sit_to_stand,0.1-1,leg,lateral,0.971,0.988,33
+sit_to_stand,0.1-1,leg,lateral+depth,0.988,1.014,33
+sit_to_stand,0.1-1,leg,vertical,0.978,0.95,33
+sit_to_stand,0.1-1,leg,video,0.96,0.966,33
+sit_to_stand,0.1-1,leg,"video, no fast depth",0.961,0.953,33
+sit_to_stand,0.1-1,trunk,depth,0.977,0.976,33
+sit_to_stand,0.1-1,trunk,image plane,0.982,0.979,33
+sit_to_stand,0.1-1,trunk,"image plane, no fast depth",0.983,0.962,33
+sit_to_stand,0.1-1,trunk,lateral,0.968,0.978,33
+sit_to_stand,0.1-1,trunk,lateral+depth,0.986,1.004,33
+sit_to_stand,0.1-1,trunk,vertical,0.973,0.969,33
+sit_to_stand,0.1-1,trunk,video,0.96,0.957,33
+sit_to_stand,0.1-1,trunk,"video, no fast depth",0.961,0.947,33
+sit_to_stand,1-3,arm,depth,0.732,1.096,33
+sit_to_stand,1-3,arm,image plane,0.786,1.062,33
+sit_to_stand,1-3,arm,"image plane, no fast depth",0.902,0.916,33
+sit_to_stand,1-3,arm,lateral,0.625,1.13,33
+sit_to_stand,1-3,arm,lateral+depth,0.82,1.073,33
+sit_to_stand,1-3,arm,vertical,0.694,1.086,33
+sit_to_stand,1-3,arm,video,0.544,1.149,33
+sit_to_stand,1-3,arm,"video, no fast depth",0.613,1.009,33
+sit_to_stand,1-3,foot,depth,0.574,1.415,33
+sit_to_stand,1-3,foot,image plane,0.652,1.293,33
+sit_to_stand,1-3,foot,"image plane, no fast depth",0.868,0.823,33
+sit_to_stand,1-3,foot,lateral,0.494,1.592,33
+sit_to_stand,1-3,foot,lateral+depth,0.731,1.359,33
+sit_to_stand,1-3,foot,vertical,0.491,1.332,33
+sit_to_stand,1-3,foot,video,0.354,1.617,33
+sit_to_stand,1-3,foot,"video, no fast depth",0.397,1.272,33
+sit_to_stand,1-3,leg,depth,0.689,1.041,33
+sit_to_stand,1-3,leg,image plane,0.752,0.966,33
+sit_to_stand,1-3,leg,"image plane, no fast depth",0.819,0.749,33
+sit_to_stand,1-3,leg,lateral,0.611,1.075,33
+sit_to_stand,1-3,leg,lateral+depth,0.847,1.106,33
+sit_to_stand,1-3,leg,vertical,0.582,0.876,33
+sit_to_stand,1-3,leg,video,0.439,0.996,33
+sit_to_stand,1-3,leg,"video, no fast depth",0.417,0.789,33
+sit_to_stand,1-3,trunk,depth,0.741,1.051,33
+sit_to_stand,1-3,trunk,image plane,0.805,1.073,33
+sit_to_stand,1-3,trunk,"image plane, no fast depth",0.919,0.893,33
+sit_to_stand,1-3,trunk,lateral,0.641,1.075,33
+sit_to_stand,1-3,trunk,lateral+depth,0.833,1.005,33
+sit_to_stand,1-3,trunk,vertical,0.717,1.119,33
+sit_to_stand,1-3,trunk,video,0.564,1.118,33
+sit_to_stand,1-3,trunk,"video, no fast depth",0.639,0.936,33
+sit_to_stand,3-6,arm,depth,0.222,1.46,33
+sit_to_stand,3-6,arm,image plane,0.543,1.504,33
+sit_to_stand,3-6,arm,"image plane, no fast depth",0.866,0.891,33
+sit_to_stand,3-6,arm,lateral,0.159,1.7,33
+sit_to_stand,3-6,arm,lateral+depth,0.404,1.264,33
+sit_to_stand,3-6,arm,vertical,0.373,1.675,33
+sit_to_stand,3-6,arm,video,0.036,1.848,33
+sit_to_stand,3-6,arm,"video, no fast depth",0.049,1.372,33
+sit_to_stand,3-6,foot,depth,0.393,1.527,33
+sit_to_stand,3-6,foot,image plane,0.539,1.34,33
+sit_to_stand,3-6,foot,"image plane, no fast depth",0.767,0.729,33
+sit_to_stand,3-6,foot,lateral,0.301,1.814,33
+sit_to_stand,3-6,foot,lateral+depth,0.61,1.533,33
+sit_to_stand,3-6,foot,vertical,0.273,1.284,33
+sit_to_stand,3-6,foot,video,0.076,1.769,33
+sit_to_stand,3-6,foot,"video, no fast depth",0.082,1.33,33
+sit_to_stand,3-6,leg,depth,0.381,1.208,33
+sit_to_stand,3-6,leg,image plane,0.602,1.098,33
+sit_to_stand,3-6,leg,"image plane, no fast depth",0.776,0.767,33
+sit_to_stand,3-6,leg,lateral,0.328,1.379,33
+sit_to_stand,3-6,leg,lateral+depth,0.65,1.279,33
+sit_to_stand,3-6,leg,vertical,0.272,0.977,33
+sit_to_stand,3-6,leg,video,0.051,1.298,33
+sit_to_stand,3-6,leg,"video, no fast depth",0.045,1.0,33
+sit_to_stand,3-6,trunk,depth,0.185,1.477,33
+sit_to_stand,3-6,trunk,image plane,0.569,1.584,33
+sit_to_stand,3-6,trunk,"image plane, no fast depth",0.913,0.91,33
+sit_to_stand,3-6,trunk,lateral,0.117,1.766,33
+sit_to_stand,3-6,trunk,lateral+depth,0.323,1.214,33
+sit_to_stand,3-6,trunk,vertical,0.426,1.801,33
+sit_to_stand,3-6,trunk,video,0.045,1.952,33
+sit_to_stand,3-6,trunk,"video, no fast depth",0.057,1.4,33
+sit_to_stand,full,arm,depth,0.873,1.025,33
+sit_to_stand,full,arm,image plane,0.921,1.013,33
+sit_to_stand,full,arm,"image plane, no fast depth",0.96,0.954,33
+sit_to_stand,full,arm,lateral,0.837,1.047,33
+sit_to_stand,full,arm,lateral+depth,0.915,1.036,33
+sit_to_stand,full,arm,vertical,0.875,1.002,33
+sit_to_stand,full,arm,video,0.791,1.036,33
+sit_to_stand,full,arm,"video, no fast depth",0.822,0.978,33
+sit_to_stand,full,foot,depth,0.661,1.244,33
+sit_to_stand,full,foot,image plane,0.747,1.136,33
+sit_to_stand,full,foot,"image plane, no fast depth",0.873,0.914,33
+sit_to_stand,full,foot,lateral,0.601,1.353,33
+sit_to_stand,full,foot,lateral+depth,0.789,1.24,33
+sit_to_stand,full,foot,vertical,0.602,1.131,33
+sit_to_stand,full,foot,video,0.476,1.341,33
+sit_to_stand,full,foot,"video, no fast depth",0.521,1.165,33
+sit_to_stand,full,leg,depth,0.866,1.004,33
+sit_to_stand,full,leg,image plane,0.911,0.971,33
+sit_to_stand,full,leg,"image plane, no fast depth",0.938,0.912,33
+sit_to_stand,full,leg,lateral,0.826,1.01,33
+sit_to_stand,full,leg,lateral+depth,0.923,1.039,33
+sit_to_stand,full,leg,vertical,0.852,0.926,33
+sit_to_stand,full,leg,video,0.762,0.971,33
+sit_to_stand,full,leg,"video, no fast depth",0.773,0.916,33
+sit_to_stand,full,trunk,depth,0.889,0.985,33
+sit_to_stand,full,trunk,image plane,0.931,1.017,33
+sit_to_stand,full,trunk,"image plane, no fast depth",0.969,0.949,33
+sit_to_stand,full,trunk,lateral,0.856,1.002,33
+sit_to_stand,full,trunk,lateral+depth,0.925,0.995,33
+sit_to_stand,full,trunk,vertical,0.893,1.029,33
+sit_to_stand,full,trunk,video,0.821,1.0,33
+sit_to_stand,full,trunk,"video, no fast depth",0.848,0.944,33
+tug,0.1-1,arm,depth,0.864,1.033,25
+tug,0.1-1,arm,image plane,0.853,1.109,25
+tug,0.1-1,arm,"image plane, no fast depth",0.864,1.022,25
+tug,0.1-1,arm,lateral,0.8,1.114,25
+tug,0.1-1,arm,lateral+depth,0.953,1.011,25
+tug,0.1-1,arm,vertical,0.778,1.138,25
+tug,0.1-1,arm,video,0.724,1.141,25
+tug,0.1-1,arm,"video, no fast depth",0.733,1.058,25
+tug,0.1-1,foot,depth,0.831,0.956,25
+tug,0.1-1,foot,image plane,0.799,1.206,25
+tug,0.1-1,foot,"image plane, no fast depth",0.726,0.844,25
+tug,0.1-1,foot,lateral,0.735,1.205,25
+tug,0.1-1,foot,lateral+depth,0.953,1.007,25
+tug,0.1-1,foot,vertical,0.664,1.171,25
+tug,0.1-1,foot,video,0.596,1.168,25
+tug,0.1-1,foot,"video, no fast depth",0.452,0.783,25
+tug,0.1-1,leg,depth,0.837,0.991,25
+tug,0.1-1,leg,image plane,0.748,1.121,25
+tug,0.1-1,leg,"image plane, no fast depth",0.795,0.999,25
+tug,0.1-1,leg,lateral,0.675,1.12,25
+tug,0.1-1,leg,lateral+depth,0.955,1.0,25
+tug,0.1-1,leg,vertical,0.619,1.13,25
+tug,0.1-1,leg,video,0.543,1.133,25
+tug,0.1-1,leg,"video, no fast depth",0.549,0.984,25
+tug,0.1-1,trunk,depth,0.88,1.013,25
+tug,0.1-1,trunk,image plane,0.871,1.13,25
+tug,0.1-1,trunk,"image plane, no fast depth",0.903,1.047,25
+tug,0.1-1,trunk,lateral,0.82,1.126,25
+tug,0.1-1,trunk,lateral+depth,0.956,1.002,25
+tug,0.1-1,trunk,vertical,0.807,1.141,25
+tug,0.1-1,trunk,video,0.75,1.137,25
+tug,0.1-1,trunk,"video, no fast depth",0.785,1.057,25
+tug,1-3,arm,depth,0.567,1.198,25
+tug,1-3,arm,image plane,0.585,1.602,25
+tug,1-3,arm,"image plane, no fast depth",0.772,0.962,25
+tug,1-3,arm,lateral,0.433,1.646,25
+tug,1-3,arm,lateral+depth,0.741,1.082,25
+tug,1-3,arm,vertical,0.481,1.681,25
+tug,1-3,arm,video,0.35,1.725,25
+tug,1-3,arm,"video, no fast depth",0.349,1.145,25
+tug,1-3,foot,depth,0.757,0.976,25
+tug,1-3,foot,image plane,0.71,1.229,25
+tug,1-3,foot,"image plane, no fast depth",0.349,0.621,25
+tug,1-3,foot,lateral,0.626,1.248,25
+tug,1-3,foot,lateral+depth,0.918,0.987,25
+tug,1-3,foot,vertical,0.571,1.197,25
+tug,1-3,foot,video,0.482,1.223,25
+tug,1-3,foot,"video, no fast depth",-0.02,0.61,25
+tug,1-3,leg,depth,0.662,0.952,25
+tug,1-3,leg,image plane,0.594,1.268,25
+tug,1-3,leg,"image plane, no fast depth",0.659,0.771,25
+tug,1-3,leg,lateral,0.471,1.272,25
+tug,1-3,leg,lateral+depth,0.869,0.987,25
+tug,1-3,leg,vertical,0.428,1.215,25
+tug,1-3,leg,video,0.286,1.229,25
+tug,1-3,leg,"video, no fast depth",0.206,0.7,25
+tug,1-3,trunk,depth,0.571,1.144,25
+tug,1-3,trunk,image plane,0.567,1.892,25
+tug,1-3,trunk,"image plane, no fast depth",0.891,0.926,25
+tug,1-3,trunk,lateral,0.425,1.89,25
+tug,1-3,trunk,lateral+depth,0.747,1.017,25
+tug,1-3,trunk,vertical,0.491,1.967,25
+tug,1-3,trunk,video,0.354,1.969,25
+tug,1-3,trunk,"video, no fast depth",0.436,1.077,25
+tug,3-6,arm,depth,0.249,1.339,25
+tug,3-6,arm,image plane,0.372,2.186,25
+tug,3-6,arm,"image plane, no fast depth",0.836,0.871,25
+tug,3-6,arm,lateral,0.124,2.231,25
+tug,3-6,arm,lateral+depth,0.491,1.073,25
+tug,3-6,arm,vertical,0.262,2.313,25
+tug,3-6,arm,video,0.038,2.356,25
+tug,3-6,arm,"video, no fast depth",0.042,1.226,25
+tug,3-6,foot,depth,0.534,1.034,25
+tug,3-6,foot,image plane,0.627,1.103,25
+tug,3-6,foot,"image plane, no fast depth",0.679,0.905,25
+tug,3-6,foot,lateral,0.365,1.075,25
+tug,3-6,foot,lateral+depth,0.687,1.048,25
+tug,3-6,foot,vertical,0.484,1.102,25
+tug,3-6,foot,video,0.206,1.039,25
+tug,3-6,foot,"video, no fast depth",0.17,0.832,25
+tug,3-6,leg,depth,0.54,0.944,25
+tug,3-6,leg,image plane,0.514,1.211,25
+tug,3-6,leg,"image plane, no fast depth",0.723,0.747,25
+tug,3-6,leg,lateral,0.335,1.21,25
+tug,3-6,leg,lateral+depth,0.78,0.998,25
+tug,3-6,leg,vertical,0.295,1.159,25
+tug,3-6,leg,video,0.098,1.144,25
+tug,3-6,leg,"video, no fast depth",0.063,0.65,25
+tug,3-6,trunk,depth,0.197,1.412,25
+tug,3-6,trunk,image plane,0.358,2.688,25
+tug,3-6,trunk,"image plane, no fast depth",0.895,0.891,25
+tug,3-6,trunk,lateral,0.138,2.721,25
+tug,3-6,trunk,lateral+depth,0.477,1.004,25
+tug,3-6,trunk,vertical,0.266,2.875,25
+tug,3-6,trunk,video,0.055,2.904,25
+tug,3-6,trunk,"video, no fast depth",0.04,1.331,25
+tug,full,arm,depth,0.676,1.066,25
+tug,full,arm,image plane,0.682,1.384,25
+tug,full,arm,"image plane, no fast depth",0.815,1.01,25
+tug,full,arm,lateral,0.548,1.389,25
+tug,full,arm,lateral+depth,0.828,1.002,25
+tug,full,arm,vertical,0.596,1.428,25
+tug,full,arm,video,0.467,1.44,25
+tug,full,arm,"video, no fast depth",0.51,1.078,25
+tug,full,foot,depth,0.724,0.951,25
+tug,full,foot,image plane,0.752,1.168,25
+tug,full,foot,"image plane, no fast depth",0.633,0.801,25
+tug,full,foot,lateral,0.602,1.128,25
+tug,full,foot,lateral+depth,0.857,0.982,25
+tug,full,foot,vertical,0.642,1.141,25
+tug,full,foot,video,0.484,1.09,25
+tug,full,foot,"video, no fast depth",0.26,0.715,25
+tug,full,leg,depth,0.701,0.938,25
+tug,full,leg,image plane,0.668,1.145,25
+tug,full,leg,"image plane, no fast depth",0.719,0.86,25
+tug,full,leg,lateral,0.509,1.12,25
+tug,full,leg,lateral+depth,0.871,0.985,25
+tug,full,leg,vertical,0.528,1.103,25
+tug,full,leg,video,0.367,1.076,25
+tug,full,leg,"video, no fast depth",0.318,0.77,25
+tug,full,trunk,depth,0.695,1.047,25
+tug,full,trunk,image plane,0.677,1.54,25
+tug,full,trunk,"image plane, no fast depth",0.886,1.04,25
+tug,full,trunk,lateral,0.562,1.536,25
+tug,full,trunk,lateral+depth,0.845,1.005,25
+tug,full,trunk,vertical,0.594,1.568,25
+tug,full,trunk,video,0.489,1.568,25
+tug,full,trunk,"video, no fast depth",0.606,1.083,25
+turn_360,0.1-1,arm,depth,0.816,1.144,33
+turn_360,0.1-1,arm,image plane,0.77,1.239,33
+turn_360,0.1-1,arm,"image plane, no fast depth",0.82,1.033,33
+turn_360,0.1-1,arm,lateral,0.745,1.262,33
+turn_360,0.1-1,arm,lateral+depth,0.961,1.025,33
+turn_360,0.1-1,arm,vertical,0.667,1.367,33
+turn_360,0.1-1,arm,video,0.647,1.388,33
+turn_360,0.1-1,arm,"video, no fast depth",0.669,1.181,33
+turn_360,0.1-1,foot,depth,0.801,0.967,33
+turn_360,0.1-1,foot,image plane,0.766,1.064,33
+turn_360,0.1-1,foot,"image plane, no fast depth",0.784,0.842,33
+turn_360,0.1-1,foot,lateral,0.753,1.063,33
+turn_360,0.1-1,foot,lateral+depth,0.989,0.997,33
+turn_360,0.1-1,foot,vertical,0.551,1.115,33
+turn_360,0.1-1,foot,video,0.538,1.115,33
+turn_360,0.1-1,foot,"video, no fast depth",0.52,0.857,33
+turn_360,0.1-1,leg,depth,0.816,1.001,33
+turn_360,0.1-1,leg,image plane,0.735,1.086,33
+turn_360,0.1-1,leg,"image plane, no fast depth",0.789,0.942,33
+turn_360,0.1-1,leg,lateral,0.713,1.091,33
+turn_360,0.1-1,leg,lateral+depth,0.985,1.009,33
+turn_360,0.1-1,leg,vertical,0.538,1.11,33
+turn_360,0.1-1,leg,video,0.516,1.117,33
+turn_360,0.1-1,leg,"video, no fast depth",0.542,0.971,33
+turn_360,0.1-1,trunk,depth,0.886,1.081,33
+turn_360,0.1-1,trunk,image plane,0.809,1.261,33
+turn_360,0.1-1,trunk,"image plane, no fast depth",0.856,1.087,33
+turn_360,0.1-1,trunk,lateral,0.797,1.264,33
+turn_360,0.1-1,trunk,lateral+depth,0.984,1.002,33
+turn_360,0.1-1,trunk,vertical,0.753,1.338,33
+turn_360,0.1-1,trunk,video,0.74,1.34,33
+turn_360,0.1-1,trunk,"video, no fast depth",0.772,1.151,33
+turn_360,1-3,arm,depth,0.404,1.867,33
+turn_360,1-3,arm,image plane,0.416,2.01,33
+turn_360,1-3,arm,"image plane, no fast depth",0.683,0.954,33
+turn_360,1-3,arm,lateral,0.326,2.203,33
+turn_360,1-3,arm,lateral+depth,0.668,1.339,33
+turn_360,1-3,arm,vertical,0.286,2.36,33
+turn_360,1-3,arm,video,0.214,2.537,33
+turn_360,1-3,arm,"video, no fast depth",0.205,1.787,33
+turn_360,1-3,foot,depth,0.702,0.954,33
+turn_360,1-3,foot,image plane,0.712,1.007,33
+turn_360,1-3,foot,"image plane, no fast depth",0.722,0.689,33
+turn_360,1-3,foot,lateral,0.678,1.012,33
+turn_360,1-3,foot,lateral+depth,0.968,1.001,33
+turn_360,1-3,foot,vertical,0.41,1.027,33
+turn_360,1-3,foot,video,0.377,1.035,33
+turn_360,1-3,foot,"video, no fast depth",0.255,0.697,33
+turn_360,1-3,leg,depth,0.643,0.998,33
+turn_360,1-3,leg,image plane,0.626,1.047,33
+turn_360,1-3,leg,"image plane, no fast depth",0.742,0.792,33
+turn_360,1-3,leg,lateral,0.566,1.05,33
+turn_360,1-3,leg,lateral+depth,0.935,1.006,33
+turn_360,1-3,leg,vertical,0.349,1.045,33
+turn_360,1-3,leg,video,0.29,1.053,33
+turn_360,1-3,leg,"video, no fast depth",0.278,0.767,33
+turn_360,1-3,trunk,depth,0.423,1.682,33
+turn_360,1-3,trunk,image plane,0.46,2.104,33
+turn_360,1-3,trunk,"image plane, no fast depth",0.799,0.936,33
+turn_360,1-3,trunk,lateral,0.392,2.139,33
+turn_360,1-3,trunk,lateral+depth,0.822,1.073,33
+turn_360,1-3,trunk,vertical,0.318,2.445,33
+turn_360,1-3,trunk,video,0.265,2.476,33
+turn_360,1-3,trunk,"video, no fast depth",0.273,1.624,33
+turn_360,3-6,arm,depth,0.165,1.995,33
+turn_360,3-6,arm,image plane,0.353,2.199,33
+turn_360,3-6,arm,"image plane, no fast depth",0.842,0.88,33
+turn_360,3-6,arm,lateral,0.131,2.29,33
+turn_360,3-6,arm,lateral+depth,0.505,1.148,33
+turn_360,3-6,arm,vertical,0.192,2.653,33
+turn_360,3-6,arm,video,0.01,2.742,33
+turn_360,3-6,arm,"video, no fast depth",0.028,1.921,33
+turn_360,3-6,foot,depth,0.553,1.013,33
+turn_360,3-6,foot,image plane,0.581,1.049,33
+turn_360,3-6,foot,"image plane, no fast depth",0.601,0.903,33
+turn_360,3-6,foot,lateral,0.499,1.035,33
+turn_360,3-6,foot,lateral+depth,0.907,1.0,33
+turn_360,3-6,foot,vertical,0.274,0.858,33
+turn_360,3-6,foot,video,0.162,0.827,33
+turn_360,3-6,foot,"video, no fast depth",0.099,0.725,33
+turn_360,3-6,leg,depth,0.541,0.904,33
+turn_360,3-6,leg,image plane,0.598,1.001,33
+turn_360,3-6,leg,"image plane, no fast depth",0.725,0.787,33
+turn_360,3-6,leg,lateral,0.493,0.963,33
+turn_360,3-6,leg,lateral+depth,0.913,0.965,33
+turn_360,3-6,leg,vertical,0.228,0.863,33
+turn_360,3-6,leg,video,0.093,0.817,33
+turn_360,3-6,leg,"video, no fast depth",0.09,0.595,33
+turn_360,3-6,trunk,depth,0.153,2.008,33
+turn_360,3-6,trunk,image plane,0.341,2.551,33
+turn_360,3-6,trunk,"image plane, no fast depth",0.88,0.89,33
+turn_360,3-6,trunk,lateral,0.133,2.485,33
+turn_360,3-6,trunk,lateral+depth,0.599,0.887,33
+turn_360,3-6,trunk,vertical,0.185,3.137,33
+turn_360,3-6,trunk,video,0.026,3.084,33
+turn_360,3-6,trunk,"video, no fast depth",0.039,1.949,33
+turn_360,full,arm,depth,0.51,1.504,33
+turn_360,full,arm,image plane,0.533,1.615,33
+turn_360,full,arm,"image plane, no fast depth",0.769,0.963,33
+turn_360,full,arm,lateral,0.43,1.699,33
+turn_360,full,arm,lateral+depth,0.779,1.13,33
+turn_360,full,arm,vertical,0.391,1.884,33
+turn_360,full,arm,video,0.311,1.961,33
+turn_360,full,arm,"video, no fast depth",0.342,1.471,33
+turn_360,full,foot,depth,0.699,0.948,33
+turn_360,full,foot,image plane,0.706,1.001,33
+turn_360,full,foot,"image plane, no fast depth",0.713,0.759,33
+turn_360,full,foot,lateral,0.664,0.995,33
+turn_360,full,foot,lateral+depth,0.959,0.995,33
+turn_360,full,foot,vertical,0.43,0.971,33
+turn_360,full,foot,video,0.384,0.964,33
+turn_360,full,foot,"video, no fast depth",0.294,0.706,33
+turn_360,full,leg,depth,0.663,0.945,33
+turn_360,full,leg,image plane,0.656,1.011,33
+turn_360,full,leg,"image plane, no fast depth",0.75,0.82,33
+turn_360,full,leg,lateral,0.588,0.996,33
+turn_360,full,leg,lateral+depth,0.939,0.99,33
+turn_360,full,leg,vertical,0.374,0.961,33
+turn_360,full,leg,video,0.297,0.945,33
+turn_360,full,leg,"video, no fast depth",0.3,0.735,33
+turn_360,full,trunk,depth,0.569,1.402,33
+turn_360,full,trunk,image plane,0.578,1.729,33
+turn_360,full,trunk,"image plane, no fast depth",0.846,1.004,33
+turn_360,full,trunk,lateral,0.511,1.724,33
+turn_360,full,trunk,lateral+depth,0.884,1.002,33
+turn_360,full,trunk,vertical,0.455,1.984,33
+turn_360,full,trunk,video,0.398,1.98,33
+turn_360,full,trunk,"video, no fast depth",0.455,1.397,33
+walk,0.1-1,arm,depth,0.714,1.07,35
+walk,0.1-1,arm,image plane,0.715,1.244,35
+walk,0.1-1,arm,"image plane, no fast depth",0.7,1.059,35
+walk,0.1-1,arm,lateral,0.59,1.244,35
+walk,0.1-1,arm,lateral+depth,0.906,0.985,35
+walk,0.1-1,arm,vertical,0.579,1.331,35
+walk,0.1-1,arm,video,0.455,1.321,35
+walk,0.1-1,arm,"video, no fast depth",0.414,1.124,35
+walk,0.1-1,foot,depth,0.852,0.951,35
+walk,0.1-1,foot,image plane,0.828,1.11,35
+walk,0.1-1,foot,"image plane, no fast depth",0.752,0.806,35
+walk,0.1-1,foot,lateral,0.755,1.104,35
+walk,0.1-1,foot,lateral+depth,0.956,0.996,35
+walk,0.1-1,foot,vertical,0.728,1.074,35
+walk,0.1-1,foot,video,0.641,1.054,35
+walk,0.1-1,foot,"video, no fast depth",0.519,0.719,35
+walk,0.1-1,leg,depth,0.752,0.967,35
+walk,0.1-1,leg,image plane,0.7,1.119,35
+walk,0.1-1,leg,"image plane, no fast depth",0.731,0.919,35
+walk,0.1-1,leg,lateral,0.56,1.084,35
+walk,0.1-1,leg,lateral+depth,0.928,0.988,35
+walk,0.1-1,leg,vertical,0.535,1.109,35
+walk,0.1-1,leg,video,0.376,1.07,35
+walk,0.1-1,leg,"video, no fast depth",0.365,0.849,35
+walk,0.1-1,trunk,depth,0.712,1.041,35
+walk,0.1-1,trunk,image plane,0.752,1.232,35
+walk,0.1-1,trunk,"image plane, no fast depth",0.814,1.091,35
+walk,0.1-1,trunk,lateral,0.624,1.208,35
+walk,0.1-1,trunk,lateral+depth,0.905,0.961,35
+walk,0.1-1,trunk,vertical,0.621,1.313,35
+walk,0.1-1,trunk,video,0.482,1.289,35
+walk,0.1-1,trunk,"video, no fast depth",0.52,1.15,35
+walk,1-3,arm,depth,0.511,1.24,35
+walk,1-3,arm,image plane,0.571,1.64,35
+walk,1-3,arm,"image plane, no fast depth",0.757,0.974,35
+walk,1-3,arm,lateral,0.395,1.669,35
+walk,1-3,arm,lateral+depth,0.729,1.029,35
+walk,1-3,arm,vertical,0.458,1.794,35
+walk,1-3,arm,video,0.301,1.819,35
+walk,1-3,arm,"video, no fast depth",0.3,1.201,35
+walk,1-3,foot,depth,0.825,0.983,35
+walk,1-3,foot,image plane,0.718,1.146,35
+walk,1-3,foot,"image plane, no fast depth",0.292,0.592,35
+walk,1-3,foot,lateral,0.622,1.183,35
+walk,1-3,foot,lateral+depth,0.919,0.99,35
+walk,1-3,foot,vertical,0.638,1.137,35
+walk,1-3,foot,video,0.543,1.175,35
+walk,1-3,foot,"video, no fast depth",-0.01,0.62,35
+walk,1-3,leg,depth,0.735,0.948,35
+walk,1-3,leg,image plane,0.661,1.172,35
+walk,1-3,leg,"image plane, no fast depth",0.679,0.745,35
+walk,1-3,leg,lateral,0.52,1.171,35
+walk,1-3,leg,lateral+depth,0.878,0.968,35
+walk,1-3,leg,vertical,0.524,1.136,35
+walk,1-3,leg,video,0.379,1.139,35
+walk,1-3,leg,"video, no fast depth",0.278,0.667,35
+walk,1-3,trunk,depth,0.533,1.149,35
+walk,1-3,trunk,image plane,0.576,1.85,35
+walk,1-3,trunk,"image plane, no fast depth",0.892,0.935,35
+walk,1-3,trunk,lateral,0.418,1.83,35
+walk,1-3,trunk,lateral+depth,0.751,0.96,35
+walk,1-3,trunk,vertical,0.491,1.961,35
+walk,1-3,trunk,video,0.341,1.942,35
+walk,1-3,trunk,"video, no fast depth",0.409,1.084,35
+walk,3-6,arm,depth,0.238,1.43,35
+walk,3-6,arm,image plane,0.353,2.28,35
+walk,3-6,arm,"image plane, no fast depth",0.852,0.889,35
+walk,3-6,arm,lateral,0.117,2.263,35
+walk,3-6,arm,lateral+depth,0.528,0.983,35
+walk,3-6,arm,vertical,0.25,2.503,35
+walk,3-6,arm,video,0.035,2.491,35
+walk,3-6,arm,"video, no fast depth",0.062,1.341,35
+walk,3-6,foot,depth,0.567,1.024,35
+walk,3-6,foot,image plane,0.639,1.051,35
+walk,3-6,foot,"image plane, no fast depth",0.676,0.904,35
+walk,3-6,foot,lateral,0.367,1.029,35
+walk,3-6,foot,lateral+depth,0.679,1.051,35
+walk,3-6,foot,vertical,0.525,1.038,35
+walk,3-6,foot,video,0.246,0.986,35
+walk,3-6,foot,"video, no fast depth",0.217,0.831,35
+walk,3-6,leg,depth,0.573,0.949,35
+walk,3-6,leg,image plane,0.518,1.186,35
+walk,3-6,leg,"image plane, no fast depth",0.715,0.734,35
+walk,3-6,leg,lateral,0.338,1.167,35
+walk,3-6,leg,lateral+depth,0.795,0.982,35
+walk,3-6,leg,vertical,0.319,1.146,35
+walk,3-6,leg,video,0.13,1.12,35
+walk,3-6,leg,"video, no fast depth",0.101,0.646,35
+walk,3-6,trunk,depth,0.201,1.419,35
+walk,3-6,trunk,image plane,0.337,2.714,35
+walk,3-6,trunk,"image plane, no fast depth",0.906,0.908,35
+walk,3-6,trunk,lateral,0.131,2.673,35
+walk,3-6,trunk,lateral+depth,0.552,0.865,35
+walk,3-6,trunk,vertical,0.245,2.938,35
+walk,3-6,trunk,video,0.055,2.901,35
+walk,3-6,trunk,"video, no fast depth",0.08,1.356,35
+walk,full,arm,depth,0.517,1.147,35
+walk,full,arm,image plane,0.582,1.493,35
+walk,full,arm,"image plane, no fast depth",0.727,1.007,35
+walk,full,arm,lateral,0.373,1.477,35
+walk,full,arm,lateral+depth,0.747,0.965,35
+walk,full,arm,vertical,0.459,1.606,35
+walk,full,arm,video,0.261,1.611,35
+walk,full,arm,"video, no fast depth",0.266,1.157,35
+walk,full,foot,depth,0.767,0.951,35
+walk,full,foot,image plane,0.746,1.084,35
+walk,full,foot,"image plane, no fast depth",0.619,0.765,35
+walk,full,foot,lateral,0.595,1.042,35
+walk,full,foot,lateral+depth,0.869,0.979,35
+walk,full,foot,vertical,0.647,1.061,35
+walk,full,foot,video,0.485,1.009,35
+walk,full,foot,"video, no fast depth",0.265,0.678,35
+walk,full,leg,depth,0.7,0.909,35
+walk,full,leg,image plane,0.651,1.07,35
+walk,full,leg,"image plane, no fast depth",0.705,0.808,35
+walk,full,leg,lateral,0.473,1.01,35
+walk,full,leg,lateral+depth,0.861,0.954,35
+walk,full,leg,vertical,0.493,1.015,35
+walk,full,leg,video,0.297,0.953,35
+walk,full,leg,"video, no fast depth",0.247,0.656,35
+walk,full,trunk,depth,0.516,1.072,35
+walk,full,trunk,image plane,0.589,1.647,35
+walk,full,trunk,"image plane, no fast depth",0.849,1.014,35
+walk,full,trunk,lateral,0.391,1.594,35
+walk,full,trunk,lateral+depth,0.763,0.924,35
+walk,full,trunk,vertical,0.481,1.753,35
+walk,full,trunk,video,0.285,1.7,35
+walk,full,trunk,"video, no fast depth",0.363,1.09,35

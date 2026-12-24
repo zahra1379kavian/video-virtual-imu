@@ -44,16 +44,21 @@ def fill_steps(step, max_gap):
     return out, seen
 
 
-def fuse(clip, clip_id, params=None, only_main=True):
-    """Returns dict(pos (15, T, 3) fused site positions, support (15, T), info list)."""
+def fuse(clip, clip_id, params=None, only_main=True, image_only=False):
+    """Returns dict(pos (15, T, 3) fused site positions, support (15, T), info list).
+
+    image_only=True returns in `pos` only the tracked displacement above the cross-over, lifted to 3D: the component
+    along directions no camera observes is zero instead of the body model's, and so is everything where no track
+    exists. This is the measurement itself, for use as a separate input channel.
+    """
     p = DEFAULT | (params or {})
     t = clip["video_t"].astype(float)
     fs = float(clip["fs"])
     world = clip["body_pos"].astype(float).transpose(1, 0, 2)            # (T, 15, 3)
     T = len(t)
     body_hp = kp.highpass(world.reshape(T, -1), fs, p["crossover_hz"]).reshape(T, 15, 3)
-    lhs = np.tile(p["prior"] * np.eye(3), (T, 15, 1, 1))
-    rhs = p["prior"] * body_hp.copy()
+    lhs = np.tile((0.02 if image_only else p["prior"]) * np.eye(3), (T, 15, 1, 1))
+    rhs = np.zeros_like(body_hp) if image_only else p["prior"] * body_hp.copy()
     support = np.zeros((T, 15))
     info = []
     for view in tracks.views(clip_id, main_only=only_main).to_dict("records"):
@@ -104,6 +109,8 @@ def fuse(clip, clip_id, params=None, only_main=True):
         info.append(dict(camera=view["camera"], is_main=bool(view["is_main"]), lag_s=lag, agreement=agreement, sites=used,
                          px_per_m=float(np.median(scale))))
     fused_hp = np.linalg.solve(lhs, rhs[..., None])[..., 0]
+    if image_only:
+        return dict(pos=fused_hp.transpose(1, 0, 2), support=support.T, info=info)
     pos = world - body_hp + fused_hp
     return dict(pos=pos.transpose(1, 0, 2), support=support.T, info=info)
 
@@ -117,3 +124,16 @@ def accelerometer(clip, pos):
         acc = np.gradient(np.gradient(change, 1 / fs, axis=0), 1 / fs, axis=0)
         out[i] += Rotation.from_quat(clip["body_quat"][i][:, [1, 2, 3, 0]]).inv().apply(acc)
     return out
+
+
+def main_camera(clip, clip_id):
+    """Image axes of the body model's own camera in the body model's world frame: (T, 2, 3) orthonormal rows, or None."""
+    for view in tracks.views(clip_id, main_only=True).to_dict("records"):
+        lk = tracks.load_lk(f"{clip_id}__{view['camera']}")
+        if lk is None or len(lk["t"]) < 30:
+            return None
+        world = clip["body_pos"].astype(float).transpose(1, 0, 2)
+        image = kp.resample(lk["t"], kp.site_points(lk["xy"]), clip["video_t"].astype(float), 0.12)
+        cam = kp.camera_axes(world, image, float(clip["fs"]), DEFAULT["window_s"], DEFAULT["step_s"])
+        return None if cam is None else cam[1]
+    return None
