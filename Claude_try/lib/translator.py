@@ -51,6 +51,19 @@ class Scales:
         return np.repeat(t, 3, axis=1).astype(np.float32)
 
 
+_KAT = None
+
+
+def kat(clip_id):
+    """Keypoint-anchored translational acceleration (T, 45), built by experiments/05_keypoints/build_kat.py."""
+    global _KAT
+    if _KAT is None:
+        import pickle
+        with (vimu.PRIVATE / "kat_v1.pkl").open("rb") as f:
+            _KAT = pickle.load(f)
+    return _KAT[clip_id]
+
+
 def features(item, scales, use=("body", "rout", "grav", "task")):
     """(T, C) network input for one clip."""
     k = TASKS.index(item["task"])
@@ -62,6 +75,8 @@ def features(item, scales, use=("body", "rout", "grav", "task")):
         cols.append(x[:, 90:])
     if "grav" in use:
         cols.append(item["x_grav"])
+    if "kat" in use:
+        cols.append(kat(item["clip_id"]) / scales.x[k][:45])        # scaled like the body accelerometer
     if "task" in use:
         onehot = np.zeros((len(x), len(TASKS)), np.float32)
         onehot[:, k] = 1
@@ -149,6 +164,8 @@ def input_layout(use):
     if "rout" in use:
         layout += ["acc", "gyr"]
     if "grav" in use:
+        layout += ["acc"]
+    if "kat" in use:
         layout += ["acc"]
     if "task" in use:
         layout += ["task"]
