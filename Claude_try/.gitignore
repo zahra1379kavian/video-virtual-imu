@@ -1,0 +1,4 @@
+# Participant-level signals, fitted models and logs stay local.
+private/
+__pycache__/
+*.pyc

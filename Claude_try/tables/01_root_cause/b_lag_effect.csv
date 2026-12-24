@@ -1,0 +1,81 @@
+mode,task,signal,band,r,people
+"clip lag, cross-half",sit_to_stand,acc,full,0.7534,33
+"clip lag, cross-half",sit_to_stand,acc,high,0.0593,33
+"clip lag, cross-half",sit_to_stand,acc,mid,0.5119,33
+"clip lag, cross-half",sit_to_stand,acc,slow,0.8671,33
+"clip lag, cross-half",sit_to_stand,gyr,full,0.7407,33
+"clip lag, cross-half",sit_to_stand,gyr,high,0.0867,33
+"clip lag, cross-half",sit_to_stand,gyr,mid,0.4669,33
+"clip lag, cross-half",sit_to_stand,gyr,slow,0.8363,33
+"clip lag, cross-half",sway,acc,full,0.1119,34
+"clip lag, cross-half",sway,acc,high,-0.0023,34
+"clip lag, cross-half",sway,acc,mid,0.0228,34
+"clip lag, cross-half",sway,acc,slow,0.2007,34
+"clip lag, cross-half",sway,gyr,full,0.0818,34
+"clip lag, cross-half",sway,gyr,high,0.0024,34
+"clip lag, cross-half",sway,gyr,mid,0.0298,34
+"clip lag, cross-half",sway,gyr,slow,0.1633,34
+"clip lag, cross-half",tug,acc,full,0.4242,31
+"clip lag, cross-half",tug,acc,high,0.0678,31
+"clip lag, cross-half",tug,acc,mid,0.3409,31
+"clip lag, cross-half",tug,acc,slow,0.6154,31
+"clip lag, cross-half",tug,gyr,full,0.6808,31
+"clip lag, cross-half",tug,gyr,high,0.1194,31
+"clip lag, cross-half",tug,gyr,mid,0.5235,31
+"clip lag, cross-half",tug,gyr,slow,0.7773,31
+"clip lag, cross-half",turn_360,acc,full,0.3216,33
+"clip lag, cross-half",turn_360,acc,high,0.0502,33
+"clip lag, cross-half",turn_360,acc,mid,0.2514,33
+"clip lag, cross-half",turn_360,acc,slow,0.4822,33
+"clip lag, cross-half",turn_360,gyr,full,0.7091,33
+"clip lag, cross-half",turn_360,gyr,high,0.0473,33
+"clip lag, cross-half",turn_360,gyr,mid,0.3555,33
+"clip lag, cross-half",turn_360,gyr,slow,0.8374,33
+"clip lag, cross-half",walk,acc,full,0.3753,35
+"clip lag, cross-half",walk,acc,high,0.1399,35
+"clip lag, cross-half",walk,acc,mid,0.4393,35
+"clip lag, cross-half",walk,acc,slow,0.5309,35
+"clip lag, cross-half",walk,gyr,full,0.7212,35
+"clip lag, cross-half",walk,gyr,high,0.173,35
+"clip lag, cross-half",walk,gyr,mid,0.5728,35
+"clip lag, cross-half",walk,gyr,slow,0.8079,35
+no shift,sit_to_stand,acc,full,0.7459,33
+no shift,sit_to_stand,acc,high,0.0493,33
+no shift,sit_to_stand,acc,mid,0.4782,33
+no shift,sit_to_stand,acc,slow,0.8667,33
+no shift,sit_to_stand,gyr,full,0.7355,33
+no shift,sit_to_stand,gyr,high,0.079,33
+no shift,sit_to_stand,gyr,mid,0.4455,33
+no shift,sit_to_stand,gyr,slow,0.8387,33
+no shift,sway,acc,full,0.1188,34
+no shift,sway,acc,high,-0.0062,34
+no shift,sway,acc,mid,0.0196,34
+no shift,sway,acc,slow,0.2158,34
+no shift,sway,gyr,full,0.0772,34
+no shift,sway,gyr,high,-0.0037,34
+no shift,sway,gyr,mid,0.0235,34
+no shift,sway,gyr,slow,0.1579,34
+no shift,tug,acc,full,0.407,31
+no shift,tug,acc,high,0.0732,31
+no shift,tug,acc,mid,0.3348,31
+no shift,tug,acc,slow,0.6125,31
+no shift,tug,gyr,full,0.6513,31
+no shift,tug,gyr,high,0.105,31
+no shift,tug,gyr,mid,0.4757,31
+no shift,tug,gyr,slow,0.7701,31
+no shift,turn_360,acc,full,0.2954,33
+no shift,turn_360,acc,high,0.0292,33
+no shift,turn_360,acc,mid,0.222,33
+no shift,turn_360,acc,slow,0.4718,33
+no shift,turn_360,gyr,full,0.6808,33
+no shift,turn_360,gyr,high,0.044,33
+no shift,turn_360,gyr,mid,0.32,33
+no shift,turn_360,gyr,slow,0.82,33
+no shift,walk,acc,full,0.3538,35
+no shift,walk,acc,high,0.1167,35
+no shift,walk,acc,mid,0.4219,35
+no shift,walk,acc,slow,0.5217,35
+no shift,walk,gyr,full,0.6881,35
+no shift,walk,gyr,high,0.1506,35
+no shift,walk,gyr,mid,0.5218,35
+no shift,walk,gyr,slow,0.7907,35
