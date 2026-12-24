@@ -69,3 +69,12 @@ with 95% intervals from participant resamples.
 | Single lumbar or wrist sensor transfers | lumbar 0.61 / 0.64 → 0.83 / 0.78; wrist 0.55 / 0.47 → 0.80 / 0.80 | Held |
 | Minimum-error translator output does not help features | clinical ICC 0.22 against 0.21; descriptor ICC 0.31 against 0.45 | Held |
 | Eyes open against closed cannot be separated | AUC 0.59–0.67, intervals 0.37–0.85 (worn 0.72) | Undecided at this size |
+
+## Fall classification (experiment 11, plan committed before any fall label was read)
+
+| # | Hypothesis | Addresses | Why it could work | Test | Outcome |
+|---|---|---|---|---|---|
+| S21 | The recommended signals classify fall history better than the routed export. | Downstream use: two or more falls in the previous year, six tests | Better waveforms and feature agreement could carry more of what the worn sensors hold (worn mean AUC 0.80, routed 0.72). Predicted beforehand not to hold: the models are trained and tested on the same kind of signal, and no method improved the ranking of people. | The project's fall analysis, unchanged, on signals refitted in 8 participant folds over all 40 people (`11_fall_classification/`). Rule: the mean difference must exclude zero by resampling people and exceed 95% of shuffled-label differences. | **Not shown.** Mean AUC 0.72 → 0.74, +0.02 [−0.02, 0.06]; shuffled labels give a larger difference in 73% of shuffles. Calibration only +0.00, translator alone +0.03 [−0.01, 0.07]. The as-exported signals give the same (+0.02). No result passes the correction for 36 comparisons. |
+| S22 | The new signals rank people more like the worn sensors on the movement measures the fall models use. | The reason a fall model could improve | Calibration raised agreement in absolute units. | Spearman across people, worn against virtual, 531 comparable measures and the 105 the worn model picks most often (`agreement.py`, no labels). | **Rejected.** All measures 0.43 routed, 0.35 recommended; picked measures 0.62 for both; eyes-open sway 0.60 → 0.46. |
+| S23 | The existing two-year result (eyes-closed sway, encoder alone, AUC 0.86, adjusted p = 0.034) holds with other signal sources. | Robustness of the one result that passed correction | A real effect should not depend on which version of the same video-derived signal is used. | Same run, two-year outcome. | **Not robust.** 0.81 recommended (adjusted p = 0.19), 0.89 calibration only (0.022), 0.73 translator alone, 0.71 body model. |
+

@@ -1,43 +1,85 @@
 task,set,median_spearman,n_measures,measures
-sit_to_stand,body,0.6145,22,all
-sit_to_stand,rout,0.6145,22,all
-sit_to_stand,rout_check,0.6145,22,all
+sit_to_stand,a40_hyb5,0.6102,21,all
+sit_to_stand,a40_r_mount_eq2,0.6102,21,all
+sit_to_stand,a40_tr_v2,0.5706,21,all
+sit_to_stand,body,0.6102,21,all
+sit_to_stand,delivered_hyb5,0.6102,21,all
+sit_to_stand,rout,0.6102,21,all
+sway_eyes_closed,a40_hyb5,0.3511,197,all
+sway_eyes_closed,a40_r_mount_eq2,0.4436,197,all
+sway_eyes_closed,a40_tr_v2,0.3437,197,all
 sway_eyes_closed,body,0.2395,197,all
+sway_eyes_closed,delivered_hyb5,0.4101,197,all
 sway_eyes_closed,rout,0.3711,197,all
-sway_eyes_closed,rout_check,0.3711,197,all
+sway_eyes_open,a40_hyb5,0.2739,197,all
+sway_eyes_open,a40_r_mount_eq2,0.2998,197,all
+sway_eyes_open,a40_tr_v2,0.3092,197,all
 sway_eyes_open,body,0.2418,197,all
+sway_eyes_open,delivered_hyb5,0.2867,197,all
 sway_eyes_open,rout,0.383,197,all
-sway_eyes_open,rout_check,0.383,197,all
+tug,a40_hyb5,0.4936,23,all
+tug,a40_r_mount_eq2,0.4936,23,all
+tug,a40_tr_v2,0.4439,23,all
 tug,body,0.4936,23,all
+tug,delivered_hyb5,0.4936,23,all
 tug,rout,0.4936,23,all
-tug,rout_check,0.4936,23,all
+turn_360,a40_hyb5,0.6879,28,all
+turn_360,a40_r_mount_eq2,0.6879,28,all
+turn_360,a40_tr_v2,0.5192,28,all
 turn_360,body,0.6656,28,all
+turn_360,delivered_hyb5,0.682,28,all
 turn_360,rout,0.6656,28,all
-turn_360,rout_check,0.6656,28,all
-walking,body,0.462,74,all
-walking,rout,0.462,74,all
-walking,rout_check,0.462,74,all
-all tests,body,0.3018,541,all
-all tests,rout,0.4242,541,all
-all tests,rout_check,0.4242,541,all
-sit_to_stand,body,0.6102,21,picked
-sit_to_stand,rout,0.6102,21,picked
-sit_to_stand,rout_check,0.6102,21,picked
+walking,a40_hyb5,0.4644,65,all
+walking,a40_r_mount_eq2,0.4644,65,all
+walking,a40_tr_v2,0.3553,65,all
+walking,body,0.4689,65,all
+walking,delivered_hyb5,0.4745,65,all
+walking,rout,0.4689,65,all
+all tests,a40_hyb5,0.3508,531,all
+all tests,a40_r_mount_eq2,0.3824,531,all
+all tests,a40_tr_v2,0.3351,531,all
+all tests,body,0.3018,531,all
+all tests,delivered_hyb5,0.3978,531,all
+all tests,rout,0.4255,531,all
+sit_to_stand,a40_hyb5,0.5904,20,picked
+sit_to_stand,a40_r_mount_eq2,0.5904,20,picked
+sit_to_stand,a40_tr_v2,0.5553,20,picked
+sit_to_stand,body,0.5904,20,picked
+sit_to_stand,delivered_hyb5,0.5904,20,picked
+sit_to_stand,rout,0.5904,20,picked
+sway_eyes_closed,a40_hyb5,0.7532,22,picked
+sway_eyes_closed,a40_r_mount_eq2,0.8006,22,picked
+sway_eyes_closed,a40_tr_v2,0.5766,22,picked
 sway_eyes_closed,body,0.5881,22,picked
+sway_eyes_closed,delivered_hyb5,0.7806,22,picked
 sway_eyes_closed,rout,0.7968,22,picked
-sway_eyes_closed,rout_check,0.7968,22,picked
+sway_eyes_open,a40_hyb5,0.4611,21,picked
+sway_eyes_open,a40_r_mount_eq2,0.4528,21,picked
+sway_eyes_open,a40_tr_v2,0.3551,21,picked
 sway_eyes_open,body,0.3526,21,picked
+sway_eyes_open,delivered_hyb5,0.4684,21,picked
 sway_eyes_open,rout,0.599,21,picked
-sway_eyes_open,rout_check,0.599,21,picked
+tug,a40_hyb5,0.2747,11,picked
+tug,a40_r_mount_eq2,0.2747,11,picked
+tug,a40_tr_v2,0.4177,11,picked
 tug,body,0.3991,11,picked
+tug,delivered_hyb5,0.2779,11,picked
 tug,rout,0.3991,11,picked
-tug,rout_check,0.3991,11,picked
+turn_360,a40_hyb5,0.689,20,picked
+turn_360,a40_r_mount_eq2,0.689,20,picked
+turn_360,a40_tr_v2,0.6524,20,picked
 turn_360,body,0.677,20,picked
+turn_360,delivered_hyb5,0.6928,20,picked
 turn_360,rout,0.677,20,picked
-turn_360,rout_check,0.677,20,picked
-walking,body,0.3451,13,picked
-walking,rout,0.3451,13,picked
-walking,rout_check,0.3451,13,picked
-all tests,body,0.5237,108,picked
-all tests,rout,0.617,108,picked
-all tests,rout_check,0.617,108,picked
+walking,a40_hyb5,0.3531,11,picked
+walking,a40_r_mount_eq2,0.3531,11,picked
+walking,a40_tr_v2,0.1848,11,picked
+walking,body,0.3451,11,picked
+walking,delivered_hyb5,0.3994,11,picked
+walking,rout,0.3451,11,picked
+all tests,a40_hyb5,0.6193,105,picked
+all tests,a40_r_mount_eq2,0.6193,105,picked
+all tests,a40_tr_v2,0.5217,105,picked
+all tests,body,0.5237,105,picked
+all tests,delivered_hyb5,0.6188,105,picked
+all tests,rout,0.6152,105,picked

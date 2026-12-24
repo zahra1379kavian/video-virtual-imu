@@ -42,6 +42,10 @@ Scope as in `Report.pdf`: 15 sensor sites, five tasks, the report's features and
 5. **Not solved.** Gyroscope waveforms (unchanged or 0.02–0.05 lower), standing sway waveforms (the report's tracked
    tilt remains best), accelerometer at the feet in walking (0.62 against 0.65), eyes-open against eyes-closed sway,
    and anything above 6 Hz.
+6. **Fall classification is not measurably better (experiment 11, added 24 Dec).** The existing fall analysis, run
+   unchanged on the recommended signals, gives a mean AUC of 0.74 over the six tests against 0.72 for the routed
+   export (+0.02 [−0.02, 0.06]; worn sensors 0.80). The new signals do not rank people more like the worn sensors do,
+   which is what a fall model needs. Details in [its own section](#fall-classification-with-the-new-signals-experiment-11).
 
 ![Agreement by band](figures/fig1_band_agreement.png)
 
@@ -191,6 +195,81 @@ A classifier built on worn sensors now works on video-derived signals almost as 
 lumbar or wrist site. With all 15 sites, training on virtual and testing on worn was already 0.83 with the
 unprocessed body model and is not improved (0.80).
 
+## Fall classification with the new signals (experiment 11)
+
+Added 24 Dec 2026. The plan, with a prediction of the result, was written and committed before any fall label was
+read: [experiments/11_fall_classification/PLAN.md](experiments/11_fall_classification/PLAN.md).
+
+**Question.** `clinical_application/results/Claude_suggestion_FPF/virtual_IMU/figures/prior2_auc_by_test.png` was made
+from the routed export. Does it change with the recommended signals?
+
+**Answer: no improvement shown.** The mean AUC rises from 0.72 to 0.74. The interval of the difference includes zero,
+and with shuffled labels about three shuffles in four give a larger difference.
+
+**How it was run.** The fall-classification code was not edited. A wrapper redirects only the folder it reads and the
+folders it writes (`run_fall.py`). Run on the routed export, the wrapper reproduces the existing result files byte for
+byte. The analysis needs all 40 people, so the frozen recipe was refitted in 8 participant folds: every person's
+signals come from a fit on the other 35 people. Fall labels are never read when signals are generated. The refit
+script reproduces the stored confirmation signals to 0.00001.
+
+![Fall classification](figures/fig10_fall_classification.png)
+
+**Two or more falls in the previous year** (6 cases among 37–40 people; encoder + features; sensors only; held-out AUC)
+
+| Test | Worn sensors | Routed export | Calibration only | Translator alone | Recommended |
+|---|---:|---:|---:|---:|---:|
+| Six-minute walk | 0.75 | 0.65 | 0.63 | 0.77 | 0.71 |
+| 360° turn | 0.71 | 0.58 | 0.63 | 0.59 | 0.60 |
+| Five sit-to-stands | 0.77 | 0.82 | 0.81 | 0.86 | 0.83 |
+| Timed Up and Go | 0.75 | 0.68 | 0.70 | 0.70 | 0.73 |
+| Sway, eyes open | 0.89 | 0.79 | 0.76 | 0.78 | 0.76 |
+| Sway, eyes closed | 0.93 | 0.81 | 0.82 | 0.80 | 0.83 |
+| **Mean** | **0.80** | **0.72** | **0.73** | **0.75** | **0.74** |
+| Difference to routed [95% CI] | +0.08 [0.01, 0.15] | | +0.00 [−0.04, 0.05] | +0.03 [−0.01, 0.07] | +0.02 [−0.02, 0.06] |
+| Same difference with shuffled labels, central 95% | ±0.18 | | ±0.11 | −0.13 to +0.14 | ±0.12 |
+
+The interval resamples people with the held-out pair outcomes fixed, as the existing intervals do, so it is too narrow.
+The shuffled-label range shows how far two signal sources differ when labels carry no information, so it is too wide
+for sources that share real information. The truth lies between them. By the rule set in the plan (both must exclude
+zero), nothing here is an improvement, and not even the worn sensors are separated from the routed export.
+
+- **The same figure for the new signals** is in `private/fall/a40_hyb5/results/figures/prior2_auc_by_test.png`, with a
+  copy in [figures/fall_recommended/](figures/fall_recommended/). Filled diamonds (unadjusted p < 0.06): sit-to-stand
+  and eyes-closed sway. In the existing figure eyes-open sway is filled as well (p = 0.056; now 0.096).
+- **Refitting changes little.** The signals exactly as exported for the 35 evaluation people, plus the 5 development
+  people from a fit on those 35, give 0.74 as well (+0.02 [−0.03, 0.06]).
+- **No result passes the correction for 36 comparisons** with the new signals, for either outcome.
+- **The two-year result does not hold up.** In the existing run, the encoder alone in eyes-closed sway reached AUC
+  0.86 for two or more falls across two years (adjusted p = 0.034), the only result to pass the correction. With the
+  recommended signals it is 0.81 (adjusted p = 0.19), with calibration only 0.89 (0.022), with the body model 0.71.
+  It moves between 0.71 and 0.89 with the signal source. Mean two-year AUC: 0.55 routed, 0.57 recommended.
+- **Features alone and the encoder alone** do not change either (0.69 → 0.68 and 0.71 → 0.71, mean AUC).
+
+**Why nothing changes.** A fall model can only use differences between people. For the movement measures that exist
+for both worn and virtual sensors, the table gives the median Spearman correlation across people between the worn and
+the virtual value (no label used; [tables/11_fall/feature_ranking_agreement.csv](tables/11_fall/feature_ranking_agreement.csv)).
+
+| Measures | Routed export | Body model | Calibration only | Translator alone | Recommended |
+|---|---:|---:|---:|---:|---:|
+| All 531 comparable measures | 0.43 | 0.30 | 0.38 | 0.34 | 0.35 |
+| The 105 the worn-sensor fall model picks most often | 0.62 | 0.52 | 0.62 | 0.52 | 0.62 |
+| of these, sway with eyes open (21) | 0.60 | 0.35 | 0.45 | 0.36 | 0.46 |
+| of these, sway with eyes closed (22) | 0.80 | 0.59 | 0.80 | 0.58 | 0.75 |
+| of these, six-minute walk (11) | 0.35 | 0.35 | 0.35 | 0.18 | 0.35 |
+
+The recommended signals rank people no more like the worn sensors than the routed export does, and less so in
+eyes-open sway. This is the fall-analysis counterpart of the confirmation result above: calibration and translation
+raised agreement in absolute units and the transfer of classifiers between worn and virtual data, but not the ranking
+of people. In the fall analysis the model is trained and tested on the same kind of signal, so absolute agreement
+gives it nothing.
+
+**Limits.** Six cases. One case moving a few ranks changes an AUC by 0.01–0.03, so this analysis could not have shown
+a gain smaller than about 0.12. The walking and Timed Up and Go AUCs are higher with every signal set that contains
+the translator (0.65 → 0.68–0.77 and 0.68 → 0.70–0.76). That pattern is worth testing on more people; here it is not
+distinguishable from chance. The gravity direction of the rotated standing signals is slightly further from the worn
+one than the routed export's (4.7 against 3.9 m/s² mean distance over 15 sites), a side effect of fitting the
+rotation on the moving part of the signal.
+
 ## What counted against the recipe
 
 `FROZEN.md` listed what would count against it before the run:
@@ -235,15 +314,21 @@ unprocessed body model and is not improved (0.80).
    14–23° between people, which video cannot know. In walking, a rotation fitted on the same person's other clips
    recovers what the per-clip alignment gives (leg accelerometer r 0.34 against 0.35, experiment 02).
 6. **More people before more model.** The network stopped improving after 250 steps with 24 training people.
+7. **Do not switch the fall analysis to the recommended signals expecting better classification.** Experiment 11 shows
+   no gain. For the two standing tests keep the routed export: its sway measures rank people most like the worn
+   sensors. To raise fall classification from video, the lever is the ranking of people (point 4 above), not
+   calibration.
 
 ## Limits of this investigation
 
 - 12 confirmation people; task-level intervals are wide and three small effects changed sign.
 - Classification uses plain window descriptors and logistic regression. It measures how alike the signals are, not
-  the best achievable accuracy. Fall history was not classified: 6 people with two or more falls is too few.
+  the best achievable accuracy. Fall history was classified afterwards with the project's own analysis (experiment
+  11); with 6 cases it can only detect large differences.
 - Features that need orientation use the study's nominal orientation; accelerometer and gyroscope are in the mounted
   frame. The mount rotation is stored with each exported file so a consistent set can be formed.
-- Development people have no exported signal from this pipeline (they were in every training set).
+- Development people have no file in `private/export/hyb5/` (they were in every training set of the confirmed fit).
+  The 8-fold refit of experiment 11 has signals for all 40 people (`private/fall/a40_hyb5/virtual_imu/`).
 - The worn orientation used to split gravity from translation is the vendor's fused estimate, not a ground truth.
 - Keypoint-anchored translation used a scaled-orthographic camera fitted per clip. A calibrated rig could do better;
   that was not available.
@@ -256,5 +341,5 @@ unprocessed body model and is not improved (0.80).
 | `experiments/` | Scripts by experiment, the frozen protocol, figure code |
 | `lib/` | Cache, splits, metrics, translator, stages, feature and classification code |
 | `tables/` | Aggregate results (no participant-level values) |
-| `figures/` | Figures 1–9 |
-| `private/` | Cache, predictions, logs, exported signals (not tracked) |
+| `figures/` | Figures 1–10; `fall_recommended/` holds the fall-analysis figures for the recommended signals |
+| `private/` | Cache, predictions, logs, exported signals, fall-analysis runs (not tracked) |

@@ -27,6 +27,7 @@ $py Claude_try/lib/dataset.py                          # once: model-ready array
 | `08_confirm` | Frozen recipe on untouched people | `run_confirm.sh`, `evaluate.py` | `08_final/confirm/*` | See `README.md` at the top of `Claude_try` |
 | `09_report` | Figures and README tables | `fig_*.py`, `make_tables.py` | `figures/`, `08_final/summary_*.md` | — |
 | `10_export` | Virtual IMU files in the study's layout | `export_h5.py` | `private/export/<method>/` | 1,000 files, 35 people, readable by `load_paired_clip` |
+| `11_fall_classification` | Does the fall-classification figure change with the new signals? | `PLAN.md`, `run_all.sh` (`make_signals.py`, `build_inputs.py`, `run_fall.py`, `compare.py`, `agreement.py`) | `11_fall/*`, `private/fall/<set>/` | No improvement shown: mean AUC 0.72 → 0.74, +0.02 [−0.02, 0.06] |
 
 Translator runs (`03_translator/run.py --name <name> --config '<json>'`), all with 5 participant-held-out folds on the
 explore people unless stated:
@@ -50,3 +51,13 @@ Post-processing stages (`lib/stages.py`), each fitted on training people only:
 | `transplant` | Keeps one signal's waveform and takes the amount of motion per band (or in total) from another, clip by clip |
 | `combine` | Accelerometer from one method, gyroscope from another |
 | `assemble` | Adds the slow part (below 0.1 Hz) and the orientation so the study's feature extractor can read the result |
+
+Fall-classification signal sets (`11_fall_classification`, all 40 people; results in `private/fall/<set>/results/`):
+
+| Set | Signals | Mean AUC, previous-year outcome |
+|---|---|---:|
+| `rout_check` | The routed export through the wrapper | 0.723, identical to the existing result files |
+| `a40_hyb5` | Recommended recipe, refitted in 8 participant folds (35 people fit, 5 predicted) | 0.743 |
+| `delivered_hyb5` | 35 evaluation people as exported, 5 development people from a fit on those 35 | 0.739 |
+| `a40_r_mount_eq2` | Frame and spectrum calibration only | 0.725 |
+| `a40_tr_v2` | Translator alone | 0.751 |
