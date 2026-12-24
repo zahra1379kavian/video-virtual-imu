@@ -29,6 +29,11 @@ def estimate(name, clip, clip_id):
     if not path.exists():
         return None
     with np.load(path) as data:
+        if "acc" in data.files:
+            # Assembled full signals: the scorer's band-pass then acts once, exactly as on the worn signal.
+            # (Scoring the stored dynamic part would high-pass it a second time at 0.1 Hz, which costs
+            # slow movements such as a 360-degree turn a few hundredths of correlation.)
+            return data["acc"].astype(float), data["gyr"].astype(float)
         dyn = data["dyn"].astype(float)
     return dataset.unflat(dyn[:, :45]), dataset.unflat(dyn[:, 45:])
 

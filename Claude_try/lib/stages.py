@@ -32,14 +32,20 @@ def nearest_rotation(m):
     return left @ right
 
 
-def fit_mounts(train):
-    """(task, site) rotation taking body axes to worn axes (row vectors: worn = body @ M)."""
+def fit_mounts(train, source="body"):
+    """(task, site) rotation taking virtual axes to worn axes (row vectors: worn = virtual @ M).
+
+    source="rout" fits it on the routed export instead of the body model. The two differ only in standing,
+    where the routed signal is the tracked tilt: there the fit also absorbs the tilt-sign reversal that the
+    report documents (a half turn about the vertical), which a per-clip rotation hides.
+    """
+    base = 0 if source == "body" else 90
     total = np.zeros((len(TASKS), 15, 3, 3))
     for d in train:
         k = TASKS.index(d["task"])
         for s in range(15):
             for offset in (0, 45):
-                x = d["x_dyn"][:, offset + 3 * s: offset + 3 * s + 3].astype(float)
+                x = d["x_dyn"][:, base + offset + 3 * s: base + offset + 3 * s + 3].astype(float)
                 y = d["y_dyn"][:, offset + 3 * s: offset + 3 * s + 3].astype(float)
                 total[k, s] += x.T @ y / np.sqrt((x * x).sum() * (y * y).sum() + 1e-30)
     return np.array([[nearest_rotation(total[k, s]) for s in range(15)] for k in range(len(TASKS))])
@@ -141,6 +147,17 @@ def equalise(dyn, gains, fs, strength=1.0, top=6.0):
     return np.fft.irfft(out, n=n, axis=0)
 
 
+def transplant_broadband(shape, reference, fs, cap=4.0, top=6.0):
+    """One gain per site and signal: total 0.1-6 Hz power of `shape` set to that of `reference`.
+
+    Used where the reference's spectrum is itself not trustworthy (standing: tracked tilt carries no motion above
+    about 1 Hz), so only its overall amount of motion is taken and the spectral shape stays with `shape`.
+    """
+    used = EDGES[1:] <= top + 1e-9
+    gain = np.sqrt(band_power(reference, fs)[:, used].sum(1) / np.maximum(band_power(shape, fs)[:, used].sum(1), 1e-30))
+    return shape * np.repeat(np.clip(gain, 1.0 / cap, cap), 3)
+
+
 def transplant(shape, reference, fs, cap=4.0, top=6.0):
     """Keep the waveform of `shape`, take the amount of motion per band from `reference`, clip by clip.
 
@@ -171,6 +188,8 @@ def main():
     parser.add_argument("--strength", type=float, default=1.0)
     parser.add_argument("--cap", type=float, default=3.0, help="largest and 1/smallest amplitude gain")
     parser.add_argument("--source", default="rout", help="for mount: body or rout")
+    parser.add_argument("--bands", default="per-band", choices=["per-band", "broadband", "broadband-standing"],
+                        help="for transplant: match power per band, in total, or in total for standing clips only")
     parser.add_argument("--sway-gyr", help="for combine: take the gyroscope of standing clips from this method")
     parser.add_argument("--confirm", action="store_true")
     args = parser.parse_args()
@@ -186,17 +205,19 @@ def main():
                     oof[d["clip_id"]] = (d["task"], pred, d["y_dyn"].astype(float), d["fs"])
     for label, train, test in plans(data, args.confirm):
         mounts = fit_mounts(train)
+        source_mounts = fit_mounts(train, args.source) if args.action == "mount" else None
         if args.action == "equalise":
             gains = fit_gains([v for cid, v in oof.items() if fold_of[cid] != label], args.cap)
         for d in test:
             clip = vimu.load(d["clip_id"])
             if args.action == "mount":
-                dyn = mounted(d, mounts, args.source)
+                dyn = mounted(d, source_mounts, args.source)
             elif args.action == "transplant":
                 a, ref = (read_dyn(n, d["clip_id"]) for n in args.src.split(","))
                 if a is None or ref is None:
                     continue
-                dyn = transplant(a, ref, d["fs"])
+                broadband = args.bands == "broadband" or (args.bands == "broadband-standing" and d["task"] == "sway")
+                dyn = (transplant_broadband if broadband else transplant)(a, ref, d["fs"])
             elif args.action == "combine":
                 a, g = (read_dyn(n, d["clip_id"]) for n in args.src.split(","))
                 if args.sway_gyr and d["task"] == "sway":

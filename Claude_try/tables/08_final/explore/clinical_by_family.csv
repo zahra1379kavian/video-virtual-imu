@@ -1,0 +1,217 @@
+family,cell,method,icc,pearson,features
+Counting,sit_to_stand,hyb2_eq2,-0.034,-0.034,1
+Counting,sit_to_stand,hyb3,-0.034,-0.034,1
+Counting,sit_to_stand,hyb4,-0.034,-0.034,1
+Counting,sit_to_stand,hyb5,-0.034,-0.034,1
+Counting,sit_to_stand,r_mount_eq2,-0.034,-0.034,1
+Counting,sit_to_stand,rout,-0.034,-0.034,1
+Counting,sway closed,hyb2_eq2,0.102,0.114,2
+Counting,sway closed,hyb3,0.089,0.106,2
+Counting,sway closed,hyb4,0.062,0.071,2
+Counting,sway closed,hyb5,0.062,0.071,2
+Counting,sway closed,r_mount_eq2,0.089,0.106,2
+Counting,sway closed,rout,0.106,0.1,2
+Counting,sway open,hyb2_eq2,0.03,0.03,2
+Counting,sway open,hyb3,0.171,0.2,2
+Counting,sway open,hyb4,0.031,0.033,2
+Counting,sway open,hyb5,0.031,0.033,2
+Counting,sway open,r_mount_eq2,0.171,0.2,2
+Counting,sway open,rout,0.123,0.151,2
+Counting,tug,hyb2_eq2,0.191,0.244,5
+Counting,tug,hyb3,0.191,0.244,5
+Counting,tug,hyb4,0.191,0.244,5
+Counting,tug,hyb5,0.191,0.244,5
+Counting,tug,r_mount_eq2,0.191,0.244,5
+Counting,tug,rout,0.131,0.183,5
+Counting,turn_360,hyb2_eq2,0.537,0.674,2
+Counting,turn_360,hyb3,0.537,0.674,2
+Counting,turn_360,hyb4,0.537,0.674,2
+Counting,turn_360,hyb5,0.537,0.674,2
+Counting,turn_360,r_mount_eq2,0.537,0.674,2
+Counting,turn_360,rout,0.62,0.68,2
+Counting,walk,hyb2_eq2,0.614,0.647,4
+Counting,walk,hyb3,0.614,0.647,4
+Counting,walk,hyb4,0.614,0.647,4
+Counting,walk,hyb5,0.614,0.647,4
+Counting,walk,r_mount_eq2,0.614,0.647,4
+Counting,walk,rout,0.413,0.457,4
+Limb & trunk coordination,sit_to_stand,hyb2_eq2,0.246,0.344,106
+Limb & trunk coordination,sit_to_stand,hyb3,0.246,0.344,106
+Limb & trunk coordination,sit_to_stand,hyb4,0.246,0.344,106
+Limb & trunk coordination,sit_to_stand,hyb5,0.246,0.344,106
+Limb & trunk coordination,sit_to_stand,r_mount_eq2,0.246,0.344,106
+Limb & trunk coordination,sit_to_stand,rout,0.262,0.432,106
+Limb & trunk coordination,sway closed,hyb2_eq2,0.153,0.39,79
+Limb & trunk coordination,sway closed,hyb3,0.082,0.174,79
+Limb & trunk coordination,sway closed,hyb4,0.101,0.29,79
+Limb & trunk coordination,sway closed,hyb5,0.101,0.29,79
+Limb & trunk coordination,sway closed,r_mount_eq2,0.082,0.174,79
+Limb & trunk coordination,sway closed,rout,0.126,0.235,79
+Limb & trunk coordination,sway open,hyb2_eq2,0.422,0.612,79
+Limb & trunk coordination,sway open,hyb3,0.301,0.401,79
+Limb & trunk coordination,sway open,hyb4,0.365,0.577,79
+Limb & trunk coordination,sway open,hyb5,0.365,0.577,79
+Limb & trunk coordination,sway open,r_mount_eq2,0.301,0.401,79
+Limb & trunk coordination,sway open,rout,0.212,0.252,79
+Limb & trunk coordination,tug,hyb2_eq2,0.519,0.63,106
+Limb & trunk coordination,tug,hyb3,0.519,0.63,106
+Limb & trunk coordination,tug,hyb4,0.519,0.63,106
+Limb & trunk coordination,tug,hyb5,0.519,0.63,106
+Limb & trunk coordination,tug,r_mount_eq2,0.519,0.63,106
+Limb & trunk coordination,tug,rout,0.526,0.653,106
+Limb & trunk coordination,turn_360,hyb2_eq2,0.466,0.624,106
+Limb & trunk coordination,turn_360,hyb3,0.466,0.624,106
+Limb & trunk coordination,turn_360,hyb4,0.466,0.624,106
+Limb & trunk coordination,turn_360,hyb5,0.466,0.624,106
+Limb & trunk coordination,turn_360,r_mount_eq2,0.466,0.624,106
+Limb & trunk coordination,turn_360,rout,0.43,0.645,106
+Limb & trunk coordination,walk,hyb2_eq2,0.502,0.659,114
+Limb & trunk coordination,walk,hyb3,0.502,0.659,114
+Limb & trunk coordination,walk,hyb4,0.502,0.659,114
+Limb & trunk coordination,walk,hyb5,0.502,0.659,114
+Limb & trunk coordination,walk,r_mount_eq2,0.502,0.659,114
+Limb & trunk coordination,walk,rout,0.469,0.68,114
+Posture angle,sit_to_stand,hyb2_eq2,0.083,0.096,4
+Posture angle,sit_to_stand,hyb3,0.083,0.096,4
+Posture angle,sit_to_stand,hyb4,0.083,0.096,4
+Posture angle,sit_to_stand,hyb5,0.083,0.096,4
+Posture angle,sit_to_stand,r_mount_eq2,0.083,0.096,4
+Posture angle,sit_to_stand,rout,0.083,0.096,4
+Posture angle,sway closed,hyb2_eq2,-0.0,-0.078,6
+Posture angle,sway closed,hyb3,-0.0,-0.078,6
+Posture angle,sway closed,hyb4,-0.0,-0.077,6
+Posture angle,sway closed,hyb5,-0.0,-0.077,6
+Posture angle,sway closed,r_mount_eq2,-0.0,-0.078,6
+Posture angle,sway closed,rout,0.004,0.022,6
+Posture angle,sway open,hyb2_eq2,0.001,0.002,6
+Posture angle,sway open,hyb3,0.001,0.001,6
+Posture angle,sway open,hyb4,0.001,0.001,6
+Posture angle,sway open,hyb5,0.001,0.001,6
+Posture angle,sway open,r_mount_eq2,0.001,0.003,6
+Posture angle,sway open,rout,0.017,0.122,6
+Posture angle,tug,hyb2_eq2,0.117,0.147,4
+Posture angle,tug,hyb3,0.117,0.147,4
+Posture angle,tug,hyb4,0.117,0.147,4
+Posture angle,tug,hyb5,0.117,0.147,4
+Posture angle,tug,r_mount_eq2,0.117,0.147,4
+Posture angle,tug,rout,0.117,0.147,4
+Posture angle,turn_360,hyb2_eq2,0.258,0.263,4
+Posture angle,turn_360,hyb3,0.258,0.263,4
+Posture angle,turn_360,hyb4,0.258,0.263,4
+Posture angle,turn_360,hyb5,0.258,0.263,4
+Posture angle,turn_360,r_mount_eq2,0.258,0.263,4
+Posture angle,turn_360,rout,0.258,0.263,4
+Posture angle,walk,hyb2_eq2,-0.011,0.038,4
+Posture angle,walk,hyb3,-0.011,0.038,4
+Posture angle,walk,hyb4,-0.011,0.038,4
+Posture angle,walk,hyb5,-0.011,0.038,4
+Posture angle,walk,r_mount_eq2,-0.011,0.038,4
+Posture angle,walk,rout,-0.009,0.04,4
+Speed & range,sit_to_stand,hyb2_eq2,0.499,0.702,10
+Speed & range,sit_to_stand,hyb3,0.499,0.702,10
+Speed & range,sit_to_stand,hyb4,0.499,0.702,10
+Speed & range,sit_to_stand,hyb5,0.499,0.702,10
+Speed & range,sit_to_stand,r_mount_eq2,0.499,0.702,10
+Speed & range,sit_to_stand,rout,0.432,0.696,10
+Speed & range,sway closed,hyb2_eq2,0.452,0.514,4
+Speed & range,sway closed,hyb3,0.528,0.551,4
+Speed & range,sway closed,hyb4,0.531,0.551,4
+Speed & range,sway closed,hyb5,0.531,0.551,4
+Speed & range,sway closed,r_mount_eq2,0.528,0.557,4
+Speed & range,sway closed,rout,0.455,0.599,4
+Speed & range,sway open,hyb2_eq2,0.681,0.793,4
+Speed & range,sway open,hyb3,0.717,0.767,4
+Speed & range,sway open,hyb4,0.695,0.752,4
+Speed & range,sway open,hyb5,0.695,0.752,4
+Speed & range,sway open,r_mount_eq2,0.701,0.773,4
+Speed & range,sway open,rout,0.564,0.64,4
+Speed & range,tug,hyb2_eq2,0.617,0.712,17
+Speed & range,tug,hyb3,0.617,0.712,17
+Speed & range,tug,hyb4,0.617,0.712,17
+Speed & range,tug,hyb5,0.617,0.712,17
+Speed & range,tug,r_mount_eq2,0.617,0.712,17
+Speed & range,tug,rout,0.704,0.735,17
+Speed & range,turn_360,hyb2_eq2,0.678,0.824,17
+Speed & range,turn_360,hyb3,0.678,0.824,17
+Speed & range,turn_360,hyb4,0.678,0.824,17
+Speed & range,turn_360,hyb5,0.678,0.824,17
+Speed & range,turn_360,r_mount_eq2,0.678,0.824,17
+Speed & range,turn_360,rout,0.678,0.824,17
+Speed & range,walk,hyb2_eq2,0.429,0.475,20
+Speed & range,walk,hyb3,0.429,0.456,20
+Speed & range,walk,hyb4,0.429,0.439,20
+Speed & range,walk,hyb5,0.429,0.439,20
+Speed & range,walk,r_mount_eq2,0.419,0.481,20
+Speed & range,walk,rout,0.383,0.499,20
+Sway complexity,sway closed,hyb2_eq2,0.133,0.151,52
+Sway complexity,sway closed,hyb3,0.023,0.039,52
+Sway complexity,sway closed,hyb4,0.083,0.123,52
+Sway complexity,sway closed,hyb5,0.083,0.123,52
+Sway complexity,sway closed,r_mount_eq2,-0.002,-0.003,52
+Sway complexity,sway closed,rout,0.017,0.07,52
+Sway complexity,sway open,hyb2_eq2,0.158,0.207,52
+Sway complexity,sway open,hyb3,0.054,0.124,52
+Sway complexity,sway open,hyb4,0.105,0.161,52
+Sway complexity,sway open,hyb5,0.105,0.161,52
+Sway complexity,sway open,r_mount_eq2,0.067,0.172,52
+Sway complexity,sway open,rout,0.053,0.194,52
+Sway frequency & shape,sway closed,hyb2_eq2,0.427,0.537,68
+Sway frequency & shape,sway closed,hyb3,0.058,0.144,68
+Sway frequency & shape,sway closed,hyb4,0.373,0.469,68
+Sway frequency & shape,sway closed,hyb5,0.373,0.469,68
+Sway frequency & shape,sway closed,r_mount_eq2,0.101,0.31,68
+Sway frequency & shape,sway closed,rout,0.027,0.219,68
+Sway frequency & shape,sway open,hyb2_eq2,0.301,0.353,68
+Sway frequency & shape,sway open,hyb3,0.064,0.183,68
+Sway frequency & shape,sway open,hyb4,0.213,0.253,68
+Sway frequency & shape,sway open,hyb5,0.213,0.253,68
+Sway frequency & shape,sway open,r_mount_eq2,0.055,0.177,68
+Sway frequency & shape,sway open,rout,0.038,0.359,68
+Sway magnitude,sway closed,hyb2_eq2,0.585,0.633,67
+Sway magnitude,sway closed,hyb3,0.671,0.793,67
+Sway magnitude,sway closed,hyb4,0.662,0.783,67
+Sway magnitude,sway closed,hyb5,0.662,0.783,67
+Sway magnitude,sway closed,r_mount_eq2,0.744,0.784,67
+Sway magnitude,sway closed,rout,0.622,0.763,67
+Sway magnitude,sway open,hyb2_eq2,0.424,0.497,67
+Sway magnitude,sway open,hyb3,0.511,0.596,67
+Sway magnitude,sway open,hyb4,0.489,0.595,67
+Sway magnitude,sway open,hyb5,0.489,0.595,67
+Sway magnitude,sway open,r_mount_eq2,0.465,0.572,67
+Sway magnitude,sway open,rout,0.534,0.743,67
+Timing,sit_to_stand,hyb2_eq2,0.821,0.844,6
+Timing,sit_to_stand,hyb3,0.821,0.844,6
+Timing,sit_to_stand,hyb4,0.821,0.844,6
+Timing,sit_to_stand,hyb5,0.821,0.844,6
+Timing,sit_to_stand,r_mount_eq2,0.821,0.844,6
+Timing,sit_to_stand,rout,0.821,0.844,6
+Timing,tug,hyb2_eq2,0.705,0.798,6
+Timing,tug,hyb3,0.705,0.798,6
+Timing,tug,hyb4,0.705,0.798,6
+Timing,tug,hyb5,0.705,0.798,6
+Timing,tug,r_mount_eq2,0.705,0.798,6
+Timing,tug,rout,0.701,0.823,6
+Timing,turn_360,hyb2_eq2,0.844,0.838,3
+Timing,turn_360,hyb3,0.844,0.838,3
+Timing,turn_360,hyb4,0.844,0.838,3
+Timing,turn_360,hyb5,0.844,0.838,3
+Timing,turn_360,r_mount_eq2,0.844,0.838,3
+Timing,turn_360,rout,0.844,0.838,3
+Timing,walk,hyb2_eq2,0.749,0.75,20
+Timing,walk,hyb3,0.749,0.75,20
+Timing,walk,hyb4,0.749,0.75,20
+Timing,walk,hyb5,0.749,0.75,20
+Timing,walk,r_mount_eq2,0.749,0.75,20
+Timing,walk,rout,0.774,0.775,20
+Variability & symmetry,turn_360,hyb2_eq2,0.015,0.157,2
+Variability & symmetry,turn_360,hyb3,0.042,0.2,2
+Variability & symmetry,turn_360,hyb4,0.015,0.151,2
+Variability & symmetry,turn_360,hyb5,0.19,0.314,2
+Variability & symmetry,turn_360,r_mount_eq2,0.089,0.066,2
+Variability & symmetry,turn_360,rout,0.115,0.153,2
+Variability & symmetry,walk,hyb2_eq2,0.364,0.352,27
+Variability & symmetry,walk,hyb3,0.387,0.383,27
+Variability & symmetry,walk,hyb4,0.373,0.352,27
+Variability & symmetry,walk,hyb5,0.387,0.383,27
+Variability & symmetry,walk,r_mount_eq2,0.307,0.383,27
+Variability & symmetry,walk,rout,0.401,0.482,27

@@ -197,9 +197,9 @@ def main():
     split = splits.people()
     roles = args.roles.split(",")
     if roles == ["confirm"]:
-        # classifiers are trained on explore + development people and tested on confirmation people
+        # classifiers are trained on explore people and tested on confirmation people
         people = split["confirm"]
-        folds = [(split["explore"] + split["development"], split["confirm"])]
+        folds = [(split["explore"], split["confirm"])]
         data = [d for d in data if d["subject"] in people + folds[0][0]]
     else:
         people = split["explore"]

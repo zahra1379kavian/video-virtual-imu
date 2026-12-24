@@ -126,7 +126,7 @@ def load_method(name):
     return t[["method", "clip_id", "subject", *KEYS, "value"]]
 
 
-def agreement(methods, roles=("explore",)):
+def agreement(methods, roles=("explore",), return_people=False):
     """Per-feature ICC and Pearson r for each method against worn, on commonly available clips and people."""
     split = splits.people()
     people = [p for role in roles for p in split[role]]
@@ -150,7 +150,11 @@ def agreement(methods, roles=("explore",)):
                 pearson=np.corrcoef(a, b)[0, 1] if np.ptp(a) > 0 and np.ptp(b) > 0 else np.nan,
                 bias=float(np.mean(b - a)), worn_sd=float(np.std(a, ddof=1)),
                 ratio=float(np.mean(np.abs(b)) / np.mean(np.abs(a))) if np.mean(np.abs(a)) > 0 else np.nan))
-    return pd.DataFrame(rows)
+    table = pd.DataFrame(rows)
+    if return_people:
+        kept = table.drop_duplicates(["family", *KEYS])[["family", *KEYS]]
+        return table, person.merge(kept, on=["family", *KEYS])
+    return table
 
 
 def by_family(table, value="icc"):

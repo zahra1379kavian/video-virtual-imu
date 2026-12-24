@@ -1,0 +1,37 @@
+cell,method,icc,pearson,share_icc_at_least_0_5,features
+sit_to_stand,hyb2_eq2,0.276,0.391,0.189,127
+sit_to_stand,hyb3,0.276,0.388,0.189,127
+sit_to_stand,hyb4,0.276,0.388,0.189,127
+sit_to_stand,hyb5,0.276,0.388,0.189,127
+sit_to_stand,r_mount_eq2,0.276,0.388,0.189,127
+sit_to_stand,rout,0.266,0.476,0.157,127
+sway closed,hyb2_eq2,0.36,0.459,0.353,278
+sway closed,hyb3,0.121,0.256,0.212,278
+sway closed,hyb4,0.323,0.428,0.338,278
+sway closed,hyb5,0.323,0.428,0.338,278
+sway closed,r_mount_eq2,0.114,0.291,0.241,278
+sway closed,rout,0.098,0.282,0.201,278
+sway open,hyb2_eq2,0.345,0.453,0.201,278
+sway open,hyb3,0.189,0.319,0.191,278
+sway open,hyb4,0.333,0.425,0.198,278
+sway open,hyb5,0.333,0.425,0.198,278
+sway open,r_mount_eq2,0.171,0.351,0.122,278
+sway open,rout,0.142,0.371,0.147,278
+tug,hyb2_eq2,0.52,0.632,0.529,138
+tug,hyb3,0.52,0.632,0.529,138
+tug,hyb4,0.52,0.632,0.529,138
+tug,hyb5,0.52,0.632,0.529,138
+tug,r_mount_eq2,0.52,0.632,0.529,138
+tug,rout,0.533,0.657,0.543,138
+turn_360,hyb2_eq2,0.469,0.629,0.47,134
+turn_360,hyb3,0.469,0.629,0.47,134
+turn_360,hyb4,0.469,0.629,0.47,134
+turn_360,hyb5,0.469,0.629,0.47,134
+turn_360,r_mount_eq2,0.469,0.629,0.47,134
+turn_360,rout,0.433,0.645,0.403,134
+walk,hyb2_eq2,0.496,0.615,0.492,189
+walk,hyb3,0.494,0.615,0.487,189
+walk,hyb4,0.496,0.615,0.492,189
+walk,hyb5,0.494,0.615,0.487,189
+walk,r_mount_eq2,0.491,0.614,0.481,189
+walk,rout,0.464,0.624,0.45,189
