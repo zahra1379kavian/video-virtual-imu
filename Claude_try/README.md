@@ -50,8 +50,10 @@ Scope as in `Report.pdf`: 15 sensor sites, five tasks, the report's features and
 - **People.** 5 development, 23 explore, 12 confirmation people (`lib/splits.py`, random with a fixed seed, set before
   the first fit). All choices were made on the explore people with participant-held-out folds. The recipe was written
   down and committed (`experiments/08_confirm/FROZEN.md`), then scored once on the confirmation people.
-- **Fitting.** Network weights, scales, mount rotations, spectral gains and classifiers never see the test person.
-  Gains for a test fold come from the other folds' out-of-fold predictions.
+- **Fitting.** Network weights, scales, mount rotations, spectral gains and classifiers are fitted without the test
+  person's data. One weak dependence exists in the explore folds only: the spectral gains for a test fold are fitted
+  on the other folds' out-of-fold predictions, and the networks behind those predictions had the test fold's people
+  in training. The confirmation run has no such dependence.
 - **Controls** separate three things a "better" signal can be: smoother (`c_smooth`), rescaled (`c_gain`,
   equalisation) and actually better aligned in time and shape (correlation, per band). Squared error is reported but
   never used alone, because it rewards shrinking the signal.
@@ -97,7 +99,7 @@ explain why:
 |---|---|---|
 | SyncTAP (camera timing) | No change in virtual IMU error | Timing is not the problem (lag worth 0.02–0.05 in r) |
 | Ray-Flow HMR, QuaMo (smoothing along rays, quaternion filter) | Lower error, weaker foot signals, lost sway | Error-optimal smoothing lowers error and correlation together; the trunk error is noise in translation, which a filter can only remove along with the signal |
-| GeoMVT, DenseWarper sampling (multi-view agreement) | No reliable gain | Cached tracks at 10 Hz and uncalibrated views cannot supply millimetre translation at 1–6 Hz; keypoints from all views gave a gain at 1–3 Hz only |
+| GeoMVT, DenseWarper sampling (multi-view agreement in standing) | No reliable gain | In slow sway the limiting error is tilt, not agreement between views; here too, adding a second view's keypoints did not help |
 | Physics-embedded flow matching, Trace Anything (sway) | Adding translation helps sway frequency, hurts magnitude | Same trade-off here: the translator improves sway frequency and shape features, the tracked tilt stays best for magnitude |
 | ReLift ideas A and C (corrector after the tracker) | Small or no gain | The ceiling for any model reading these inputs is low (r about 0.5 for the trunk accelerometer) |
 
