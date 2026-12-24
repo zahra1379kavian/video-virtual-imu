@@ -58,6 +58,7 @@ def agreement(methods, roles=("explore",)):
                 out.append(dict(method=name, task=task, signal=("acc", "gyr")[signal], site=vimu.NAMES[site], group=vimu.GROUP[site],
                                 descriptor=NAMES[k], kind=KIND[NAMES[k]], people=len(a), icc=F.icc(av[:, col], bv[:, col]),
                                 pearson=np.corrcoef(av[:, col], bv[:, col])[0, 1] if np.ptp(bv[:, col]) > 0 else np.nan,
+                                spearman=F.rank_r(av[:, col], bv[:, col]),
                                 bias=float(np.mean(bv[:, col] - av[:, col]))))
     return pd.DataFrame(out)
 

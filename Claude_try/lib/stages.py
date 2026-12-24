@@ -24,6 +24,18 @@ import vimu
 TASKS = vimu.TASKS
 PRED = vimu.PRIVATE / "pred"
 EDGES = np.array([0.1, 0.5, 1.0, 2.0, 3.0, 4.5, 6.0, 12.0])        # equalisation bands (Hz)
+# CLAUDE_TRY_STAGES=v4 (experiment 17b): spectral gains are applied to an odd-reflected extension of the clip and
+# band power is measured after detrending under a Hann window. The original stages multiply the spectrum of the
+# bare clip, which treats it as periodic: the jump between its last and first sample then rings into both ends.
+# The frozen recipe of experiment 08 keeps the original behaviour (variable unset).
+import os
+PADDED = os.environ.get("CLAUDE_TRY_STAGES", "") == "v4"
+PAD_SECONDS = 3.0
+
+
+def padded(x, fs):
+    n = int(min(PAD_SECONDS * fs, len(x) - 1))
+    return np.pad(x, ((n, n), (0, 0)), mode="reflect", reflect_type="odd"), n
 
 
 def nearest_rotation(m):
@@ -112,7 +124,12 @@ def write(name, clip_id, dyn, full=None):
 def band_power(x, fs):
     """Power of (T, 90) in each equalisation band, summed over the three axes of each site and signal: (30, bands)."""
     f = np.fft.rfftfreq(len(x), 1 / fs)
-    p = (np.abs(np.fft.rfft(x - x.mean(0), axis=0)) ** 2).reshape(len(f), 30, 3).sum(2) / len(x)
+    if PADDED:
+        from scipy.signal import detrend
+        w = np.hanning(len(x))[:, None]
+        p = (np.abs(np.fft.rfft(detrend(x, axis=0) * w, axis=0)) ** 2).reshape(len(f), 30, 3).sum(2) / (w ** 2).sum()
+    else:
+        p = (np.abs(np.fft.rfft(x - x.mean(0), axis=0)) ** 2).reshape(len(f), 30, 3).sum(2) / len(x)
     return np.stack([p[(f >= lo) & (f < hi)].sum(0) for lo, hi in zip(EDGES[:-1], EDGES[1:])], axis=1)
 
 
@@ -133,6 +150,18 @@ def equalise(dyn, gains, fs, strength=1.0, top=6.0):
     Nothing is changed above `top` Hz: the body model is low-passed at 6 Hz, so anything created there would
     be amplified filter residue, not motion. Gains are also capped when they are fitted (fit_gains).
     """
+    if PADDED:
+        global PADDED_OFF
+        wide, k = padded(dyn, fs)
+        PADDED_OFF = True
+        try:
+            return _equalise(wide, gains, fs, strength, top)[k: k + len(dyn)]
+        finally:
+            PADDED_OFF = False
+    return _equalise(dyn, gains, fs, strength, top)
+
+
+def _equalise(dyn, gains, fs, strength=1.0, top=6.0):
     n = len(dyn)
     f = np.fft.rfftfreq(n, 1 / fs)
     used = EDGES[1:] <= top + 1e-9
@@ -165,24 +194,27 @@ def transplant(shape, reference, fs, cap=4.0, top=6.0):
     physically simulated signal keeps how much each person moves. For each site and signal, the translator's
     power in each band is rescaled to the reference signal's power in that band (three axes together).
     """
-    n = len(shape)
-    f = np.fft.rfftfreq(n, 1 / fs)
     used = EDGES[1:] <= top + 1e-9
     centres = np.log(np.sqrt(EDGES[:-1] * EDGES[1:]))[used]
     gain = np.sqrt(band_power(reference, fs)[:, used] / np.maximum(band_power(shape, fs)[:, used], 1e-30))
     gain = np.clip(gain, 1.0 / cap, cap)
+    full_length, k = len(shape), 0
+    if PADDED:
+        shape, k = padded(shape, fs)
+    n = len(shape)
+    f = np.fft.rfftfreq(n, 1 / fs)
     spec = np.fft.rfft(shape, axis=0)
     logf = np.log(np.maximum(f, 1e-3))
     for j in range(30):
         g = np.exp(np.interp(logf, centres, np.log(gain[j])))
         g[f > top] = 1.0
         spec[:, 3 * j: 3 * j + 3] *= g[:, None]
-    return np.fft.irfft(spec, n=n, axis=0)
+    return np.fft.irfft(spec, n=n, axis=0)[k: k + full_length]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["assemble", "equalise", "combine", "mount", "transplant"])
+    parser.add_argument("action", choices=["assemble", "equalise", "combine", "mount", "transplant", "route"])
     parser.add_argument("--src", required=True, help="method folder; for combine: acc_method,gyr_method; for transplant: shape_method,amplitude_method")
     parser.add_argument("--dst")
     parser.add_argument("--strength", type=float, default=1.0)
@@ -218,6 +250,11 @@ def main():
                     continue
                 broadband = args.bands == "broadband" or (args.bands == "broadband-standing" and d["task"] == "sway")
                 dyn = (transplant_broadband if broadband else transplant)(a, ref, d["fs"])
+            elif args.action == "route":                 # --src moving_method,standing_method: one source per kind of task
+                a, b = (read_dyn(n, d["clip_id"]) for n in args.src.split(","))
+                dyn = b if d["task"] == "sway" else a
+                if dyn is None:
+                    continue
             elif args.action == "combine":
                 a, g = (read_dyn(n, d["clip_id"]) for n in args.src.split(","))
                 if args.sway_gyr and d["task"] == "sway":

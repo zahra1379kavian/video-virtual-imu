@@ -92,6 +92,14 @@ def extract(method, workers=24, limit=None):
     return table
 
 
+def rank_r(a, b):
+    """Spearman's rank correlation: what a model trained and tested on one kind of signal can use."""
+    from scipy.stats import rankdata
+    if np.ptp(a) == 0 or np.ptp(b) == 0:
+        return np.nan
+    return float(np.corrcoef(rankdata(a), rankdata(b))[0, 1])
+
+
 def icc(a, b):
     values = np.column_stack([a, b])
     n = len(values)
@@ -148,6 +156,7 @@ def agreement(methods, roles=("explore",), return_people=False):
             rows.append(dict(zip(["family", *KEYS], key)) | dict(
                 method=name, people=len(g), icc=icc(a, b),
                 pearson=np.corrcoef(a, b)[0, 1] if np.ptp(a) > 0 and np.ptp(b) > 0 else np.nan,
+                spearman=rank_r(a, b),
                 bias=float(np.mean(b - a)), worn_sd=float(np.std(a, ddof=1)),
                 ratio=float(np.mean(np.abs(b)) / np.mean(np.abs(a))) if np.mean(np.abs(a)) > 0 else np.nan))
     table = pd.DataFrame(rows)

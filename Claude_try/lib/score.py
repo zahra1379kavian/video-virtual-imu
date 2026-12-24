@@ -18,8 +18,15 @@ import dataset
 import splits
 import vimu
 
+import os
+
 PRED = vimu.PRIVATE / "pred"
 SCORES = vimu.PRIVATE / "scores"
+# CLAUDE_TRY_SYNC=1: before scoring, delay every estimate by its recording's video-to-sensor clock offset
+# (lib/sync.py, experiment 12d-e). The offset comes from the tracks, is the same for every method, and is stored
+# under a separate name so that uncorrected and corrected scores are never mixed.
+SYNC = os.environ.get("CLAUDE_TRY_SYNC", "0") == "1"
+BANDS = dict(vimu.BANDS, b3_45=(3.0, 4.5), b45_6=(4.5, 6.0)) if SYNC else vimu.BANDS
 
 
 def estimate(name, clip, clip_id):
@@ -45,8 +52,12 @@ def one(job):
     if est is None:
         return []
     rows = []
+    lag = 0
+    if SYNC:
+        import sync
+        lag = sync.lag_samples(row["clip_id"], float(clip["fs"]))
     for signal, values in zip(("acc", "gyr"), est):
-        for item in vimu.waveform_rows(clip, values, signal):
+        for item in vimu.waveform_rows(clip, values, signal, bands=BANDS, lag=lag):
             rows.append(item | dict(method=name, clip_id=row["clip_id"], subject=row["subject"], task=row["task"],
                                     condition=row["condition"], role=row["role"]))
     return rows
@@ -54,7 +65,7 @@ def one(job):
 
 def score(name, roles=("explore",), workers=20, force=False):
     SCORES.mkdir(exist_ok=True)
-    out = SCORES / f"{name}__{'_'.join(roles)}.pkl"
+    out = SCORES / f"{name}__{'_'.join(roles)}{'__sync' if SYNC else ''}.pkl"
     if out.exists() and not force:
         return pd.read_pickle(out)
     cat = vimu.catalog()

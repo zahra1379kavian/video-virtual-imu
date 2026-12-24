@@ -34,7 +34,7 @@ def paired_waveform(tables, reference, draws=2000):
         common = ids if common is None else common & ids
     kept = {n: t[[tuple(v) in common for v in t[index].to_numpy()]] for n, t in tables.items()}
     rng = np.random.default_rng(SEED)
-    for band in vimu.BANDS:
+    for band in score.BANDS:
         ref = kept[reference][kept[reference].band.eq(band)].groupby(["task", "signal", "subject"])[["r", "r_fixed"]].median()
         for name, t in kept.items():
             person = t[t.band.eq(band)].groupby(["task", "signal", "subject"])[["r", "r_fixed", "ratio", "nrmse", "nrmse_fixed"]].median()
@@ -102,12 +102,14 @@ def clinical_bootstrap(person, methods, reference, draws=1000):
 def clinical_summary(table, methods, reference, draws=500):
     """Median ICC and Pearson by family and task, and overall, with a participant bootstrap for the overall medians."""
     cell = table.assign(cell=np.where(table.task.eq("sway"), "sway " + table.condition.str.replace("eyes_", ""), table.task))
-    by_family = cell.groupby(["family", "cell", "method"])[["icc", "pearson"]].median().reset_index()
+    extra = ["spearman"] if "spearman" in cell else []
+    by_family = cell.groupby(["family", "cell", "method"])[["icc", "pearson", *extra]].median().reset_index()
     counts = cell.drop_duplicates(["family", "cell", *F.KEYS]).groupby(["family", "cell"]).size().rename("features").reset_index()
+    more = dict(spearman=("spearman", "median")) if extra else {}
     by_task = cell.groupby(["cell", "method"]).agg(icc=("icc", "median"), pearson=("pearson", "median"), share_icc_at_least_0_5=("icc", lambda v: float(np.mean(v >= 0.5))),
-                                                    features=("icc", "size")).reset_index()
+                                                    features=("icc", "size"), **more).reset_index()
     overall = table.groupby("method").agg(icc=("icc", "median"), pearson=("pearson", "median"), share_icc_at_least_0_5=("icc", lambda v: float(np.mean(v >= 0.5))),
-                                         features=("icc", "size")).reindex(methods).reset_index()
+                                         features=("icc", "size"), **more).reindex(methods).reset_index()
     return by_family.merge(counts, on=["family", "cell"]), by_task, overall
 
 
@@ -117,11 +119,12 @@ def main():
     parser.add_argument("--methods", required=True)
     parser.add_argument("--reference", default="rout")
     parser.add_argument("--skip", default="")
+    parser.add_argument("--out", default="08_final", help="folder under tables/ (later rounds write elsewhere)")
     args = parser.parse_args()
     roles = tuple(args.roles.split(","))
     tag = "_".join(roles)
     methods = args.methods.split(",")
-    out = Path(os.environ["CLAUDE_TRY"]) / f"tables/08_final/{tag}"
+    out = Path(os.environ["CLAUDE_TRY"]) / f"tables/{args.out}/{tag}"
     out.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 250)
 
@@ -140,8 +143,10 @@ def main():
         desc = site_features.agreement(methods, roles)
         desc.round(4).to_csv(out / "site_descriptors.csv", index=False)
         print("\n=== plain descriptors at 15 sites: median ICC | median Pearson across people")
-        print(desc.groupby("method")[["icc", "pearson"]].median().reindex(methods).round(3).to_string())
+        print(desc.groupby("method")[["icc", "pearson", "spearman"]].median().reindex(methods).round(3).to_string())
         print(desc.groupby(["task", "method"]).icc.median().unstack()[methods].round(2).to_string())
+        print("median Spearman by task")
+        print(desc.groupby(["task", "method"]).spearman.median().unstack()[methods].round(2).to_string())
 
     if "clinical" not in args.skip:
         new = [m for m in methods if m not in F.STORED]
@@ -166,6 +171,9 @@ def main():
         print("\n=== clinical features (the report's set):", table.drop_duplicates(['family', *F.KEYS]).shape[0], "features")
         print(overall.round(3).to_string())
         print(by_task.pivot_table(index="cell", columns="method", values="icc")[methods].round(2).to_string())
+        if "spearman" in by_task:
+            print("median Spearman by task")
+            print(by_task.pivot_table(index="cell", columns="method", values="spearman")[methods].round(2).to_string())
         print(by_family.pivot_table(index=["family", "cell"], columns="method", values="icc")[methods].round(2).to_string())
 
     if "classification" not in args.skip:
