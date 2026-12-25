@@ -337,6 +337,22 @@ Label-free check: over all 531 matched measures the median rank agreement with w
 the export and 0.35 for round one; in standing with eyes closed 0.50 against 0.37 and 0.35. For the measures the worn
 model selected it is 0.82 / 0.57 in standing (export 0.80 / 0.60; round one 0.75 / 0.46).
 
+**All six tests in one model** (added on request; `experiments/19_fall_v2/combined_tests.py`). For each modality the
+six tests' encoder values and movement features are placed side by side and the project's procedure is run unchanged
+(same 20-feature limit, leave one case and one control out, 500 label shuffles). The script first reproduces the
+project's stored per-test AUCs (largest difference 6 × 10⁻¹⁷). 36 people have all six tests, 6 of them cases.
+
+| All six tests, encoder + features | Virtual IMU only | Video only | Virtual IMU + video |
+|---|---:|---:|---:|
+| GVHMR + WIMUSim | 0.83 (p = 0.046) | 0.74 | 0.79 |
+| Routed export (report) | 0.81 (p = 0.070) | 0.74 | 0.78 |
+| Round two | 0.85 (p = 0.030) | 0.74 | 0.78 |
+
+Pooling the tests gives a virtual-IMU model at the level of the best single test, and again does not separate the
+three signal sets: omitting one case moves each of these AUCs between about 0.80 and 0.99. p-values are unadjusted.
+Figures with the added row: `figures/fall_combined/<set>/prior2_auc_by_test.png`. The worn-sensor counterpart of this
+row was not computed.
+
 **Why it cannot be closed with these videos, by test.**
 
 - **Standing** needs lumbar sway size ranked at about 0.87; six ways of measuring it stay at 0.5–0.75 (section 4).

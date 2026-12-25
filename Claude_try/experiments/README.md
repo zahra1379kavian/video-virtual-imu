@@ -77,7 +77,7 @@ dataset (`dataset_v4`), offset-corrected scoring (`CLAUDE_TRY_SYNC=1`) and the s
 | `16_icc_pearson` | ICC up, Pearson down: error or meaning? | `a_decompose.py` | `16_icc_pearson/*` | Both correct; ICC = Pearson × C_b; the body model's 0.82 is one person |
 | `17_task_atlas` | Which task, site and signal fails, and by which mechanism? | `a_atlas.py`, `b_edge_artefact.py`, `c_edge_profile.py` | `17_task_atlas/*` | 29 of 150 cells below 0.4: all of standing, feet in sit-to-stand; clip ends carry twice the error for one second |
 | `18_recipe_v2` | Second-round recipe | `env_v2.sh`, `stages_explore.sh`, `stages_standing.sh`, `FROZEN_V2.md`, `run_confirm_v2.sh` | `18_recipe_v2/*`, `summary_confirm.md`, `summary_explore.md` | See `ROUND2.md` |
-| `19_fall_v2` | Why the fall-classification gap, and does round two close it? | `a_attenuation.py`, `PLAN.md`, `make_signals_v2.py`, `run_all_v2.sh` | `19_fall_v2/*` | Gap equals what rank agreement predicts; see `ROUND2.md` |
+| `19_fall_v2` | Why the fall-classification gap, and does round two close it? | `a_attenuation.py`, `PLAN.md`, `make_signals_v2.py`, `run_all_v2.sh`, `combined_tests.py` (one model from all six tests; extra row in the AUC figure) | `19_fall_v2/*` | Gap equals what rank agreement predicts; see `ROUND2.md` |
 | `20_report_v2` | Figures 11–17, summary tables | `fig_causes.py`, `fig_results.py`, `make_tables_v2.py` | `figures/` | — |
 
 Translator runs of this round (all `03_translator/run.py`, same architecture and settings as `tr_v2`):
