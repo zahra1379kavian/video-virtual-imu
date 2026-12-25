@@ -1,0 +1,44 @@
+variable,label,family,kind,definition,people,distinct,median,low,high,analysed,yes,no
+cfs,Clinical Frailty Scale (1–5),Frailty,ordered,Rockwood Clinical Frailty Scale score,40,5.0,2.0,1.0,5.0,True,,
+cfs_ge4,Clinical Frailty Scale ≥ 4,Frailty,binary,vulnerable or frail (score 4 or 5) against 1–3,40,,,,,True,10.0,30.0
+fried,Fried phenotype score (0–4),Frailty,ordered,number of Fried criteria met (summary sheet),40,5.0,0.0,0.0,4.0,True,,
+fried_ge1,Fried: pre-frail or frail (≥ 1),Frailty,binary,one or more Fried criteria against none,40,,,,,True,18.0,22.0
+fried_ge3,Fried: frail (≥ 3),Frailty,binary,three or more Fried criteria,40,,,,,True,6.0,34.0
+exhaustion,Exhaustion (either Fried item),Frailty,binary,'everything was an effort' or 'could not get going',40,,,,,True,11.0,29.0
+frailty_composite,Frailty composite (4 measures),Frailty,ordered,"mean z-score of CFS, Fried score, slower clinic gait speed and weaker grip for sex",40,40.0,-0.16698457631427482,-1.2236425322884676,2.0079760257644654,True,,
+gait_speed,Clinic gait speed (m/s),"Strength, gait and muscle",ordered,stopwatch gait speed recorded at the visit,40,30.0,0.95,0.37,1.54,True,,
+slow_gait_08,Clinic gait speed < 0.8 m/s,"Strength, gait and muscle",binary,slowness cut-off used for sarcopenia severity and fall-risk triage,40,,,,,True,12.0,28.0
+slow_gait_10,Clinic gait speed < 1.0 m/s,"Strength, gait and muscle",binary,the study's own high-risk gait criterion,40,,,,,True,27.0,13.0
+grip,Grip strength (kg),"Strength, gait and muscle",ordered,mean of three trials,40,37.0,29.0,10.0,50.3,True,,
+grip_for_sex,Grip strength relative to own sex,"Strength, gait and muscle",ordered,z-score within women and within men,40,37.0,-0.10854272737716764,-2.224991189479788,1.841722512161042,True,,
+low_grip,Low grip strength (SDOC cut-off),"Strength, gait and muscle",binary,"< 35.5 kg in men, < 20 kg in women (Bhasin et al. 2020)",40,,,,,True,12.0,28.0
+muscle_cm,"Muscle thickness, ultrasound (cm)","Strength, gait and muscle",ordered,ultrasound muscle thickness,40,33.0,1.9949999999999999,1.18,2.67,True,,
+muscle_for_sex,Muscle thickness relative to own sex,"Strength, gait and muscle",ordered,z-score within women and within men,40,36.0,-0.06013009850241914,-2.2080331519841927,1.6514801472408687,True,,
+sarcopenia,Weak and slow (SDOC sarcopenia),"Strength, gait and muscle",binary,low grip (SDOC) and clinic gait speed < 0.8 m/s,40,,,,,True,7.0,33.0
+falls,Falls in the previous year (count),Falls,ordered,number of falls in the 12 months before the visit,40,5.0,0.0,0.0,10.0,True,,
+faller,≥ 1 fall in the previous year,Falls,binary,one or more falls,40,,,,,True,19.0,21.0
+prior2,≥ 2 falls in the previous year,Falls,binary,the outcome of the fall figure,40,,,,,True,6.0,34.0
+followup_fall,≥ 1 fall during follow-up,Falls,binary,'1-year f/u' column of the summary sheet above zero; meaning of the code not documented,38,,,,,True,8.0,30.0
+recurrent,"≥ 2 falls, previous year + follow-up",Falls,binary,the second outcome of the fall analysis,38,,,,,True,10.0,28.0
+high_risk,Study high-risk group,Falls,binary,a fall in the previous year or clinic gait speed < 1.0 m/s (definition printed on the form),40,,,,,True,34.0,6.0
+wfg_high,"High fall risk, World Guidelines (approx.)",Falls,binary,"a fall plus injury, ≥ 2 falls or CFS ≥ 4 (Montero-Odasso et al. 2022, from the fields available)",40,,,,,True,9.0,31.0
+medications_count,Number of medications,General health,ordered,count on the summary sheet,40,10.0,3.0,0.0,9.0,True,,
+polypharmacy,Polypharmacy (≥ 5 medications),General health,binary,five or more medications,40,,,,,True,16.0,24.0
+diagnoses_count,Number of listed diagnoses,General health,ordered,entries in the medical-history free text (transcribed),40,8.0,3.0,0.0,7.0,True,,
+diabetes,Diabetes,General health,binary,keyword in the medical-history free text,40,,,,,True,9.0,31.0
+hypertension_dx,Hypertension (diagnosis),General health,binary,keyword in the medical-history free text,40,,,,,True,16.0,24.0
+cardiovascular,Heart or vascular disease,General health,binary,keyword in the medical-history free text,40,,,,,True,11.0,29.0
+musculoskeletal,"Bone, joint or muscle condition",General health,binary,keyword in the medical-history free text,40,,,,,True,12.0,28.0
+cns_drug,Takes a CNS-active drug,General health,binary,"antidepressant, sedative, antiepileptic or gabapentinoid, opioid, cannabis, muscle relaxant in the medication list",40,,,,,True,10.0,30.0
+leisure_week,Leisure walking (minutes per week),General health,ordered,days per week × minutes per day,39,22.0,210.0,40.0,1260.0,True,,
+systolic,Systolic blood pressure (mmHg),General health,ordered,single reading at the visit,40,29.0,145.5,105.0,187.0,True,,
+diastolic,Diastolic blood pressure (mmHg),General health,ordered,single reading at the visit,40,25.0,84.5,57.0,110.0,True,,
+pulse,Resting pulse (per min),General health,ordered,single reading at the visit,40,26.0,71.0,49.0,106.0,True,,
+age,Age (years),Person and body size,ordered,,40,17.0,72.5,65.0,86.0,True,,
+age_ge75,Age ≥ 75,Person and body size,binary,,40,,,,,True,19.0,21.0
+female,Sex (female),Person and body size,binary,,40,,,,,True,24.0,16.0
+height_cm,Height (cm),Person and body size,ordered,,40,21.0,170.0,152.0,191.0,True,,
+weight_kg,Weight (kg),Person and body size,ordered,,40,31.0,75.0,47.0,119.0,True,,
+bmi,Body-mass index,Person and body size,ordered,,40,32.0,24.5,16.7,43.9,True,,
+obese,Obesity (BMI ≥ 30),Person and body size,binary,,40,,,,,True,7.0,33.0
+fat_cm,"Subcutaneous fat, ultrasound (cm)",Person and body size,ordered,,40,30.0,0.36,0.12,1.44,True,,

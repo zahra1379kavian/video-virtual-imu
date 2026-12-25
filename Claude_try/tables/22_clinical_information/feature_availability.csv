@@ -1,0 +1,7 @@
+test,people,baseline,round_two,shared,only_baseline,only_round_two,people_with_value_baseline,people_with_value_round_two
+6-min walk,40,57,52,52,gait_speed; observed_stride_distance; stride_length,,gait_speed left: 37; gait_speed right: 32; observed_stride_distance: 37; stride_length left: 37; stride_length right: 32,gait_speed left: 11; gait_speed right: 11; observed_stride_distance: 14; stride_length left: 11; stride_length right: 11
+360° turn,38,28,28,28,,,,
+5× sit-to-stand,38,22,21,21,sit_to_stand_peak_vertical_velocity,,sit_to_stand_peak_vertical_velocity: 36,sit_to_stand_peak_vertical_velocity: 6
+TUG,40,16,16,16,,,,
+"Sway, eyes open",39,197,197,197,,,,
+"Sway, eyes closed",39,197,197,197,,,,
