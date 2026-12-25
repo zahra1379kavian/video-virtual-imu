@@ -1,0 +1,49 @@
+model,test,signals,worn_auc,virtual_auc,rank_agreement,predicted_auc,agreement_needed,gap_observed,gap_predicted
+features,6-min walk,rout,0.74,0.5,0.345,0.588,0.86,0.24,0.152
+features,6-min walk,a40_hyb5,0.74,0.461,0.353,0.59,0.86,0.279,0.15
+features,6-min walk,a40v2_oe,0.74,0.441,0.301,0.577,0.86,0.299,0.163
+features,6-min walk,a40v2_x,0.74,0.441,0.301,0.577,0.86,0.299,0.163
+features,360-degree turn,rout,0.74,0.672,0.677,0.668,0.86,0.068,0.071
+features,360-degree turn,a40_hyb5,0.74,0.734,0.689,0.671,0.86,0.005,0.069
+features,360-degree turn,a40v2_oe,0.74,0.714,0.697,0.673,0.86,0.026,0.067
+features,360-degree turn,a40v2_x,0.74,0.714,0.697,0.673,0.86,0.026,0.067
+features,5x sit-to-stand,rout,0.807,0.833,0.59,0.696,0.879,-0.026,0.111
+features,5x sit-to-stand,a40_hyb5,0.807,0.838,0.59,0.696,0.879,-0.031,0.111
+features,5x sit-to-stand,a40v2_oe,0.807,0.833,0.59,0.696,0.879,-0.026,0.111
+features,5x sit-to-stand,a40v2_x,0.807,0.833,0.59,0.696,0.879,-0.026,0.111
+features,TUG,rout,0.681,0.476,0.399,0.575,0.825,0.206,0.107
+features,TUG,a40_hyb5,0.681,0.446,0.275,0.552,0.825,0.235,0.13
+features,TUG,a40v2_oe,0.681,0.471,0.418,0.578,0.825,0.211,0.103
+features,TUG,a40v2_x,0.681,0.471,0.418,0.578,0.825,0.211,0.103
+features,"Sway, eyes open",rout,0.919,0.801,0.599,0.799,0.873,0.118,0.12
+features,"Sway, eyes open",a40_hyb5,0.919,0.763,0.461,0.741,0.873,0.156,0.179
+features,"Sway, eyes open",a40v2_oe,0.919,0.753,0.57,0.788,0.873,0.167,0.131
+features,"Sway, eyes open",a40v2_x,0.919,0.731,0.577,0.79,0.873,0.188,0.129
+features,"Sway, eyes closed",rout,0.904,0.828,0.797,0.851,0.878,0.076,0.053
+features,"Sway, eyes closed",a40_hyb5,0.904,0.848,0.753,0.837,0.878,0.055,0.067
+features,"Sway, eyes closed",a40v2_oe,0.904,0.778,0.818,0.857,0.878,0.126,0.047
+features,"Sway, eyes closed",a40v2_x,0.904,0.838,0.777,0.845,0.878,0.066,0.059
+embedding+features,6-min walk,rout,0.755,0.652,0.345,0.594,0.866,0.103,0.161
+embedding+features,6-min walk,a40_hyb5,0.755,0.706,0.353,0.596,0.866,0.049,0.159
+embedding+features,6-min walk,a40v2_oe,0.755,0.706,0.301,0.582,0.866,0.049,0.173
+embedding+features,6-min walk,a40v2_x,0.755,0.706,0.301,0.582,0.866,0.049,0.173
+embedding+features,360-degree turn,rout,0.708,0.583,0.677,0.645,0.844,0.125,0.064
+embedding+features,360-degree turn,a40_hyb5,0.708,0.604,0.689,0.647,0.844,0.104,0.061
+embedding+features,360-degree turn,a40v2_oe,0.708,0.615,0.697,0.649,0.844,0.094,0.059
+embedding+features,360-degree turn,a40v2_x,0.708,0.615,0.697,0.649,0.844,0.094,0.059
+embedding+features,5x sit-to-stand,rout,0.766,0.823,0.59,0.666,0.869,-0.057,0.1
+embedding+features,5x sit-to-stand,a40_hyb5,0.766,0.828,0.59,0.666,0.869,-0.062,0.1
+embedding+features,5x sit-to-stand,a40v2_oe,0.766,0.833,0.59,0.666,0.869,-0.068,0.1
+embedding+features,5x sit-to-stand,a40v2_x,0.766,0.833,0.59,0.666,0.869,-0.068,0.1
+embedding+features,TUG,rout,0.745,0.676,0.399,0.604,0.862,0.069,0.141
+embedding+features,TUG,a40_hyb5,0.745,0.73,0.275,0.572,0.862,0.015,0.173
+embedding+features,TUG,a40v2_oe,0.745,0.667,0.418,0.608,0.862,0.078,0.137
+embedding+features,TUG,a40v2_x,0.745,0.667,0.418,0.608,0.862,0.078,0.137
+embedding+features,"Sway, eyes open",rout,0.887,0.79,0.599,0.766,0.881,0.097,0.121
+embedding+features,"Sway, eyes open",a40_hyb5,0.887,0.758,0.461,0.712,0.881,0.129,0.175
+embedding+features,"Sway, eyes open",a40v2_oe,0.887,0.796,0.57,0.755,0.881,0.091,0.132
+embedding+features,"Sway, eyes open",a40v2_x,0.887,0.796,0.577,0.758,0.881,0.091,0.13
+embedding+features,"Sway, eyes closed",rout,0.934,0.813,0.797,0.885,0.866,0.121,0.049
+embedding+features,"Sway, eyes closed",a40_hyb5,0.934,0.833,0.753,0.872,0.866,0.101,0.062
+embedding+features,"Sway, eyes closed",a40v2_oe,0.934,0.808,0.818,0.891,0.866,0.126,0.043
+embedding+features,"Sway, eyes closed",a40v2_x,0.934,0.818,0.777,0.879,0.866,0.116,0.055

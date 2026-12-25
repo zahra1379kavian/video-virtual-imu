@@ -1,0 +1,57 @@
+signal,task,distance,error,people
+acc,sit_to_stand,0-0.25 s,1.077,21
+acc,sit_to_stand,0.25-0.5 s,1.037,21
+acc,sit_to_stand,0.5-1 s,0.98,21
+acc,sit_to_stand,1-1.5 s,0.778,21
+acc,sit_to_stand,1.5-2 s,0.754,21
+acc,sit_to_stand,2-3 s,0.819,21
+acc,sit_to_stand,beyond 3 s,0.812,21
+acc,tug,0-0.25 s,2.158,6
+acc,tug,0.25-0.5 s,1.867,6
+acc,tug,0.5-1 s,1.459,6
+acc,tug,1-1.5 s,1.081,6
+acc,tug,1.5-2 s,1.063,6
+acc,tug,2-3 s,1.063,6
+acc,tug,beyond 3 s,1.092,6
+acc,turn_360,0-0.25 s,1.019,21
+acc,turn_360,0.25-0.5 s,0.946,21
+acc,turn_360,0.5-1 s,1.023,21
+acc,turn_360,1-1.5 s,1.204,21
+acc,turn_360,1.5-2 s,1.299,21
+acc,turn_360,2-3 s,1.345,21
+acc,turn_360,beyond 3 s,1.23,21
+acc,walk,0-0.25 s,2.761,20
+acc,walk,0.25-0.5 s,2.33,20
+acc,walk,0.5-1 s,1.497,20
+acc,walk,1-1.5 s,0.998,20
+acc,walk,1.5-2 s,0.946,20
+acc,walk,2-3 s,1.027,20
+acc,walk,beyond 3 s,1.007,20
+gyr,sit_to_stand,0-0.25 s,1.072,21
+gyr,sit_to_stand,0.25-0.5 s,1.133,21
+gyr,sit_to_stand,0.5-1 s,1.146,21
+gyr,sit_to_stand,1-1.5 s,0.814,21
+gyr,sit_to_stand,1.5-2 s,0.818,21
+gyr,sit_to_stand,2-3 s,0.824,21
+gyr,sit_to_stand,beyond 3 s,0.814,21
+gyr,tug,0-0.25 s,1.3,6
+gyr,tug,0.25-0.5 s,1.237,6
+gyr,tug,0.5-1 s,0.972,6
+gyr,tug,1-1.5 s,0.85,6
+gyr,tug,1.5-2 s,0.86,6
+gyr,tug,2-3 s,0.861,6
+gyr,tug,beyond 3 s,0.898,6
+gyr,turn_360,0-0.25 s,0.624,21
+gyr,turn_360,0.25-0.5 s,0.607,21
+gyr,turn_360,0.5-1 s,0.623,21
+gyr,turn_360,1-1.5 s,0.679,21
+gyr,turn_360,1.5-2 s,0.75,21
+gyr,turn_360,2-3 s,0.839,21
+gyr,turn_360,beyond 3 s,0.74,21
+gyr,walk,0-0.25 s,1.586,20
+gyr,walk,0.25-0.5 s,1.446,20
+gyr,walk,0.5-1 s,0.988,20
+gyr,walk,1-1.5 s,0.712,20
+gyr,walk,1.5-2 s,0.699,20
+gyr,walk,2-3 s,0.733,20
+gyr,walk,beyond 3 s,0.702,20

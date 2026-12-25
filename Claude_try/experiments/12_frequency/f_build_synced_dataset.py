@@ -3,7 +3,7 @@
 dataset_v4 = dataset_v3 with each clip's worn target advanced by its recording's video-to-sensor offset
 (private/sync_table.csv), so that inputs and targets are aligned to within a sample. A network trained on
 misaligned pairs can only learn the average over the offsets, which removes fast content (an offset spread of
-57 ms attenuates a 4.5 Hz component to about a quarter). At inference nothing is shifted: outputs are on the video
+50 ms attenuates a 4.5 Hz component to about a third). At inference nothing is shifted: outputs are on the video
 clock. Use with CLAUDE_TRY_DATASET=dataset_v4 and score with CLAUDE_TRY_SYNC=1.
 """
 import pickle

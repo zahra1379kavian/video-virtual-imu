@@ -1,0 +1,71 @@
+task,set,median_spearman,n_measures,measures
+sit_to_stand,a40_hyb5,0.6102,21,all
+sit_to_stand,a40v2_oe,0.6102,21,all
+sit_to_stand,a40v2_x,0.6102,21,all
+sit_to_stand,body,0.6102,21,all
+sit_to_stand,rout,0.6102,21,all
+sway_eyes_closed,a40_hyb5,0.3511,197,all
+sway_eyes_closed,a40v2_oe,0.498,197,all
+sway_eyes_closed,a40v2_x,0.3828,197,all
+sway_eyes_closed,body,0.2395,197,all
+sway_eyes_closed,rout,0.3711,197,all
+sway_eyes_open,a40_hyb5,0.2739,197,all
+sway_eyes_open,a40v2_oe,0.3976,197,all
+sway_eyes_open,a40v2_x,0.4006,197,all
+sway_eyes_open,body,0.2418,197,all
+sway_eyes_open,rout,0.383,197,all
+tug,a40_hyb5,0.4936,23,all
+tug,a40v2_oe,0.4936,23,all
+tug,a40v2_x,0.4936,23,all
+tug,body,0.4936,23,all
+tug,rout,0.4936,23,all
+turn_360,a40_hyb5,0.6879,28,all
+turn_360,a40v2_oe,0.6913,28,all
+turn_360,a40v2_x,0.6913,28,all
+turn_360,body,0.6656,28,all
+turn_360,rout,0.6656,28,all
+walking,a40_hyb5,0.4644,65,all
+walking,a40v2_oe,0.4644,65,all
+walking,a40v2_x,0.4644,65,all
+walking,body,0.4689,65,all
+walking,rout,0.4689,65,all
+all tests,a40_hyb5,0.3508,531,all
+all tests,a40v2_oe,0.4512,531,all
+all tests,a40v2_x,0.4221,531,all
+all tests,body,0.3018,531,all
+all tests,rout,0.4255,531,all
+sit_to_stand,a40_hyb5,0.5904,20,picked
+sit_to_stand,a40v2_oe,0.5904,20,picked
+sit_to_stand,a40v2_x,0.5904,20,picked
+sit_to_stand,body,0.5904,20,picked
+sit_to_stand,rout,0.5904,20,picked
+sway_eyes_closed,a40_hyb5,0.7532,22,picked
+sway_eyes_closed,a40v2_oe,0.8181,22,picked
+sway_eyes_closed,a40v2_x,0.777,22,picked
+sway_eyes_closed,body,0.5881,22,picked
+sway_eyes_closed,rout,0.7968,22,picked
+sway_eyes_open,a40_hyb5,0.4611,21,picked
+sway_eyes_open,a40v2_oe,0.5704,21,picked
+sway_eyes_open,a40v2_x,0.5767,21,picked
+sway_eyes_open,body,0.3526,21,picked
+sway_eyes_open,rout,0.599,21,picked
+tug,a40_hyb5,0.2747,11,picked
+tug,a40v2_oe,0.4177,11,picked
+tug,a40v2_x,0.4177,11,picked
+tug,body,0.3991,11,picked
+tug,rout,0.3991,11,picked
+turn_360,a40_hyb5,0.689,20,picked
+turn_360,a40v2_oe,0.6972,20,picked
+turn_360,a40v2_x,0.6972,20,picked
+turn_360,body,0.677,20,picked
+turn_360,rout,0.677,20,picked
+walking,a40_hyb5,0.3531,11,picked
+walking,a40v2_oe,0.301,11,picked
+walking,a40v2_x,0.301,11,picked
+walking,body,0.3451,11,picked
+walking,rout,0.3451,11,picked
+all tests,a40_hyb5,0.6193,105,picked
+all tests,a40v2_oe,0.6188,105,picked
+all tests,a40v2_x,0.6188,105,picked
+all tests,body,0.5237,105,picked
+all tests,rout,0.6152,105,picked

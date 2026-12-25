@@ -1,0 +1,321 @@
+cohort,method,band,condition,people,axes_direct,axes_swapped,total,ratio
+all 35,at10_full,0.1-0.5,eyes_closed,31,0.522,0.292,0.538,0.764
+all 35,at10_full,0.1-0.5,eyes_open,32,0.66,0.381,0.881,0.668
+all 35,at10_full,0.5-1,eyes_closed,31,0.522,0.506,0.596,0.808
+all 35,at10_full,0.5-1,eyes_open,32,0.766,0.591,0.798,0.596
+all 35,at10_full,1-3.5,eyes_closed,31,0.457,0.433,0.483,0.797
+all 35,at10_full,1-3.5,eyes_open,32,0.708,0.653,0.735,0.838
+all 35,at10_full,lp3.5,eyes_closed,31,0.476,0.344,0.447,0.543
+all 35,at10_full,lp3.5,eyes_open,32,0.655,0.471,0.648,0.459
+all 35,at10_grav,0.1-0.5,eyes_closed,31,0.515,0.286,0.526,0.629
+all 35,at10_grav,0.1-0.5,eyes_open,32,0.655,0.35,0.874,0.527
+all 35,at10_grav,0.5-1,eyes_closed,31,0.518,0.497,0.6,0.298
+all 35,at10_grav,0.5-1,eyes_open,32,0.743,0.562,0.774,0.214
+all 35,at10_grav,1-3.5,eyes_closed,31,0.493,0.463,0.519,0.097
+all 35,at10_grav,1-3.5,eyes_open,32,0.685,0.606,0.729,0.095
+all 35,at10_grav,lp3.5,eyes_closed,31,0.507,0.385,0.48,0.39
+all 35,at10_grav,lp3.5,eyes_open,32,0.655,0.424,0.671,0.323
+all 35,at10_grav_dn,0.1-0.5,eyes_closed,31,0.657,0.418,0.65,0.578
+all 35,at10_grav_dn,0.1-0.5,eyes_open,32,0.668,0.413,0.802,0.465
+all 35,at10_grav_dn,0.5-1,eyes_closed,31,0.625,0.598,0.686,0.28
+all 35,at10_grav_dn,0.5-1,eyes_open,32,0.651,0.501,0.712,0.203
+all 35,at10_grav_dn,1-3.5,eyes_closed,31,0.701,0.672,0.685,0.08
+all 35,at10_grav_dn,1-3.5,eyes_open,32,0.546,0.488,0.558,0.076
+all 35,at10_grav_dn,lp3.5,eyes_closed,31,0.633,0.491,0.611,0.346
+all 35,at10_grav_dn,lp3.5,eyes_open,32,0.597,0.404,0.628,0.258
+all 35,at10_grav_dn_shared,0.1-0.5,eyes_closed,31,0.458,0.273,0.46,0.506
+all 35,at10_grav_dn_shared,0.1-0.5,eyes_open,32,0.64,0.347,0.865,0.43
+all 35,at10_grav_dn_shared,0.5-1,eyes_closed,31,0.474,0.454,0.558,0.227
+all 35,at10_grav_dn_shared,0.5-1,eyes_open,32,0.673,0.57,0.699,0.176
+all 35,at10_grav_dn_shared,1-3.5,eyes_closed,31,0.395,0.359,0.414,0.083
+all 35,at10_grav_dn_shared,1-3.5,eyes_open,32,0.426,0.387,0.441,0.088
+all 35,at10_grav_dn_shared,lp3.5,eyes_closed,31,0.457,0.411,0.46,0.305
+all 35,at10_grav_dn_shared,lp3.5,eyes_open,32,0.574,0.395,0.591,0.259
+all 35,at10_grav_shared,0.1-0.5,eyes_closed,31,0.431,0.252,0.423,0.545
+all 35,at10_grav_shared,0.1-0.5,eyes_open,32,0.664,0.322,0.863,0.528
+all 35,at10_grav_shared,0.5-1,eyes_closed,31,0.483,0.458,0.548,0.239
+all 35,at10_grav_shared,0.5-1,eyes_open,32,0.719,0.6,0.732,0.237
+all 35,at10_grav_shared,1-3.5,eyes_closed,31,0.435,0.423,0.458,0.108
+all 35,at10_grav_shared,1-3.5,eyes_open,32,0.555,0.497,0.56,0.13
+all 35,at10_grav_shared,lp3.5,eyes_closed,31,0.415,0.349,0.366,0.351
+all 35,at10_grav_shared,lp3.5,eyes_open,32,0.615,0.395,0.623,0.319
+all 35,body,0.1-0.5,eyes_closed,33,0.339,0.405,0.407,0.891
+all 35,body,0.1-0.5,eyes_open,34,0.314,0.404,0.514,1.126
+all 35,body,0.5-1,eyes_closed,33,0.457,0.423,0.522,0.883
+all 35,body,0.5-1,eyes_open,34,0.585,0.6,0.628,1.029
+all 35,body,1-3.5,eyes_closed,33,0.325,0.323,0.367,2.425
+all 35,body,1-3.5,eyes_open,34,0.608,0.616,0.631,2.919
+all 35,body,lp3.5,eyes_closed,33,0.368,0.345,0.209,1.076
+all 35,body,lp3.5,eyes_open,34,0.484,0.527,0.409,1.38
+all 35,fuse_full,0.1-0.5,eyes_closed,31,0.532,0.296,0.574,0.779
+all 35,fuse_full,0.1-0.5,eyes_open,32,0.565,0.394,0.772,0.694
+all 35,fuse_full,0.5-1,eyes_closed,31,0.526,0.536,0.626,0.906
+all 35,fuse_full,0.5-1,eyes_open,32,0.69,0.524,0.714,0.753
+all 35,fuse_full,1-3.5,eyes_closed,31,0.557,0.529,0.517,1.079
+all 35,fuse_full,1-3.5,eyes_open,32,0.742,0.665,0.746,1.075
+all 35,fuse_full,lp3.5,eyes_closed,31,0.467,0.368,0.413,0.621
+all 35,fuse_full,lp3.5,eyes_open,32,0.617,0.477,0.591,0.572
+all 35,fuse_full_dn,0.1-0.5,eyes_closed,31,0.666,0.431,0.677,0.697
+all 35,fuse_full_dn,0.1-0.5,eyes_open,32,0.637,0.4,0.759,0.616
+all 35,fuse_full_dn,0.5-1,eyes_closed,31,0.662,0.653,0.716,0.871
+all 35,fuse_full_dn,0.5-1,eyes_open,32,0.567,0.389,0.591,0.745
+all 35,fuse_full_dn,1-3.5,eyes_closed,31,0.664,0.636,0.61,0.821
+all 35,fuse_full_dn,1-3.5,eyes_open,32,0.605,0.541,0.605,0.733
+all 35,fuse_full_dn,lp3.5,eyes_closed,31,0.713,0.592,0.681,0.539
+all 35,fuse_full_dn,lp3.5,eyes_open,32,0.582,0.446,0.549,0.41
+all 35,fuse_full_shared,0.1-0.5,eyes_closed,31,0.464,0.26,0.449,0.742
+all 35,fuse_full_shared,0.1-0.5,eyes_open,32,0.608,0.338,0.81,0.676
+all 35,fuse_full_shared,0.5-1,eyes_closed,31,0.53,0.453,0.605,0.815
+all 35,fuse_full_shared,0.5-1,eyes_open,32,0.654,0.506,0.703,0.715
+all 35,fuse_full_shared,1-3.5,eyes_closed,31,0.533,0.471,0.579,1.202
+all 35,fuse_full_shared,1-3.5,eyes_open,32,0.71,0.657,0.771,1.395
+all 35,fuse_full_shared,lp3.5,eyes_closed,31,0.496,0.459,0.482,0.591
+all 35,fuse_full_shared,lp3.5,eyes_open,32,0.659,0.479,0.665,0.528
+all 35,fuse_grav,0.1-0.5,eyes_closed,31,0.531,0.303,0.525,0.634
+all 35,fuse_grav,0.1-0.5,eyes_open,32,0.648,0.364,0.877,0.546
+all 35,fuse_grav,0.5-1,eyes_closed,31,0.551,0.538,0.639,0.31
+all 35,fuse_grav,0.5-1,eyes_open,32,0.726,0.51,0.793,0.26
+all 35,fuse_grav,1-3.5,eyes_closed,31,0.534,0.494,0.508,0.1
+all 35,fuse_grav,1-3.5,eyes_open,32,0.735,0.614,0.752,0.097
+all 35,fuse_grav,lp3.5,eyes_closed,31,0.516,0.393,0.48,0.4
+all 35,fuse_grav,lp3.5,eyes_open,32,0.66,0.4,0.672,0.338
+all 35,fuse_grav_shared,0.1-0.5,eyes_closed,31,0.465,0.273,0.476,0.551
+all 35,fuse_grav_shared,0.1-0.5,eyes_open,32,0.663,0.313,0.86,0.536
+all 35,fuse_grav_shared,0.5-1,eyes_closed,31,0.49,0.427,0.57,0.271
+all 35,fuse_grav_shared,0.5-1,eyes_open,32,0.722,0.511,0.716,0.258
+all 35,fuse_grav_shared,1-3.5,eyes_closed,31,0.484,0.417,0.512,0.099
+all 35,fuse_grav_shared,1-3.5,eyes_open,32,0.731,0.624,0.793,0.101
+all 35,fuse_grav_shared,lp3.5,eyes_closed,31,0.417,0.368,0.367,0.359
+all 35,fuse_grav_shared,lp3.5,eyes_open,32,0.617,0.385,0.637,0.324
+all 35,lk30_full,0.1-0.5,eyes_closed,31,0.522,0.335,0.584,0.842
+all 35,lk30_full,0.1-0.5,eyes_open,32,0.57,0.32,0.753,0.837
+all 35,lk30_full,0.5-1,eyes_closed,31,0.529,0.538,0.638,0.945
+all 35,lk30_full,0.5-1,eyes_open,32,0.688,0.531,0.698,0.847
+all 35,lk30_full,1-3.5,eyes_closed,31,0.557,0.529,0.517,1.091
+all 35,lk30_full,1-3.5,eyes_open,32,0.741,0.663,0.744,1.083
+all 35,lk30_full,lp3.5,eyes_closed,31,0.472,0.38,0.439,0.682
+all 35,lk30_full,lp3.5,eyes_open,32,0.585,0.425,0.562,0.61
+all 35,lk30_full_2,0.1-0.5,eyes_closed,31,0.535,0.357,0.577,0.831
+all 35,lk30_full_2,0.1-0.5,eyes_open,32,0.625,0.305,0.811,0.842
+all 35,lk30_full_2,0.5-1,eyes_closed,31,0.555,0.563,0.648,0.934
+all 35,lk30_full_2,0.5-1,eyes_open,32,0.749,0.554,0.777,0.83
+all 35,lk30_full_2,1-3.5,eyes_closed,31,0.528,0.491,0.493,0.669
+all 35,lk30_full_2,1-3.5,eyes_open,32,0.785,0.668,0.803,0.635
+all 35,lk30_full_2,lp3.5,eyes_closed,31,0.51,0.38,0.459,0.666
+all 35,lk30_full_2,lp3.5,eyes_open,32,0.592,0.409,0.574,0.563
+all 35,lk30_full_dn,0.1-0.5,eyes_closed,31,0.655,0.468,0.671,0.722
+all 35,lk30_full_dn,0.1-0.5,eyes_open,32,0.626,0.348,0.718,0.762
+all 35,lk30_full_dn,0.5-1,eyes_closed,31,0.66,0.658,0.717,0.908
+all 35,lk30_full_dn,0.5-1,eyes_open,32,0.554,0.374,0.56,0.846
+all 35,lk30_full_dn,1-3.5,eyes_closed,31,0.66,0.635,0.605,0.83
+all 35,lk30_full_dn,1-3.5,eyes_open,32,0.593,0.531,0.601,0.741
+all 35,lk30_full_dn,lp3.5,eyes_closed,31,0.741,0.612,0.732,0.562
+all 35,lk30_full_dn,lp3.5,eyes_open,32,0.557,0.404,0.498,0.475
+all 35,lk30_full_dn_shared,0.1-0.5,eyes_closed,31,0.616,0.398,0.564,0.623
+all 35,lk30_full_dn_shared,0.1-0.5,eyes_open,32,0.638,0.306,0.698,0.685
+all 35,lk30_full_dn_shared,0.5-1,eyes_closed,31,0.66,0.575,0.689,0.748
+all 35,lk30_full_dn_shared,0.5-1,eyes_open,32,0.573,0.38,0.594,0.712
+all 35,lk30_full_dn_shared,1-3.5,eyes_closed,31,0.593,0.565,0.637,0.733
+all 35,lk30_full_dn_shared,1-3.5,eyes_open,32,0.643,0.581,0.632,0.601
+all 35,lk30_full_dn_shared,lp3.5,eyes_closed,31,0.644,0.596,0.669,0.504
+all 35,lk30_full_dn_shared,lp3.5,eyes_open,32,0.572,0.386,0.528,0.422
+all 35,lk30_full_main,0.1-0.5,eyes_closed,31,0.589,0.467,0.59,0.855
+all 35,lk30_full_main,0.1-0.5,eyes_open,31,0.625,0.455,0.825,0.86
+all 35,lk30_full_main,0.5-1,eyes_closed,31,0.52,0.547,0.548,0.917
+all 35,lk30_full_main,0.5-1,eyes_open,31,0.671,0.574,0.733,0.947
+all 35,lk30_full_main,1-3.5,eyes_closed,31,0.552,0.533,0.533,1.364
+all 35,lk30_full_main,1-3.5,eyes_open,31,0.661,0.644,0.681,1.571
+all 35,lk30_full_main,lp3.5,eyes_closed,31,0.546,0.522,0.488,0.679
+all 35,lk30_full_main,lp3.5,eyes_open,31,0.624,0.486,0.596,0.621
+all 35,lk30_grav,0.1-0.5,eyes_closed,31,0.521,0.333,0.566,0.7
+all 35,lk30_grav,0.1-0.5,eyes_open,32,0.627,0.288,0.804,0.65
+all 35,lk30_grav,0.5-1,eyes_closed,31,0.542,0.549,0.625,0.339
+all 35,lk30_grav,0.5-1,eyes_open,32,0.707,0.516,0.761,0.304
+all 35,lk30_grav,1-3.5,eyes_closed,31,0.533,0.499,0.508,0.103
+all 35,lk30_grav,1-3.5,eyes_open,32,0.737,0.61,0.75,0.1
+all 35,lk30_grav,lp3.5,eyes_closed,31,0.502,0.403,0.476,0.476
+all 35,lk30_grav,lp3.5,eyes_open,32,0.559,0.343,0.559,0.392
+all 35,lk30_grav_2,0.1-0.5,eyes_closed,31,0.521,0.333,0.563,0.711
+all 35,lk30_grav_2,0.1-0.5,eyes_open,32,0.633,0.277,0.816,0.644
+all 35,lk30_grav_2,0.5-1,eyes_closed,31,0.547,0.549,0.639,0.334
+all 35,lk30_grav_2,0.5-1,eyes_open,32,0.702,0.512,0.76,0.303
+all 35,lk30_grav_2,1-3.5,eyes_closed,31,0.538,0.494,0.517,0.092
+all 35,lk30_grav_2,1-3.5,eyes_open,32,0.717,0.61,0.777,0.084
+all 35,lk30_grav_2,lp3.5,eyes_closed,31,0.499,0.402,0.479,0.485
+all 35,lk30_grav_2,lp3.5,eyes_open,32,0.562,0.344,0.559,0.395
+all 35,lk30_grav_2_dn,0.1-0.5,eyes_closed,31,0.64,0.433,0.665,0.591
+all 35,lk30_grav_2_dn,0.1-0.5,eyes_open,32,0.658,0.293,0.707,0.597
+all 35,lk30_grav_2_dn,0.5-1,eyes_closed,31,0.632,0.637,0.682,0.338
+all 35,lk30_grav_2_dn,0.5-1,eyes_open,32,0.568,0.386,0.633,0.299
+all 35,lk30_grav_2_dn,1-3.5,eyes_closed,31,0.607,0.575,0.542,0.08
+all 35,lk30_grav_2_dn,1-3.5,eyes_open,32,0.641,0.547,0.67,0.071
+all 35,lk30_grav_2_dn,lp3.5,eyes_closed,31,0.675,0.553,0.678,0.38
+all 35,lk30_grav_2_dn,lp3.5,eyes_open,32,0.579,0.32,0.559,0.316
+all 35,rout,0.1-0.5,eyes_closed,33,0.652,0.418,0.675,1.261
+all 35,rout,0.1-0.5,eyes_open,34,0.691,0.426,0.87,1.112
+all 35,rout,0.5-1,eyes_closed,33,0.637,0.64,0.723,0.548
+all 35,rout,0.5-1,eyes_open,34,0.721,0.565,0.742,0.394
+all 35,rout,1-3.5,eyes_closed,33,0.632,0.606,0.643,0.158
+all 35,rout,1-3.5,eyes_open,34,0.711,0.634,0.715,0.152
+all 35,rout,lp3.5,eyes_closed,33,0.641,0.516,0.62,0.827
+all 35,rout,lp3.5,eyes_open,34,0.678,0.465,0.686,0.677
+explore,at10_full,0.1-0.5,eyes_closed,19,0.511,0.338,0.43,0.684
+explore,at10_full,0.1-0.5,eyes_open,20,0.701,0.362,0.901,0.656
+explore,at10_full,0.5-1,eyes_closed,19,0.355,0.473,0.2,0.797
+explore,at10_full,0.5-1,eyes_open,20,0.716,0.546,0.75,0.564
+explore,at10_full,1-3.5,eyes_closed,19,0.397,0.382,0.444,0.857
+explore,at10_full,1-3.5,eyes_open,20,0.639,0.618,0.675,0.771
+explore,at10_full,lp3.5,eyes_closed,19,0.489,0.332,0.386,0.534
+explore,at10_full,lp3.5,eyes_open,20,0.658,0.462,0.632,0.429
+explore,at10_grav,0.1-0.5,eyes_closed,19,0.485,0.321,0.43,0.556
+explore,at10_grav,0.1-0.5,eyes_open,20,0.72,0.372,0.925,0.509
+explore,at10_grav,0.5-1,eyes_closed,19,0.306,0.426,0.179,0.312
+explore,at10_grav,0.5-1,eyes_open,20,0.708,0.506,0.743,0.2
+explore,at10_grav,1-3.5,eyes_closed,19,0.448,0.413,0.512,0.094
+explore,at10_grav,1-3.5,eyes_open,20,0.616,0.578,0.668,0.08
+explore,at10_grav,lp3.5,eyes_closed,19,0.505,0.34,0.437,0.366
+explore,at10_grav,lp3.5,eyes_open,20,0.643,0.362,0.684,0.319
+explore,at10_grav_dn,0.1-0.5,eyes_closed,19,0.52,0.332,0.412,0.514
+explore,at10_grav_dn,0.1-0.5,eyes_open,20,0.692,0.441,0.937,0.465
+explore,at10_grav_dn,0.5-1,eyes_closed,19,0.309,0.43,0.239,0.28
+explore,at10_grav_dn,0.5-1,eyes_open,20,0.676,0.494,0.735,0.203
+explore,at10_grav_dn,1-3.5,eyes_closed,19,0.576,0.542,0.681,0.083
+explore,at10_grav_dn,1-3.5,eyes_open,20,0.49,0.462,0.49,0.073
+explore,at10_grav_dn,lp3.5,eyes_closed,19,0.507,0.371,0.468,0.304
+explore,at10_grav_dn,lp3.5,eyes_open,20,0.632,0.426,0.71,0.244
+explore,at10_grav_dn_shared,0.1-0.5,eyes_closed,19,0.504,0.336,0.467,0.519
+explore,at10_grav_dn_shared,0.1-0.5,eyes_open,20,0.709,0.314,0.911,0.43
+explore,at10_grav_dn_shared,0.5-1,eyes_closed,19,0.32,0.392,0.302,0.202
+explore,at10_grav_dn_shared,0.5-1,eyes_open,20,0.644,0.517,0.696,0.204
+explore,at10_grav_dn_shared,1-3.5,eyes_closed,19,0.468,0.434,0.496,0.083
+explore,at10_grav_dn_shared,1-3.5,eyes_open,20,0.421,0.384,0.367,0.093
+explore,at10_grav_dn_shared,lp3.5,eyes_closed,19,0.522,0.395,0.451,0.303
+explore,at10_grav_dn_shared,lp3.5,eyes_open,20,0.588,0.323,0.591,0.261
+explore,at10_grav_shared,0.1-0.5,eyes_closed,19,0.487,0.338,0.428,0.545
+explore,at10_grav_shared,0.1-0.5,eyes_open,20,0.71,0.271,0.922,0.528
+explore,at10_grav_shared,0.5-1,eyes_closed,19,0.322,0.401,0.33,0.22
+explore,at10_grav_shared,0.5-1,eyes_open,20,0.671,0.552,0.657,0.237
+explore,at10_grav_shared,1-3.5,eyes_closed,19,0.472,0.435,0.542,0.104
+explore,at10_grav_shared,1-3.5,eyes_open,20,0.472,0.401,0.395,0.13
+explore,at10_grav_shared,lp3.5,eyes_closed,19,0.465,0.356,0.388,0.348
+explore,at10_grav_shared,lp3.5,eyes_open,20,0.615,0.341,0.626,0.319
+explore,body,0.1-0.5,eyes_closed,21,0.335,0.377,0.33,0.892
+explore,body,0.1-0.5,eyes_open,22,0.384,0.444,0.574,1.126
+explore,body,0.5-1,eyes_closed,21,0.372,0.318,0.522,0.994
+explore,body,0.5-1,eyes_open,22,0.541,0.542,0.612,1.029
+explore,body,1-3.5,eyes_closed,21,0.268,0.244,0.304,2.732
+explore,body,1-3.5,eyes_open,22,0.617,0.607,0.666,3.039
+explore,body,lp3.5,eyes_closed,21,0.331,0.275,0.192,1.076
+explore,body,lp3.5,eyes_open,22,0.493,0.491,0.416,1.38
+explore,fuse_full,0.1-0.5,eyes_closed,19,0.476,0.29,0.467,0.707
+explore,fuse_full,0.1-0.5,eyes_open,20,0.607,0.403,0.802,0.68
+explore,fuse_full,0.5-1,eyes_closed,19,0.375,0.438,0.349,0.82
+explore,fuse_full,0.5-1,eyes_open,20,0.622,0.432,0.644,0.686
+explore,fuse_full,1-3.5,eyes_closed,19,0.561,0.502,0.461,1.075
+explore,fuse_full,1-3.5,eyes_open,20,0.723,0.624,0.722,1.112
+explore,fuse_full,lp3.5,eyes_closed,19,0.485,0.389,0.333,0.575
+explore,fuse_full,lp3.5,eyes_open,20,0.591,0.417,0.556,0.47
+explore,fuse_full_dn,0.1-0.5,eyes_closed,19,0.518,0.334,0.479,0.657
+explore,fuse_full_dn,0.1-0.5,eyes_open,20,0.64,0.362,0.845,0.616
+explore,fuse_full_dn,0.5-1,eyes_closed,19,0.403,0.444,0.346,0.877
+explore,fuse_full_dn,0.5-1,eyes_open,20,0.53,0.332,0.532,0.706
+explore,fuse_full_dn,1-3.5,eyes_closed,19,0.563,0.51,0.521,0.848
+explore,fuse_full_dn,1-3.5,eyes_open,20,0.589,0.513,0.556,0.817
+explore,fuse_full_dn,lp3.5,eyes_closed,19,0.667,0.487,0.581,0.527
+explore,fuse_full_dn,lp3.5,eyes_open,20,0.615,0.468,0.603,0.402
+explore,fuse_full_shared,0.1-0.5,eyes_closed,19,0.51,0.344,0.425,0.742
+explore,fuse_full_shared,0.1-0.5,eyes_open,20,0.61,0.356,0.821,0.693
+explore,fuse_full_shared,0.5-1,eyes_closed,19,0.407,0.383,0.426,0.825
+explore,fuse_full_shared,0.5-1,eyes_open,20,0.579,0.479,0.663,0.695
+explore,fuse_full_shared,1-3.5,eyes_closed,19,0.502,0.446,0.449,1.202
+explore,fuse_full_shared,1-3.5,eyes_open,20,0.741,0.675,0.805,1.395
+explore,fuse_full_shared,lp3.5,eyes_closed,19,0.526,0.472,0.532,0.532
+explore,fuse_full_shared,lp3.5,eyes_open,20,0.639,0.402,0.576,0.522
+explore,fuse_grav,0.1-0.5,eyes_closed,19,0.52,0.337,0.402,0.568
+explore,fuse_grav,0.1-0.5,eyes_open,20,0.709,0.38,0.931,0.533
+explore,fuse_grav,0.5-1,eyes_closed,19,0.401,0.501,0.312,0.299
+explore,fuse_grav,0.5-1,eyes_open,20,0.679,0.432,0.744,0.257
+explore,fuse_grav,1-3.5,eyes_closed,19,0.523,0.424,0.454,0.095
+explore,fuse_grav,1-3.5,eyes_open,20,0.715,0.584,0.75,0.096
+explore,fuse_grav,lp3.5,eyes_closed,19,0.516,0.356,0.437,0.38
+explore,fuse_grav,lp3.5,eyes_open,20,0.635,0.334,0.692,0.327
+explore,fuse_grav_shared,0.1-0.5,eyes_closed,19,0.522,0.371,0.507,0.551
+explore,fuse_grav_shared,0.1-0.5,eyes_open,20,0.708,0.271,0.901,0.537
+explore,fuse_grav_shared,0.5-1,eyes_closed,19,0.354,0.35,0.318,0.277
+explore,fuse_grav_shared,0.5-1,eyes_open,20,0.671,0.456,0.665,0.255
+explore,fuse_grav_shared,1-3.5,eyes_closed,19,0.421,0.35,0.43,0.093
+explore,fuse_grav_shared,1-3.5,eyes_open,20,0.721,0.63,0.777,0.093
+explore,fuse_grav_shared,lp3.5,eyes_closed,19,0.468,0.369,0.4,0.347
+explore,fuse_grav_shared,lp3.5,eyes_open,20,0.61,0.32,0.612,0.324
+explore,lk30_full,0.1-0.5,eyes_closed,19,0.504,0.317,0.482,0.842
+explore,lk30_full,0.1-0.5,eyes_open,20,0.567,0.296,0.711,0.837
+explore,lk30_full,0.5-1,eyes_closed,19,0.371,0.455,0.393,0.905
+explore,lk30_full,0.5-1,eyes_open,20,0.601,0.432,0.602,0.785
+explore,lk30_full,1-3.5,eyes_closed,19,0.561,0.502,0.461,1.084
+explore,lk30_full,1-3.5,eyes_open,20,0.723,0.624,0.722,1.118
+explore,lk30_full,lp3.5,eyes_closed,19,0.459,0.357,0.335,0.618
+explore,lk30_full,lp3.5,eyes_open,20,0.538,0.35,0.49,0.547
+explore,lk30_full_2,0.1-0.5,eyes_closed,19,0.546,0.378,0.474,0.831
+explore,lk30_full_2,0.1-0.5,eyes_open,20,0.637,0.259,0.774,0.842
+explore,lk30_full_2,0.5-1,eyes_closed,19,0.424,0.49,0.358,0.908
+explore,lk30_full_2,0.5-1,eyes_open,20,0.699,0.489,0.731,0.799
+explore,lk30_full_2,1-3.5,eyes_closed,19,0.511,0.433,0.405,0.66
+explore,lk30_full_2,1-3.5,eyes_open,20,0.768,0.631,0.806,0.635
+explore,lk30_full_2,lp3.5,eyes_closed,19,0.484,0.361,0.384,0.578
+explore,lk30_full_2,lp3.5,eyes_open,20,0.557,0.338,0.505,0.53
+explore,lk30_full_dn,0.1-0.5,eyes_closed,19,0.532,0.339,0.5,0.742
+explore,lk30_full_dn,0.1-0.5,eyes_open,20,0.576,0.244,0.755,0.783
+explore,lk30_full_dn,0.5-1,eyes_closed,19,0.423,0.491,0.382,0.997
+explore,lk30_full_dn,0.5-1,eyes_open,20,0.488,0.284,0.453,0.829
+explore,lk30_full_dn,1-3.5,eyes_closed,19,0.563,0.51,0.521,0.862
+explore,lk30_full_dn,1-3.5,eyes_open,20,0.565,0.492,0.541,0.824
+explore,lk30_full_dn,lp3.5,eyes_closed,19,0.674,0.512,0.667,0.557
+explore,lk30_full_dn,lp3.5,eyes_open,20,0.586,0.36,0.544,0.475
+explore,lk30_full_dn_shared,0.1-0.5,eyes_closed,19,0.429,0.254,0.323,0.695
+explore,lk30_full_dn_shared,0.1-0.5,eyes_open,20,0.584,0.191,0.711,0.691
+explore,lk30_full_dn_shared,0.5-1,eyes_closed,19,0.422,0.359,0.465,0.825
+explore,lk30_full_dn_shared,0.5-1,eyes_open,20,0.552,0.361,0.513,0.684
+explore,lk30_full_dn_shared,1-3.5,eyes_closed,19,0.393,0.356,0.435,0.787
+explore,lk30_full_dn_shared,1-3.5,eyes_open,20,0.646,0.596,0.63,0.682
+explore,lk30_full_dn_shared,lp3.5,eyes_closed,19,0.565,0.474,0.588,0.456
+explore,lk30_full_dn_shared,lp3.5,eyes_open,20,0.565,0.334,0.543,0.422
+explore,lk30_full_main,0.1-0.5,eyes_closed,19,0.502,0.304,0.333,0.864
+explore,lk30_full_main,0.1-0.5,eyes_open,20,0.656,0.425,0.818,0.893
+explore,lk30_full_main,0.5-1,eyes_closed,19,0.346,0.39,0.237,0.953
+explore,lk30_full_main,0.5-1,eyes_open,20,0.598,0.502,0.696,0.897
+explore,lk30_full_main,1-3.5,eyes_closed,19,0.432,0.384,0.437,1.364
+explore,lk30_full_main,1-3.5,eyes_open,20,0.666,0.601,0.683,1.52
+explore,lk30_full_main,lp3.5,eyes_closed,19,0.411,0.354,0.277,0.679
+explore,lk30_full_main,lp3.5,eyes_open,20,0.626,0.414,0.528,0.576
+explore,lk30_grav,0.1-0.5,eyes_closed,19,0.52,0.327,0.474,0.701
+explore,lk30_grav,0.1-0.5,eyes_open,20,0.656,0.249,0.77,0.65
+explore,lk30_grav,0.5-1,eyes_closed,19,0.409,0.51,0.34,0.339
+explore,lk30_grav,0.5-1,eyes_open,20,0.661,0.436,0.71,0.292
+explore,lk30_grav,1-3.5,eyes_closed,19,0.532,0.446,0.454,0.099
+explore,lk30_grav,1-3.5,eyes_open,20,0.702,0.574,0.75,0.098
+explore,lk30_grav,lp3.5,eyes_closed,19,0.487,0.342,0.37,0.437
+explore,lk30_grav,lp3.5,eyes_open,20,0.524,0.274,0.538,0.373
+explore,lk30_grav_2,0.1-0.5,eyes_closed,19,0.52,0.327,0.456,0.712
+explore,lk30_grav_2,0.1-0.5,eyes_open,20,0.669,0.229,0.789,0.643
+explore,lk30_grav_2,0.5-1,eyes_closed,19,0.409,0.51,0.353,0.334
+explore,lk30_grav_2,0.5-1,eyes_open,20,0.653,0.438,0.714,0.292
+explore,lk30_grav_2,1-3.5,eyes_closed,19,0.522,0.443,0.47,0.082
+explore,lk30_grav_2,1-3.5,eyes_open,20,0.717,0.603,0.771,0.082
+explore,lk30_grav_2,lp3.5,eyes_closed,19,0.484,0.339,0.37,0.44
+explore,lk30_grav_2,lp3.5,eyes_open,20,0.524,0.274,0.538,0.377
+explore,lk30_grav_2_dn,0.1-0.5,eyes_closed,19,0.525,0.296,0.488,0.62
+explore,lk30_grav_2_dn,0.1-0.5,eyes_open,20,0.656,0.174,0.786,0.6
+explore,lk30_grav_2_dn,0.5-1,eyes_closed,19,0.396,0.502,0.34,0.349
+explore,lk30_grav_2_dn,0.5-1,eyes_open,20,0.56,0.354,0.595,0.3
+explore,lk30_grav_2_dn,1-3.5,eyes_closed,19,0.478,0.426,0.425,0.077
+explore,lk30_grav_2_dn,1-3.5,eyes_open,20,0.69,0.567,0.702,0.068
+explore,lk30_grav_2_dn,lp3.5,eyes_closed,19,0.569,0.445,0.542,0.366
+explore,lk30_grav_2_dn,lp3.5,eyes_open,20,0.619,0.274,0.609,0.316
+explore,rout,0.1-0.5,eyes_closed,21,0.612,0.395,0.527,1.221
+explore,rout,0.1-0.5,eyes_open,22,0.772,0.451,0.904,1.037
+explore,rout,0.5-1,eyes_closed,21,0.443,0.545,0.381,0.537
+explore,rout,0.5-1,eyes_open,22,0.656,0.494,0.706,0.394
+explore,rout,1-3.5,eyes_closed,21,0.54,0.514,0.588,0.14
+explore,rout,1-3.5,eyes_open,22,0.683,0.625,0.643,0.134
+explore,rout,lp3.5,eyes_closed,21,0.619,0.469,0.518,0.827
+explore,rout,lp3.5,eyes_open,22,0.706,0.45,0.755,0.646

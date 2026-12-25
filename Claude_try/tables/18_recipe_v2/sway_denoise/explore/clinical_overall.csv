@@ -1,0 +1,5 @@
+method,icc,pearson,share_icc_at_least_0_5,features,spearman
+rout,0.285,0.517,0.293,1147,0.5
+v4_r_mount,0.309,0.483,0.311,1147,0.481
+v5_r_mount,0.308,0.458,0.281,1147,0.464
+v5_r_mount_eq,0.307,0.435,0.301,1147,0.452

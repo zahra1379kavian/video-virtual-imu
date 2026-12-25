@@ -19,6 +19,10 @@ import vimu
 
 warnings.filterwarnings("ignore")
 BAND = (0.1, 6.0)
+import sys
+# second argument "denoise": version 3 of the routed block, with the per-clip noise share from disagreement between
+# camera views (lib/sway.displacement) -> private/dataset_v5.pkl (from dataset_v4, so targets stay synchronised) and pred/rout3
+DENOISE = len(sys.argv) > 1 and sys.argv[1] == "denoise"
 
 
 def one(row):
@@ -28,7 +32,7 @@ def one(row):
     replaced = 0
     if row["task"] == "sway":
         try:
-            disp, used = sway.displacement(row["clip_id"], row["height_m"], clip["video_t"].astype(float), "lk30", BAND)
+            disp, used = sway.displacement(row["clip_id"], row["height_m"], clip["video_t"].astype(float), "lk30", BAND, denoise=DENOISE)
             a, g = sway.pendulum(clip, disp, True)
             for i in range(15):
                 ok = np.isfinite(a[i]).all(1) & np.isfinite(g[i]).all(1)
@@ -46,11 +50,11 @@ def one(row):
 
 if __name__ == "__main__":
     cat = vimu.catalog()
-    with dataset.FILE.with_name("dataset_v2.pkl").open("rb") as f:
+    with dataset.FILE.with_name("dataset_v4.pkl" if DENOISE else "dataset_v2.pkl").open("rb") as f:
         data = pickle.load(f)
     with ProcessPoolExecutor(24) as pool:
         out = {r[0]: r[1:] for r in pool.map(one, cat.to_dict("records"), chunksize=8)}
-    folder = vimu.PRIVATE / "pred/rout2"
+    folder = vimu.PRIVATE / ("pred/rout3" if DENOISE else "pred/rout2")
     folder.mkdir(parents=True, exist_ok=True)
     counts = []
     for d in data:
@@ -61,7 +65,7 @@ if __name__ == "__main__":
         if d["task"] == "sway":
             counts.append(replaced)
         np.savez_compressed(folder / f"{d['clip_id']}.npz", acc=acc, gyr=gyr, dyn=dyn)
-    with dataset.FILE.with_name("dataset_v3.pkl").open("wb") as f:
+    with dataset.FILE.with_name("dataset_v5.pkl" if DENOISE else "dataset_v3.pkl").open("wb") as f:
         pickle.dump(data, f, protocol=5)
     print("standing clips", len(counts), "| sites rebuilt per clip: median", np.median(counts), "min", np.min(counts),
           "| clips with none rebuilt", int(np.sum(np.array(counts) == 0)))

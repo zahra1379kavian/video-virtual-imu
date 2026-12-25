@@ -83,10 +83,18 @@ def assemble(clip, task, dyn, mounts):
     fs = float(clip["fs"])
     k = TASKS.index(task)
     acc, gyr, quat = np.empty((15, len(dyn), 3)), np.empty((15, len(dyn), 3)), np.empty((15, len(dyn), 4))
+    standing = PADDED and task == "sway"
     for s in range(15):
         m = mounts[k, s]
-        acc[s] = slow_part(clip["body_acc"][s].astype(float) @ m, fs) + dyn[:, 3 * s: 3 * s + 3]
-        gyr[s] = slow_part(clip["body_gyr"][s].astype(float) @ m, fs) + dyn[:, 45 + 3 * s: 45 + 3 * s + 3]
+        if standing:
+            # Second round (experiment 15d): in standing the body model's drift below 0.1 Hz is as large as the whole
+            # sway signal (lumbar: 0.08-0.09 m/s^2) and leaks into the scored band and into every magnitude feature.
+            # Only the clip mean is kept: gravity in the sensor's average orientation, and no rotation.
+            acc[s] = np.nanmean(clip["body_acc"][s].astype(float) @ m, axis=0) + dyn[:, 3 * s: 3 * s + 3]
+            gyr[s] = dyn[:, 45 + 3 * s: 45 + 3 * s + 3]
+        else:
+            acc[s] = slow_part(clip["body_acc"][s].astype(float) @ m, fs) + dyn[:, 3 * s: 3 * s + 3]
+            gyr[s] = slow_part(clip["body_gyr"][s].astype(float) @ m, fs) + dyn[:, 45 + 3 * s: 45 + 3 * s + 3]
         rot = Rotation.from_quat(clip["body_quat"][s][:, [1, 2, 3, 0]]) * Rotation.from_matrix(m)
         quat[s] = rot.as_quat()[:, [3, 0, 1, 2]]
     return acc.astype(np.float32), gyr.astype(np.float32), quat.astype(np.float32)
@@ -133,6 +141,31 @@ def band_power(x, fs):
     return np.stack([p[(f >= lo) & (f < hi)].sum(0) for lo, hi in zip(EDGES[:-1], EDGES[1:])], axis=1)
 
 
+def band_cross(x, y, fs):
+    """Real part of the cross-power of two (T, 90) signals per equalisation band, summed over axes: (30, bands)."""
+    from scipy.signal import detrend
+    f = np.fft.rfftfreq(len(x), 1 / fs)
+    w = np.hanning(len(x))[:, None]
+    a, b = (np.fft.rfft(detrend(v, axis=0) * w, axis=0) for v in (x, y))
+    p = np.real(np.conj(a) * b).reshape(len(f), 30, 3).sum(2) / (w ** 2).sum()
+    return np.stack([p[(f >= lo) & (f < hi)].sum(0) for lo, hi in zip(EDGES[:-1], EDGES[1:])], axis=1)
+
+
+def fit_wiener(pairs, floor=0.05, limit=3.0):
+    """Least-squares gain per task, site, signal and band: cross-power with the worn signal over own power.
+
+    Unlike fit_gains this does not restore the worn amount of motion: a band the signal follows poorly is turned down.
+    It gives the band weighting with the best waveform agreement; the overall size is set afterwards (transplant).
+    """
+    num = np.zeros((len(TASKS), 30, len(EDGES) - 1))
+    den = np.zeros_like(num)
+    for task, pred, worn, fs in pairs:
+        k = TASKS.index(task)
+        num[k] += band_cross(pred, worn, fs)
+        den[k] += band_power(pred, fs)
+    return np.clip(num / np.maximum(den, 1e-30), floor, limit)
+
+
 def fit_gains(pairs, limit=3.0):
     """pairs: list of (task, predicted dyn, worn dyn, fs). Returns (task, 30, bands) amplitude gains."""
     num = np.zeros((len(TASKS), 30, len(EDGES) - 1))
@@ -151,13 +184,8 @@ def equalise(dyn, gains, fs, strength=1.0, top=6.0):
     be amplified filter residue, not motion. Gains are also capped when they are fitted (fit_gains).
     """
     if PADDED:
-        global PADDED_OFF
         wide, k = padded(dyn, fs)
-        PADDED_OFF = True
-        try:
-            return _equalise(wide, gains, fs, strength, top)[k: k + len(dyn)]
-        finally:
-            PADDED_OFF = False
+        return _equalise(wide, gains, fs, strength, top)[k: k + len(dyn)]
     return _equalise(dyn, gains, fs, strength, top)
 
 
@@ -214,7 +242,7 @@ def transplant(shape, reference, fs, cap=4.0, top=6.0):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["assemble", "equalise", "combine", "mount", "transplant", "route"])
+    parser.add_argument("action", choices=["assemble", "equalise", "combine", "mount", "transplant", "route", "wiener", "crossover"])
     parser.add_argument("--src", required=True, help="method folder; for combine: acc_method,gyr_method; for transplant: shape_method,amplitude_method")
     parser.add_argument("--dst")
     parser.add_argument("--strength", type=float, default=1.0)
@@ -223,10 +251,11 @@ def main():
     parser.add_argument("--bands", default="per-band", choices=["per-band", "broadband", "broadband-standing"],
                         help="for transplant: match power per band, in total, or in total for standing clips only")
     parser.add_argument("--sway-gyr", help="for combine: take the gyroscope of standing clips from this method")
+    parser.add_argument("--hz", type=float, default=0.5, help="for crossover: frequency at which the two sources are joined")
     parser.add_argument("--confirm", action="store_true")
     args = parser.parse_args()
     data = dataset.load()
-    if args.action == "equalise":
+    if args.action in ("equalise", "wiener"):
         # out-of-fold predictions of explore people, by fold, for cross-fitted gains
         fold_of, oof = {}, {}
         for label, _, test in plans(data):
@@ -240,6 +269,8 @@ def main():
         source_mounts = fit_mounts(train, args.source) if args.action == "mount" else None
         if args.action == "equalise":
             gains = fit_gains([v for cid, v in oof.items() if fold_of[cid] != label], args.cap)
+        if args.action == "wiener":
+            gains = fit_wiener([v for cid, v in oof.items() if fold_of[cid] != label], limit=args.cap)
         for d in test:
             clip = vimu.load(d["clip_id"])
             if args.action == "mount":
@@ -250,6 +281,12 @@ def main():
                     continue
                 broadband = args.bands == "broadband" or (args.bands == "broadband-standing" and d["task"] == "sway")
                 dyn = (transplant_broadband if broadband else transplant)(a, ref, d["fs"])
+            elif args.action == "crossover":             # --src slow_method,fast_method: complementary zero-phase split at --hz
+                a, b = (read_dyn(n, d["clip_id"]) for n in args.src.split(","))
+                if a is None or b is None:
+                    continue
+                sos = butter(2, args.hz, fs=d["fs"], output="sos")
+                dyn = sosfiltfilt(sos, a, axis=0) + b - sosfiltfilt(sos, b, axis=0)
             elif args.action == "route":                 # --src moving_method,standing_method: one source per kind of task
                 a, b = (read_dyn(n, d["clip_id"]) for n in args.src.split(","))
                 dyn = b if d["task"] == "sway" else a
@@ -266,7 +303,7 @@ def main():
                 dyn = read_dyn(args.src, d["clip_id"])
                 if dyn is None:
                     continue
-                if args.action == "equalise":
+                if args.action in ("equalise", "wiener"):
                     dyn = equalise(dyn, gains[TASKS.index(d["task"])], d["fs"], args.strength)
             write(args.dst or args.src, d["clip_id"], dyn, assemble(clip, d["task"], dyn, mounts))
         print(args.action, args.src, "->", args.dst or args.src, label, len(test), flush=True)

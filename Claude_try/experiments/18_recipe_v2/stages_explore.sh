@@ -12,11 +12,9 @@ set -euo pipefail
 cd "$(dirname "$0")/../../.." && source Claude_try/env.sh && source Claude_try/experiments/18_recipe_v2/env_v2.sh
 T=$1; tag=${T#tr_}
 S=Claude_try/lib/stages.py
-if [ ! -d Claude_try/private/pred/v4_r_mount_eq ]; then
-  $py $S mount --src body --source body --dst v4_c_mount
-  $py $S mount --src rout --source rout --dst v4_r_mount
-  $py $S equalise --src v4_r_mount --dst v4_r_mount_eq
-fi
+$py $S mount --src body --source body --dst v4_c_mount
+$py $S mount --src rout --source rout --dst v4_r_mount
+$py $S equalise --src v4_r_mount --dst v4_r_mount_eq
 $py $S assemble --src $T
 $py $S equalise --src $T --dst ${T}_eq
 $py $S transplant --src ${T}_eq,v4_r_mount_eq --bands broadband-standing --dst ${T}_ts

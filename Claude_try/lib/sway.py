@@ -69,20 +69,101 @@ def view_displacement(view_id, height_m, tracker, t, band):
     return out
 
 
-def displacement(clip_id, height_m, t, tracker="lk30", band=(0.1, 6.0), only_main=False):
-    """Weighted mean over views (weight: squared pixel height / clock uncertainty, as in the study)."""
-    total, weight, used = np.zeros((len(t), 15, 2)), np.zeros((len(t), 15, 1)), []
+NOISE_BANDS = [(0.1, 0.5), (0.5, 1.0), (1.0, 2.0), (2.0, 3.0), (3.0, 6.0)]
+
+
+def displacement(clip_id, height_m, t, tracker="lk30", band=(0.1, 6.0), only_main=False, denoise=False, fs=128.0):
+    """Weighted mean over views (weight: squared pixel height / clock uncertainty, as in the study).
+
+    denoise=True applies the study's idea of a noise share, per clip, site and band: the scatter of the views about
+    their mean estimates how much of the mean's power is measurement noise, and the band is scaled by
+    sqrt(1 - noise share). A person who barely sways is then not credited with the tracker's noise. It needs two
+    views of the site; with one view nothing is changed.
+    """
+    views, weights, used = [], [], []
     for view in tracks.views(clip_id, main_only=only_main).to_dict("records"):
         d = view_displacement(f"{clip_id}__{view['camera']}", height_m, tracker, t, band)
         if d is None:
             continue
-        w = max(1.0, view["height_px"]) ** 2 / (1 + 5 * view["clock_uncertainty_s"])
-        ok = np.isfinite(d).all(2, keepdims=True)
-        total += np.where(ok, d, 0.0) * w
-        weight += ok * w
+        views.append(d)
+        weights.append(max(1.0, view["height_px"]) ** 2 / (1 + 5 * view["clock_uncertainty_s"]))
         used.append(view["camera"])
-    out = np.where(weight > 0, total / np.maximum(weight, 1e-30), np.nan)
-    return out, used
+    if not views:
+        return np.full((len(t), 15, 2), np.nan), used
+    views, weights = np.array(views), np.array(weights)
+    ok = np.isfinite(views).all(3, keepdims=True)                              # (V, T, 15, 1)
+    w = ok * weights[:, None, None, None]
+    total = w.sum(0)
+    out = np.where(total > 0, (np.where(ok, views, 0.0) * w).sum(0) / np.maximum(total, 1e-30), np.nan)
+    if not denoise or len(views) < 2:
+        return out, used
+    result = out.copy()
+    for j in range(15):
+        seen = ok[:, :, j, 0].all(1)                                           # views that cover the whole clip here
+        if seen.sum() < 2 or not np.isfinite(out[:, j]).all():
+            continue
+        wj = weights[seen] / weights[seen].sum()
+        mean = (views[seen][:, :, j] * wj[:, None, None]).sum(0)
+        shaped = np.zeros_like(mean)
+        for lo, hi in NOISE_BANDS:
+            if lo >= band[1]:
+                continue
+            m = vimu.band(mean, fs, lo, min(hi, band[1]))
+            parts = np.array([vimu.band(v[:, j], fs, lo, min(hi, band[1])) for v in views[seen]])
+            scatter = (wj[:, None, None] * (parts - m) ** 2).sum()
+            noise = scatter / max(1.0 - (wj ** 2).sum(), 1e-6) * (wj ** 2).sum()
+            share = min(noise / max((m ** 2).sum(), 1e-30), 1.0)
+            shaped += np.sqrt(max(1.0 - share, 0.0)) * m
+        result[:, j] = shaped
+    return result, used
+
+
+def fused_displacement(clip_id, height_m, t, crossover=0.5, only_main=False, denoise=False, fs=128.0):
+    """Slow part from the 10 Hz AllTracker tracks, fast part from the 30 Hz full-resolution Lucas-Kanade tracks.
+
+    Experiment 15c: below 0.5 Hz the AllTracker displacement ranks people's sway better (it follows points over long
+    windows, whereas frame-to-frame steps accumulate drift when summed); above 0.5 Hz the full-resolution 30 Hz tracks
+    follow the worn sensors better. The two are joined with complementary zero-phase filters at `crossover` Hz.
+    Where only one tracker has support, that one is used alone.
+    """
+    slow, used_a = displacement(clip_id, height_m, t, "at10", (0.1, 2.0), only_main, denoise, fs)
+    fast, used_l = displacement(clip_id, height_m, t, "lk30", (0.1, 6.0), only_main, denoise, fs)
+    sos = butter(2, crossover, fs=fs, output="sos")
+    out = np.full_like(fast, np.nan)
+    for j in range(15):
+        a, b = np.isfinite(slow[:, j]).all(), np.isfinite(fast[:, j]).all()
+        if a and b:
+            out[:, j] = sosfiltfilt(sos, slow[:, j], axis=0) + fast[:, j] - sosfiltfilt(sos, fast[:, j], axis=0)
+        elif b:
+            out[:, j] = fast[:, j]
+        elif a:
+            out[:, j] = slow[:, j]
+    return out, sorted(set(used_a) | set(used_l))
+
+
+def heights(clip):
+    """Height of each site above the lower foot sensor (m), as used by the pendulum."""
+    z = clip["body_pos"][:, :, 2]
+    floor = np.nanmedian(np.minimum(z[FEET[0]], z[FEET[1]]))
+    return np.array([max(0.16, float(np.nanmedian(z[i]) - floor)) for i in range(15)])
+
+
+def shared_tilt(clip, disp, sites=(0, 1, 3, 4, 5, 6)):
+    """One lean angle for the whole body: the mean over trunk and leg sites of displacement / height.
+
+    A rigid inverted pendulum has a single angle, so every tracked site measures it; averaging the sites' estimates
+    reduces independent tracking noise. Returns displacement for every site as angle x its own height (arms keep
+    their own displacement). Sites without support are left out of the mean.
+    """
+    h = heights(clip)
+    ok = [i for i in sites if np.isfinite(disp[:, i]).all()]
+    if len(ok) < 2:
+        return disp
+    angle = np.mean([disp[:, i] / h[i] for i in ok], axis=0)
+    out = disp.copy()
+    for i in sites:
+        out[:, i] = angle * h[i]
+    return out
 
 
 def pendulum(clip, disp, translation=True):

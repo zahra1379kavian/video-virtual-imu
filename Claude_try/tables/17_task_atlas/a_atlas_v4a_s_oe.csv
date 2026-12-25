@@ -1,0 +1,151 @@
+task,site,signal,worn_rms,fast_share,impulsiveness,track_support,r_body,ratio_body,frame_gap,r_new,r_slow,r_mid,r_high,best_axis,axis_gain,group,mechanisms
+sit_to_stand,foot_L,acc,0.893,0.274,9.87,0.917,0.178,1.864,0.018,0.414,0.617,0.337,0.184,depth,0.193,foot,"motion along the camera's viewing direction; noise in translation (amplitude too large); sparse fast events (impacts, or settling movements in standing)"
+sit_to_stand,foot_L,gyr,0.3,0.211,8.849,0.917,0.23,1.515,0.034,0.221,0.362,0.224,0.043,,,foot,"sparse fast events (impacts, or settling movements in standing)"
+sit_to_stand,foot_R,acc,0.965,0.269,7.648,0.916,0.233,2.06,0.017,0.41,0.621,0.343,0.168,depth,0.177,foot,"motion along the camera's viewing direction; noise in translation (amplitude too large); sparse fast events (impacts, or settling movements in standing)"
+sit_to_stand,foot_R,gyr,0.331,0.181,7.602,0.916,0.273,1.649,0.1,0.251,0.424,0.167,0.081,,,foot,"sparse fast events (impacts, or settling movements in standing)"
+sit_to_stand,forehead,acc,3.178,0.047,3.863,0.92,0.805,1.327,0.023,0.848,0.907,0.773,0.294,depth,0.092,trunk,none of the listed mechanisms
+sit_to_stand,forehead,gyr,0.436,0.065,5.807,0.92,0.698,1.366,-0.009,0.683,0.794,0.476,0.125,,,trunk,none of the listed mechanisms
+sit_to_stand,hand_L,acc,3.714,0.041,4.755,0.993,0.736,1.248,0.429,0.765,0.817,0.653,0.164,vertical,0.076,arm,sensor axes differ from the nominal placement
+sit_to_stand,hand_L,gyr,1.009,0.063,7.612,0.993,0.674,1.287,1.053,0.636,0.804,0.369,0.057,,,arm,sensor axes differ from the nominal placement
+sit_to_stand,hand_R,acc,3.816,0.043,4.915,0.991,0.742,1.167,0.554,0.783,0.869,0.636,0.192,vertical,0.102,arm,sensor axes differ from the nominal placement
+sit_to_stand,hand_R,gyr,0.988,0.066,7.033,0.991,0.659,1.173,1.03,0.627,0.815,0.293,0.057,,,arm,sensor axes differ from the nominal placement
+sit_to_stand,lumbar,acc,3.084,0.069,3.028,0.986,0.606,1.2,0.042,0.779,0.833,0.691,0.288,vertical,0.105,trunk,none of the listed mechanisms
+sit_to_stand,lumbar,gyr,0.883,0.019,2.649,0.986,0.846,1.264,0.018,0.843,0.865,0.561,0.064,,,trunk,none of the listed mechanisms
+sit_to_stand,shank_L,acc,1.435,0.207,4.327,0.879,0.498,1.172,0.128,0.578,0.722,0.59,0.291,depth,0.186,leg,motion along the camera's viewing direction
+sit_to_stand,shank_L,gyr,0.386,0.115,4.277,0.879,0.652,1.087,0.184,0.619,0.788,0.554,0.088,,,leg,sensor axes differ from the nominal placement
+sit_to_stand,shank_R,acc,1.491,0.214,5.405,0.855,0.494,1.088,0.089,0.583,0.68,0.607,0.267,depth,0.179,leg,motion along the camera's viewing direction
+sit_to_stand,shank_R,gyr,0.392,0.11,4.242,0.855,0.668,1.086,0.108,0.635,0.8,0.541,0.093,,,leg,none of the listed mechanisms
+sit_to_stand,sternum,acc,3.636,0.03,3.674,0.997,0.754,1.035,0.021,0.855,0.887,0.766,0.329,depth,0.068,trunk,none of the listed mechanisms
+sit_to_stand,sternum,gyr,0.856,0.051,3.194,0.997,0.867,1.147,0.033,0.851,0.921,0.522,0.096,,,trunk,none of the listed mechanisms
+sit_to_stand,thigh_L,acc,4.127,0.035,2.238,0.914,0.851,0.992,0.509,0.91,0.963,0.523,0.22,depth,0.034,leg,sensor axes differ from the nominal placement
+sit_to_stand,thigh_L,gyr,0.979,0.037,2.046,0.914,0.865,0.964,0.025,0.847,0.944,0.409,0.11,,,leg,none of the listed mechanisms
+sit_to_stand,thigh_R,acc,4.229,0.034,2.188,0.948,0.873,0.997,0.584,0.911,0.96,0.522,0.167,depth,0.031,leg,sensor axes differ from the nominal placement
+sit_to_stand,thigh_R,gyr,1.037,0.039,2.165,0.948,0.863,0.974,0.052,0.848,0.942,0.441,0.128,,,leg,none of the listed mechanisms
+sit_to_stand,upperarm_L,acc,3.464,0.046,3.37,0.997,0.801,1.116,0.285,0.861,0.911,0.733,0.251,depth,0.081,arm,sensor axes differ from the nominal placement
+sit_to_stand,upperarm_L,gyr,0.828,0.068,4.739,0.997,0.793,1.081,0.295,0.773,0.906,0.527,0.13,,,arm,sensor axes differ from the nominal placement
+sit_to_stand,upperarm_R,acc,3.402,0.044,3.567,0.997,0.802,1.145,0.257,0.858,0.913,0.715,0.285,depth,0.092,arm,sensor axes differ from the nominal placement
+sit_to_stand,upperarm_R,gyr,0.824,0.062,5.205,0.997,0.816,1.092,0.348,0.797,0.903,0.515,0.11,,,arm,sensor axes differ from the nominal placement
+sit_to_stand,wrist_L,acc,3.613,0.036,4.041,0.992,0.758,1.129,0.601,0.774,0.838,0.685,0.169,vertical,0.084,arm,sensor axes differ from the nominal placement
+sit_to_stand,wrist_L,gyr,0.915,0.064,8.346,0.992,0.689,1.172,0.692,0.657,0.816,0.383,0.082,,,arm,sensor axes differ from the nominal placement
+sit_to_stand,wrist_R,acc,3.427,0.041,3.493,0.991,0.767,1.175,0.686,0.808,0.874,0.674,0.201,depth,0.083,arm,sensor axes differ from the nominal placement
+sit_to_stand,wrist_R,gyr,0.879,0.064,6.452,0.991,0.718,1.155,0.655,0.686,0.847,0.378,0.048,,,arm,sensor axes differ from the nominal placement
+sway,foot_L,acc,0.019,0.177,12.057,0.999,0.1,2.272,0.035,,,,,,,foot,"signal below the measurement floor; noise in translation (amplitude too large); sparse fast events (impacts, or settling movements in standing)"
+sway,foot_L,gyr,0.007,0.227,21.65,0.999,0.025,3.56,0.009,,,,,,,foot,"signal below the measurement floor; sparse fast events (impacts, or settling movements in standing)"
+sway,foot_R,acc,0.019,0.182,13.22,0.999,0.037,2.392,0.024,,,,,,,foot,"signal below the measurement floor; noise in translation (amplitude too large); sparse fast events (impacts, or settling movements in standing)"
+sway,foot_R,gyr,0.006,0.232,22.405,0.999,0.02,4.173,0.008,,,,,,,foot,"signal below the measurement floor; sparse fast events (impacts, or settling movements in standing)"
+sway,forehead,acc,0.152,0.212,10.162,0.564,0.1,1.862,-0.059,0.307,0.419,0.197,-0.001,,,trunk,"noise in translation (amplitude too large); sparse fast events (impacts, or settling movements in standing)"
+sway,forehead,gyr,0.042,0.225,16.459,0.564,0.077,1.667,-0.074,0.191,0.217,0.141,0.006,,,trunk,"sparse fast events (impacts, or settling movements in standing)"
+sway,hand_L,acc,0.419,0.132,11.205,0.999,0.132,1.897,-0.138,0.148,0.22,0.008,-0.044,,,arm,noise in translation (amplitude too large)
+sway,hand_L,gyr,0.132,0.129,27.109,0.999,0.056,2.491,-0.104,0.18,0.241,0.011,-0.007,,,arm,none of the listed mechanisms
+sway,hand_R,acc,0.399,0.111,9.707,0.998,0.182,1.866,-0.061,0.29,0.292,0.066,-0.015,,,arm,noise in translation (amplitude too large)
+sway,hand_R,gyr,0.135,0.134,22.525,0.998,0.158,2.54,-0.02,0.247,0.314,0.069,0.005,,,arm,none of the listed mechanisms
+sway,lumbar,acc,0.079,0.126,14.424,0.998,0.087,1.824,-0.003,0.46,0.545,0.116,0.008,,,trunk,signal below the measurement floor; noise in translation (amplitude too large)
+sway,lumbar,gyr,0.019,0.128,23.691,0.998,0.034,1.273,-0.01,0.217,0.331,0.006,-0.017,,,trunk,signal below the measurement floor
+sway,shank_L,acc,0.05,0.199,13.384,0.978,0.092,1.245,-0.005,0.322,0.462,0.056,-0.005,,,leg,"signal below the measurement floor; sparse fast events (impacts, or settling movements in standing)"
+sway,shank_L,gyr,0.013,0.195,17.627,0.978,0.056,2.099,0.032,0.145,0.292,0.033,0.007,,,leg,"signal below the measurement floor; sparse fast events (impacts, or settling movements in standing)"
+sway,shank_R,acc,0.049,0.208,10.175,0.99,0.093,1.294,0.02,0.327,0.439,0.017,0.004,,,leg,"signal below the measurement floor; sparse fast events (impacts, or settling movements in standing)"
+sway,shank_R,gyr,0.011,0.2,14.762,0.99,0.027,2.351,-0.012,0.148,0.297,0.022,-0.003,,,leg,"signal below the measurement floor; sparse fast events (impacts, or settling movements in standing)"
+sway,sternum,acc,0.116,0.082,9.098,0.999,0.085,1.507,-0.004,0.445,0.5,0.198,0.0,,,trunk,noise in translation (amplitude too large)
+sway,sternum,gyr,0.028,0.091,12.376,0.999,0.087,0.915,-0.033,0.223,0.302,0.103,0.009,,,trunk,signal below the measurement floor
+sway,thigh_L,acc,0.067,0.228,10.847,0.979,0.069,1.426,0.028,0.398,0.589,0.046,0.004,,,leg,"signal below the measurement floor; sparse fast events (impacts, or settling movements in standing)"
+sway,thigh_L,gyr,0.016,0.235,20.963,0.979,0.039,1.541,0.008,0.165,0.311,0.011,0.01,,,leg,"signal below the measurement floor; sparse fast events (impacts, or settling movements in standing)"
+sway,thigh_R,acc,0.061,0.24,11.145,0.952,0.026,1.583,0.006,0.375,0.519,0.083,-0.001,,,leg,"signal below the measurement floor; noise in translation (amplitude too large); sparse fast events (impacts, or settling movements in standing)"
+sway,thigh_R,gyr,0.014,0.252,18.496,0.952,0.042,1.604,-0.007,0.183,0.36,0.036,0.005,,,leg,"signal below the measurement floor; sparse fast events (impacts, or settling movements in standing)"
+sway,upperarm_L,acc,0.322,0.17,11.141,0.998,0.193,1.738,-0.011,0.306,0.452,0.134,-0.009,,,arm,"noise in translation (amplitude too large); sparse fast events (impacts, or settling movements in standing)"
+sway,upperarm_L,gyr,0.098,0.148,21.612,0.998,0.134,2.02,-0.115,0.206,0.416,0.092,-0.001,,,arm,none of the listed mechanisms
+sway,upperarm_R,acc,0.314,0.175,11.024,0.999,0.195,1.789,0.001,0.334,0.428,0.132,0.009,,,arm,"noise in translation (amplitude too large); sparse fast events (impacts, or settling movements in standing)"
+sway,upperarm_R,gyr,0.095,0.152,21.272,0.999,0.161,2.075,-0.031,0.205,0.373,0.086,0.001,,,arm,"sparse fast events (impacts, or settling movements in standing)"
+sway,wrist_L,acc,0.275,0.156,13.149,0.999,0.245,1.313,-0.016,0.256,0.342,0.081,-0.022,,,arm,"sparse fast events (impacts, or settling movements in standing)"
+sway,wrist_L,gyr,0.113,0.133,29.583,0.999,0.103,1.798,-0.094,0.166,0.24,0.006,-0.029,,,arm,none of the listed mechanisms
+sway,wrist_R,acc,0.275,0.139,12.454,0.998,0.155,1.431,-0.109,0.295,0.346,0.026,-0.002,,,arm,none of the listed mechanisms
+sway,wrist_R,gyr,0.112,0.147,21.869,0.998,0.17,1.949,-0.06,0.244,0.349,0.092,0.002,,,arm,none of the listed mechanisms
+tug,foot_L,acc,10.886,0.167,5.265,0.902,0.609,0.93,0.009,0.542,0.539,0.521,0.276,depth,0.292,foot,motion along the camera's viewing direction
+tug,foot_L,gyr,3.628,0.123,4.627,0.902,0.708,0.832,-0.039,0.703,0.759,0.698,0.317,,,foot,none of the listed mechanisms
+tug,foot_R,acc,10.183,0.182,5.924,0.9,0.64,1.105,0.003,0.551,0.532,0.644,0.35,depth,0.238,foot,motion along the camera's viewing direction
+tug,foot_R,gyr,3.637,0.122,4.417,0.9,0.679,0.858,-0.044,0.676,0.708,0.671,0.302,,,foot,none of the listed mechanisms
+tug,forehead,acc,3.194,0.084,3.648,0.955,0.362,2.084,-0.01,0.54,0.534,0.588,0.299,depth,0.225,trunk,motion along the camera's viewing direction; noise in translation (amplitude too large)
+tug,forehead,gyr,0.734,0.054,4.771,0.955,0.461,1.365,-0.098,0.479,0.626,0.182,0.065,,,trunk,none of the listed mechanisms
+tug,hand_L,acc,4.629,0.079,3.554,0.973,0.364,1.376,0.364,0.401,0.474,0.411,0.101,depth,0.218,arm,motion along the camera's viewing direction; sensor axes differ from the nominal placement
+tug,hand_L,gyr,2.666,0.068,3.537,0.973,0.572,0.855,0.244,0.517,0.648,0.353,0.064,,,arm,sensor axes differ from the nominal placement
+tug,hand_R,acc,4.439,0.083,3.59,0.977,0.392,1.377,0.398,0.398,0.444,0.399,0.129,depth,0.202,arm,motion along the camera's viewing direction; sensor axes differ from the nominal placement
+tug,hand_R,gyr,2.327,0.069,3.501,0.977,0.512,0.795,0.198,0.49,0.628,0.32,0.074,,,arm,sensor axes differ from the nominal placement
+tug,lumbar,acc,3.391,0.119,3.433,0.976,0.387,1.614,-0.024,0.55,0.422,0.593,0.264,depth,0.213,trunk,motion along the camera's viewing direction; noise in translation (amplitude too large)
+tug,lumbar,gyr,0.982,0.055,4.594,0.976,0.432,1.023,-0.14,0.427,0.503,0.195,0.037,,,trunk,none of the listed mechanisms
+tug,shank_L,acc,5.396,0.218,4.092,0.799,0.419,1.214,0.144,0.445,0.341,0.504,0.266,depth,0.344,leg,motion along the camera's viewing direction
+tug,shank_L,gyr,2.899,0.067,4.306,0.799,0.739,0.916,0.128,0.737,0.795,0.702,0.215,,,leg,none of the listed mechanisms
+tug,shank_R,acc,5.472,0.206,4.2,0.802,0.389,1.275,0.128,0.451,0.478,0.499,0.281,depth,0.361,leg,motion along the camera's viewing direction
+tug,shank_R,gyr,2.843,0.068,4.508,0.802,0.732,0.962,0.119,0.724,0.799,0.752,0.267,,,leg,none of the listed mechanisms
+tug,sternum,acc,3.323,0.101,3.869,0.981,0.439,1.658,-0.026,0.625,0.624,0.596,0.337,depth,0.207,trunk,motion along the camera's viewing direction; noise in translation (amplitude too large)
+tug,sternum,gyr,0.965,0.039,3.818,0.981,0.584,0.981,-0.081,0.57,0.714,0.334,0.052,,,trunk,none of the listed mechanisms
+tug,thigh_L,acc,5.223,0.216,3.914,0.892,0.47,0.92,0.286,0.439,0.558,0.513,0.244,depth,0.326,leg,motion along the camera's viewing direction; sensor axes differ from the nominal placement
+tug,thigh_L,gyr,1.822,0.096,4.563,0.892,0.646,0.986,0.208,0.59,0.737,0.459,0.108,,,leg,sensor axes differ from the nominal placement
+tug,thigh_R,acc,5.38,0.209,4.09,0.877,0.452,1.016,0.297,0.42,0.499,0.554,0.245,depth,0.302,leg,motion along the camera's viewing direction; sensor axes differ from the nominal placement
+tug,thigh_R,gyr,1.914,0.094,4.805,0.877,0.59,1.03,0.123,0.562,0.679,0.421,0.078,,,leg,none of the listed mechanisms
+tug,upperarm_L,acc,3.406,0.144,3.753,0.977,0.342,1.57,0.067,0.513,0.528,0.551,0.212,depth,0.228,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+tug,upperarm_L,gyr,1.649,0.054,3.093,0.977,0.674,0.968,0.094,0.665,0.778,0.517,0.092,,,arm,none of the listed mechanisms
+tug,upperarm_R,acc,3.235,0.14,3.415,0.977,0.386,1.626,0.073,0.522,0.479,0.557,0.209,depth,0.217,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+tug,upperarm_R,gyr,1.605,0.06,3.299,0.977,0.647,0.735,0.134,0.615,0.735,0.452,0.097,,,arm,none of the listed mechanisms
+tug,wrist_L,acc,4.02,0.086,3.396,0.968,0.379,1.433,0.245,0.433,0.522,0.433,0.166,depth,0.21,arm,motion along the camera's viewing direction; sensor axes differ from the nominal placement
+tug,wrist_L,gyr,2.345,0.047,3.327,0.968,0.657,0.868,0.227,0.629,0.723,0.46,0.097,,,arm,sensor axes differ from the nominal placement
+tug,wrist_R,acc,3.943,0.078,3.309,0.973,0.415,1.445,0.279,0.456,0.523,0.451,0.167,depth,0.189,arm,motion along the camera's viewing direction; sensor axes differ from the nominal placement
+tug,wrist_R,gyr,2.049,0.047,3.398,0.973,0.601,0.827,0.196,0.592,0.709,0.393,0.065,,,arm,sensor axes differ from the nominal placement
+turn_360,foot_L,acc,4.112,0.246,8.02,0.976,0.581,0.753,-0.036,0.613,0.585,0.708,0.241,depth,0.339,foot,"motion along the camera's viewing direction; sparse fast events (impacts, or settling movements in standing)"
+turn_360,foot_L,gyr,2.564,0.087,5.051,0.976,0.647,0.792,-0.061,0.628,0.799,0.562,0.034,,,foot,none of the listed mechanisms
+turn_360,foot_R,acc,3.497,0.269,8.388,0.97,0.587,1.003,-0.041,0.594,0.498,0.691,0.306,depth,0.291,foot,"motion along the camera's viewing direction; sparse fast events (impacts, or settling movements in standing)"
+turn_360,foot_R,gyr,2.513,0.089,4.974,0.97,0.734,0.836,-0.01,0.723,0.825,0.692,0.255,,,foot,none of the listed mechanisms
+turn_360,forehead,acc,1.673,0.109,4.297,0.588,0.318,2.093,-0.001,0.559,0.656,0.34,0.159,depth,0.16,trunk,motion along the camera's viewing direction; noise in translation (amplitude too large)
+turn_360,forehead,gyr,1.04,0.015,3.858,0.588,0.643,1.293,0.027,0.709,0.778,0.079,0.011,,,trunk,none of the listed mechanisms
+turn_360,hand_L,acc,1.477,0.158,4.185,0.967,0.189,2.203,0.018,0.415,0.543,0.338,0.217,depth,0.215,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+turn_360,hand_L,gyr,1.197,0.079,3.214,0.967,0.532,1.1,0.069,0.554,0.726,0.167,0.025,,,arm,none of the listed mechanisms
+turn_360,hand_R,acc,1.367,0.153,3.895,0.966,0.187,2.253,0.012,0.39,0.495,0.358,0.16,depth,0.183,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+turn_360,hand_R,gyr,1.112,0.064,3.205,0.966,0.552,1.195,0.124,0.574,0.733,0.144,0.043,,,arm,none of the listed mechanisms
+turn_360,lumbar,acc,1.193,0.193,2.761,0.979,0.454,2.065,0.01,0.62,0.648,0.604,0.218,depth,0.166,trunk,motion along the camera's viewing direction; noise in translation (amplitude too large)
+turn_360,lumbar,gyr,0.972,0.02,2.674,0.979,0.772,1.046,0.033,0.78,0.844,0.305,-0.006,,,trunk,none of the listed mechanisms
+turn_360,shank_L,acc,2.487,0.347,4.332,0.846,0.325,0.918,0.098,0.441,0.552,0.496,0.169,depth,0.339,leg,motion along the camera's viewing direction
+turn_360,shank_L,gyr,2.125,0.07,5.141,0.846,0.751,0.806,0.023,0.74,0.83,0.686,0.087,,,leg,none of the listed mechanisms
+turn_360,shank_R,acc,2.324,0.374,4.79,0.862,0.232,0.987,0.067,0.395,0.524,0.448,0.17,depth,0.338,leg,motion along the camera's viewing direction
+turn_360,shank_R,gyr,2.085,0.077,5.179,0.862,0.755,0.818,0.021,0.749,0.831,0.718,0.216,,,leg,none of the listed mechanisms
+turn_360,sternum,acc,1.13,0.16,3.13,0.996,0.288,2.179,-0.047,0.609,0.644,0.516,0.292,depth,0.182,trunk,motion along the camera's viewing direction; noise in translation (amplitude too large)
+turn_360,sternum,gyr,0.955,0.011,2.815,0.996,0.799,1.06,0.038,0.811,0.864,0.349,0.003,,,trunk,none of the listed mechanisms
+turn_360,thigh_L,acc,2.324,0.389,4.52,0.901,0.265,0.893,0.008,0.457,0.44,0.592,0.144,depth,0.403,leg,motion along the camera's viewing direction
+turn_360,thigh_L,gyr,1.555,0.097,4.841,0.901,0.68,0.769,0.033,0.65,0.797,0.509,0.002,,,leg,none of the listed mechanisms
+turn_360,thigh_R,acc,2.172,0.355,4.401,0.909,0.322,0.987,0.039,0.466,0.55,0.554,0.166,depth,0.382,leg,motion along the camera's viewing direction
+turn_360,thigh_R,gyr,1.536,0.091,4.691,0.909,0.644,0.779,0.04,0.628,0.771,0.492,0.094,,,leg,none of the listed mechanisms
+turn_360,upperarm_L,acc,1.461,0.194,3.966,0.981,0.321,1.845,0.103,0.543,0.646,0.466,0.185,depth,0.218,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+turn_360,upperarm_L,gyr,1.043,0.048,3.236,0.981,0.672,1.096,0.058,0.691,0.806,0.247,-0.032,,,arm,none of the listed mechanisms
+turn_360,upperarm_R,acc,1.528,0.181,3.679,0.986,0.333,1.801,0.153,0.56,0.679,0.476,0.193,depth,0.231,arm,motion along the camera's viewing direction; noise in translation (amplitude too large); sensor axes differ from the nominal placement
+turn_360,upperarm_R,gyr,1.021,0.045,3.175,0.986,0.697,1.071,0.081,0.678,0.814,0.215,0.032,,,arm,none of the listed mechanisms
+turn_360,wrist_L,acc,1.36,0.133,4.141,0.974,0.265,2.181,0.008,0.494,0.612,0.372,0.232,depth,0.186,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+turn_360,wrist_L,gyr,1.14,0.059,3.145,0.974,0.589,1.081,0.045,0.614,0.757,0.169,0.014,,,arm,none of the listed mechanisms
+turn_360,wrist_R,acc,1.299,0.12,3.213,0.973,0.286,2.164,0.032,0.503,0.58,0.404,0.187,depth,0.16,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+turn_360,wrist_R,gyr,1.078,0.05,3.156,0.973,0.604,1.134,0.069,0.616,0.756,0.227,0.029,,,arm,none of the listed mechanisms
+walk,foot_L,acc,9.628,0.152,5.376,0.968,0.627,0.897,0.011,0.637,0.643,0.797,0.568,depth,0.302,foot,motion along the camera's viewing direction
+walk,foot_L,gyr,4.065,0.089,3.534,0.968,0.744,0.826,0.005,0.752,0.809,0.818,0.525,,,foot,none of the listed mechanisms
+walk,foot_R,acc,9.616,0.155,5.536,0.975,0.64,1.017,0.019,0.657,0.674,0.798,0.601,depth,0.263,foot,motion along the camera's viewing direction
+walk,foot_R,gyr,4.111,0.091,3.496,0.975,0.751,0.845,0.009,0.766,0.764,0.835,0.547,,,foot,none of the listed mechanisms
+walk,forehead,acc,2.669,0.114,3.479,0.967,0.295,2.116,-0.001,0.597,0.511,0.719,0.51,depth,0.239,trunk,motion along the camera's viewing direction; noise in translation (amplitude too large)
+walk,forehead,gyr,0.84,0.044,6.543,0.967,0.619,1.169,0.026,0.626,0.761,0.196,0.052,,,trunk,none of the listed mechanisms
+walk,hand_L,acc,3.109,0.119,3.788,0.975,0.346,1.64,0.055,0.568,0.595,0.604,0.461,depth,0.264,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+walk,hand_L,gyr,2.359,0.067,3.199,0.975,0.7,0.945,0.175,0.655,0.759,0.521,0.109,,,arm,sensor axes differ from the nominal placement
+walk,hand_R,acc,3.129,0.112,4.165,0.981,0.35,1.588,0.067,0.562,0.565,0.578,0.471,depth,0.269,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+walk,hand_R,gyr,2.047,0.063,3.381,0.981,0.611,0.847,0.137,0.595,0.739,0.4,0.09,,,arm,none of the listed mechanisms
+walk,lumbar,acc,2.69,0.15,4.619,0.981,0.375,1.657,-0.012,0.602,0.466,0.814,0.542,depth,0.246,trunk,motion along the camera's viewing direction; noise in translation (amplitude too large)
+walk,lumbar,gyr,0.857,0.053,4.781,0.981,0.596,1.008,0.025,0.596,0.756,0.286,0.069,,,trunk,none of the listed mechanisms
+walk,shank_L,acc,5.975,0.152,3.891,0.83,0.405,0.947,0.129,0.532,0.486,0.703,0.487,depth,0.413,leg,motion along the camera's viewing direction
+walk,shank_L,gyr,3.04,0.058,3.293,0.83,0.762,0.931,0.146,0.78,0.838,0.823,0.334,,,leg,none of the listed mechanisms
+walk,shank_R,acc,6.081,0.146,4.094,0.833,0.406,1.013,0.137,0.529,0.497,0.702,0.499,depth,0.367,leg,motion along the camera's viewing direction
+walk,shank_R,gyr,2.964,0.061,3.588,0.833,0.761,0.971,0.134,0.78,0.825,0.843,0.308,,,leg,none of the listed mechanisms
+walk,sternum,acc,2.535,0.149,3.946,0.995,0.362,1.866,-0.004,0.68,0.562,0.796,0.647,depth,0.214,trunk,motion along the camera's viewing direction; noise in translation (amplitude too large)
+walk,sternum,gyr,0.856,0.034,4.004,0.995,0.722,1.02,0.037,0.722,0.827,0.45,0.131,,,trunk,none of the listed mechanisms
+walk,thigh_L,acc,5.371,0.18,4.5,0.882,0.404,0.824,0.032,0.525,0.485,0.769,0.458,depth,0.436,leg,motion along the camera's viewing direction
+walk,thigh_L,gyr,1.863,0.091,3.77,0.882,0.672,1.012,0.145,0.642,0.766,0.534,0.21,,,leg,none of the listed mechanisms
+walk,thigh_R,acc,5.13,0.192,4.39,0.886,0.395,0.901,0.015,0.578,0.451,0.787,0.464,depth,0.365,leg,motion along the camera's viewing direction
+walk,thigh_R,gyr,1.94,0.083,3.647,0.886,0.672,1.083,0.116,0.638,0.785,0.552,0.21,,,leg,none of the listed mechanisms
+walk,upperarm_L,acc,2.825,0.171,3.878,0.977,0.306,1.66,0.079,0.619,0.575,0.732,0.539,depth,0.248,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+walk,upperarm_L,gyr,1.567,0.043,3.141,0.977,0.772,1.005,0.222,0.737,0.823,0.556,0.1,,,arm,sensor axes differ from the nominal placement
+walk,upperarm_R,acc,2.892,0.157,4.081,0.986,0.294,1.613,0.065,0.604,0.56,0.705,0.53,depth,0.251,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+walk,upperarm_R,gyr,1.527,0.049,3.173,0.986,0.716,0.759,0.226,0.686,0.796,0.459,0.147,,,arm,sensor axes differ from the nominal placement
+walk,wrist_L,acc,2.691,0.136,3.744,0.976,0.311,1.73,0.009,0.571,0.582,0.639,0.482,depth,0.245,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+walk,wrist_L,gyr,2.089,0.046,3.052,0.976,0.744,0.932,0.172,0.694,0.789,0.546,0.184,,,arm,sensor axes differ from the nominal placement
+walk,wrist_R,acc,2.755,0.121,4.004,0.98,0.326,1.719,0.016,0.564,0.563,0.602,0.469,depth,0.252,arm,motion along the camera's viewing direction; noise in translation (amplitude too large)
+walk,wrist_R,gyr,1.831,0.044,3.242,0.98,0.689,0.859,0.148,0.662,0.755,0.439,0.092,,,arm,none of the listed mechanisms

@@ -61,3 +61,36 @@ Fall-classification signal sets (`11_fall_classification`, all 40 people; result
 | `delivered_hyb5` | 35 evaluation people as exported, 5 development people from a fit on those 35 | 0.739 |
 | `a40_r_mount_eq2` | Frame and spectrum calibration only | 0.725 |
 | `a40_tr_v2` | Translator alone | 0.751 |
+
+# Second round (24 Dec 2026)
+
+Settings: `source Claude_try/env.sh; source Claude_try/experiments/18_recipe_v2/env_v2.sh` selects the synchronised
+dataset (`dataset_v4`), offset-corrected scoring (`CLAUDE_TRY_SYNC=1`) and the second-round stages
+(`CLAUDE_TRY_STAGES=v4`). Without the second line every first-round script behaves as before.
+
+| Folder | Question | Scripts | Tables | Outcome |
+|---|---|---|---|---|
+| `12_frequency` | Why is there no agreement above 3 Hz? | `a_resim_check.py` (re-simulator reproduces the study's signals), `b_filter_differentiation.py`, `c_noise_budget.py`, `d_lag_highfreq.py`, `e_sync_table.py`, `f_build_synced_dataset.py`, `g_sampling_noise_lag.py` | `12_frequency/*` | Not frame rate, filter or differentiation. Body-model noise above the motion, and a clock offset per recording that hides the agreement the tracks do have |
+| `13_translation` | Where is fast translation measurable in the video? | `a_image_vertical.py`, `b_tat_axes.py`, `c_build_tat.py`, `d_linear_probe.py` (+ `lib/tracks.py`, `lib/tat.py`) | `13_translation/*` | 30 Hz full-resolution tracks hold 1–6 Hz image-plane motion at trunk and arms; the report's 10 Hz tracks do not above 4.5 Hz |
+| `14_ceiling` | Which axis holds the error; what could one camera reach? | `a_axis_oracle.py`, `b_tracking_limit.py` | `14_ceiling/*` | Depth axis 4–6 times too large; perfect image plane would give 0.85 at the trunk, 0.6–0.7 at legs and feet |
+| `15_sway` | Why is standing weak, and what helps? | `a_sources.py`, `b_build_rout2.py`, `c_magnitude_ranking.py`, `d_slow_part.py` (+ `lib/sway.py`) | `15_sway/*` | Sub-millimetre signal; 30 Hz pendulum recovers 0.5–3 Hz; round one added body-model drift; the report's signal still ranks sway magnitude best |
+| `16_icc_pearson` | ICC up, Pearson down: error or meaning? | `a_decompose.py` | `16_icc_pearson/*` | Both correct; ICC = Pearson × C_b; the body model's 0.82 is one person |
+| `17_task_atlas` | Which task, site and signal fails, and by which mechanism? | `a_atlas.py`, `b_edge_artefact.py`, `c_edge_profile.py` | `17_task_atlas/*` | 29 of 150 cells below 0.4: all of standing, feet in sit-to-stand; clip ends carry twice the error for one second |
+| `18_recipe_v2` | Second-round recipe | `env_v2.sh`, `stages_explore.sh`, `stages_standing.sh`, `FROZEN_V2.md`, `run_confirm_v2.sh` | `18_recipe_v2/*`, `summary_confirm.md`, `summary_explore.md` | See `ROUND2.md` |
+| `19_fall_v2` | Why the fall-classification gap, and does round two close it? | `a_attenuation.py`, `PLAN.md`, `make_signals_v2.py`, `run_all_v2.sh` | `19_fall_v2/*` | Gap equals what rank agreement predicts; see `ROUND2.md` |
+| `20_report_v2` | Figures 11–17, summary tables | `fig_causes.py`, `fig_results.py`, `make_tables_v2.py` | `figures/` | — |
+
+Translator runs of this round (all `03_translator/run.py`, same architecture and settings as `tr_v2`):
+
+| Name | Inputs and pairs | Result (explore, offset-corrected scoring) |
+|---|---|---|
+| `tr_v2` | first round | walking accelerometer 0.54; 3–6 Hz 0.37 |
+| `tr_tat` | + track-anchored translation channel | 0.57; 0.39 |
+| `tr_v3a` | + standing clips rebuilt from 30 Hz tracks (`dataset_v3`) | 0.57; 0.39 |
+| `tr_v3b` | + image-only track channel | as `tr_v3a` |
+| `tr_v4a` | as `tr_v3a`, **synchronised pairs** (`dataset_v4`) | **0.63; 0.53** (frozen) |
+| `tr_v4b` | as `tr_v3b`, synchronised pairs | 0.62; 0.53 |
+
+New stage actions in `lib/stages.py`: `wiener` (least-squares band gains: turns down bands a signal follows poorly),
+`crossover` (two sources joined at a frequency), `route` (one source for moving tasks, another for standing).
+New libraries: `resim.py`, `tracks.py`, `tat.py`, `sway.py`, `sync.py`.

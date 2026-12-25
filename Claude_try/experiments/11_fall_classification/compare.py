@@ -19,7 +19,7 @@ CLAUDE_TRY = HERE.parents[2]
 PRIVATE = Path(os.environ.get("CLAUDE_TRY_PRIVATE", CLAUDE_TRY / "private"))
 EXISTING = Path(os.environ.get("FALL_PROJECT", Path.home() / "fall_project")) / "classification_predictio_task/results/Claude_suggestion_FPF"
 REFERENCE = dict(worn=EXISTING / "main_run", rout=EXISTING / "virtual_IMU/main_run", body=EXISTING / "virtual_IMU/gvhmr_wimusim/main_run")
-OUT = CLAUDE_TRY / "tables/11_fall"
+OUT = CLAUDE_TRY / os.environ.get("CLAUDE_TRY_FALL_TABLES", "tables/11_fall")     # later rounds write elsewhere
 TASKS = ["walking", "turn_360", "sit_to_stand", "tug", "sway_eyes_open", "sway_eyes_closed"]
 ARMS = {"embedding+features": "fpf", "features": "features", "embedding": "encoder"}
 KEYS = ["label", "task", "arm"]

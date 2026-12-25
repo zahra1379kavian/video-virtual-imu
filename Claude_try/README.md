@@ -1,5 +1,13 @@
 # Why the virtual IMU waveforms do not match, and how far they can be improved
 
+> **Second round (24 Dec 2026): see [ROUND2.md](ROUND2.md).** It finds a clock offset between video and worn sensors
+> in every recording, shows that full-resolution 30 Hz point tracks already in the study's cache carry the 1–6 Hz
+> motion the body model lacks, corrects an error of this round in how standing signals were assembled, and explains
+> the fall-classification gap. Scores there are computed with the clock offset removed and are not directly
+> comparable with the tables below. Two statements below are superseded: "Nothing above 3 Hz agrees with the worn
+> sensors at any site" (it does once the offset is removed and tracks are used), and the standing results of the
+> recommended recipe (they were lowered by the assembly error).
+
 Investigation of 23–24 Dec 2026. The original pipeline is untouched; everything here reads its outputs.
 Scope as in `Report.pdf`: 15 sensor sites, five tasks, the report's features and its 35 evaluation people.
 

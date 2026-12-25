@@ -1,0 +1,6 @@
+,0.1-0.5,full,rank_agreement_eyes_closed,rank_agreement_eyes_open,median_sd_eyes_closed,median_sd_eyes_open
+assembled (first round),0.437,0.312,0.554,0.574,0.113,0.112
+body model's slow part,0.065,0.035,0.124,0.244,0.084,0.096
+dynamic part only,0.522,0.381,0.643,0.708,0.071,0.047
+"routed, as exported",0.53,0.386,0.635,0.755,0.079,0.056
+worn,,,,,0.095,0.078

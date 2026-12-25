@@ -1,7 +1,7 @@
 """Clock offset between the video and the worn sensors, per recording.
 
 Experiment 12d: the tracked signal and the worn signal are shifted against each other by an amount that is constant
-within a recording (SD 2 ms between a person's clips) and differs between recordings (SD 57 ms). It is a property of
+within a recording (SD 2.6 ms between its clips) and differs between recordings (SD about 50 ms, median size 30 ms). It is a property of
 the reference alignment, not of any reconstruction method. This module estimates it once per recording from signals
 that no evaluated method produces, and stores it in private/sync_table.csv.
 
