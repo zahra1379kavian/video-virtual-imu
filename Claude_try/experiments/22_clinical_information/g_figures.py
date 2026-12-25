@@ -83,9 +83,9 @@ def forest(table, summary, families, title, subtitle, name, note, lane=.17, cont
     position, headers, height = rows_by_family(table, families)
     table = table.set_index("variable")
     top = 1.6 if summary is not None else 0
-    tall = .235 * (height + top) + 2.5
+    tall = .235 * (height + top) + 2.65
     fig, (left, right) = plt.subplots(1, 2, figsize=(11.6, tall), gridspec_kw=dict(width_ratios=[1.45, 1], wspace=.06), sharey=True)
-    fig.subplots_adjust(top=1 - 1.15 / tall, bottom=1.35 / tall, left=.3, right=.86)
+    fig.subplots_adjust(top=1 - 1.15 / tall, bottom=1.5 / tall, left=.3, right=.86)
     low = min(.1, float(table[["round_two", "baseline"]].min().min()) - .04)
     for ax in (left, right):
         ax.set_ylim(height - .3, -top - .6)
@@ -128,18 +128,18 @@ def forest(table, summary, families, title, subtitle, name, note, lane=.17, cont
         marker(left, s.round_two, y + lane, BLUE, s.p_round_two < .05, shape="D", size=7)
         right.plot([s.difference_low, s.difference_high], [y, y], color=INK, lw=1.6, zorder=3)
         marker(right, s.difference, y, INK, (s.difference_low > 0 or s.difference_high < 0) and s.shuffled_difference_share < .05, shape="D", size=6.5)
-        right.text(edge * 1.02, y, f"{s.difference:+.3f}  [{s.difference_low:+.3f}, {s.difference_high:+.3f}]", ha="left", va="center", fontsize=9.5, color=SECOND)
+        right.text(edge * 1.02, y, f"{s.difference:+.3f}  [{s.difference_low:+.3f}, {s.difference_high:+.3f}]".replace("-", "−"), ha="left", va="center", fontsize=9.5, color=SECOND)
         for ax in (left, right):
             ax.axhline(-top + 1.15, color=AXIS, lw=.8)
-    left.set_xlabel("Concordance: share of pairs of people ordered correctly (0.5 = chance)")
-    right.set_xlabel("Round two minus baseline, with 95% interval")
+    left.set_xlabel("Concordance: share of pairs ordered correctly (0.5 = chance)", fontsize=10.5)
+    right.set_xlabel("Round two minus baseline (95% interval)", fontsize=10.5)
     right.text(0, 1.004, "← baseline higher", ha="left", va="bottom", fontsize=10, color=SECOND, transform=right.transAxes)
     right.text(1, 1.004, "round two higher →", ha="right", va="bottom", fontsize=10, color=SECOND, transform=right.transAxes)
     handles = [Line2D([], [], marker="o", ls="", ms=6.5, mfc=BLUE, mec=BLUE, mew=1.5, label="Round two"), Line2D([], [], marker="o", ls="", ms=6.5, mfc=ORANGE, mec=ORANGE, mew=1.5, label="Baseline (body model alone)"),
                Line2D([], [], marker="o", ls="", ms=6.5, mfc="white", mec=SECOND, mew=1.5, label="hollow: not above chance (left) or no difference (right) after correction"),
                Line2D([], [], marker="|", ls="", ms=11, mec=SECOND, mew=1.6, label="Worn sensors (reference)"), Patch(color=BAND, label="Shuffled clinical table, 5th–95th percentile")]
     centre = (.3 + .86) / 2
-    fig.legend(handles=handles, loc="center", ncol=3, frameon=False, fontsize=10, bbox_to_anchor=(centre, .62 / tall), handletextpad=.4, columnspacing=1.6)
+    fig.legend(handles=handles, loc="center", ncol=3, frameon=False, fontsize=10, bbox_to_anchor=(centre, .66 / tall), handletextpad=.4, columnspacing=1.6)
     fig.text(centre, 1 - .1 / tall, title, ha="center", va="top", fontsize=14, fontweight="bold")
     fig.text(centre, 1 - .47 / tall, subtitle, ha="center", va="top", fontsize=10.5, color=SECOND)
     fig.text(centre, .26 / tall, note, ha="center", va="top", fontsize=10, color=SECOND)
@@ -193,7 +193,7 @@ def figure_by_test(table):
         scale.ax.tick_params(length=2, labelsize=9.5)
         scale.set_label("Concordance (0.5 = chance; lower values shown as 0.5)" if column != "difference" else "Difference (orange: baseline higher, blue: round two higher)", fontsize=10)
     fig.text(.595, 1 - .1 / tall, "Where the clinical information sits: by test and variable (encoder + features)", ha="center", va="top", fontsize=14, fontweight="bold")
-    fig.text(.595, .5 / tall, "Filled dot: above chance (left, middle) or different between the sets (right) after correction for multiple comparisons. "
+    fig.text(.595, .42 / tall, "Filled dot: above chance (left, middle) or different between the sets (right) after correction for multiple comparisons. "
              "Open dot (right): unadjusted p < 0.05 only.\nFirst column: one model from all six tests. Single tests are corrected as one family of 210; the context variables among themselves.",
              ha="center", va="top", fontsize=10, color=SECOND)
     save(fig, "fig2_by_test.png")
@@ -217,20 +217,18 @@ def figure_overall(overall):
             excludes = r.difference_low > 0 or r.difference_high < 0
             marker(ax, r.difference, k, INK, excludes and r.shuffled_difference_share < .05, size=6.5, shape="D" if k == 0 else "o")
             if excludes:
-                ax.text(.165 if r.difference < 0 else -.165, k, f"{r.difference:+.3f}", ha="right" if r.difference < 0 else "left", va="center", fontsize=9.5, color=SECOND)
+                ax.text(.165 if r.difference < 0 else -.165, k, f"{r.difference:+.3f}".replace("-", "−"), ha="right" if r.difference < 0 else "left", va="center", fontsize=9.5, color=SECOND)
         ax.set_title(title, fontsize=11.5, fontweight="bold")
         ax.set_yticks(range(len(TESTS)))
         ax.set_yticklabels(TESTS, fontsize=10.5)
         ax.tick_params(axis="x", length=3, labelsize=9.5)
         ax.set_xticks([-.1, 0, .1])
         ax.spines["left"].set_visible(False)
-    for ax in axes:
-        ax.set_xlabel("← baseline higher        round two higher →", fontsize=9.5)
-    fig.text(.5, -.07, "Mean concordance over the 35 clinical variables: round two minus baseline (95% interval from resampling people)", ha="center", fontsize=11, color=SECOND)
+    fig.text(.5, -.04, "Mean concordance over the 35 clinical variables, round two minus baseline (left of zero: baseline higher). 95% interval from resampling people.", ha="center", fontsize=11, color=SECOND)
     fig.suptitle("Overall difference between the two signal sets, by test and by description of the signals", fontsize=13.5, fontweight="bold", y=1.1)
     fig.legend(handles=[Patch(color=BAND, label="95% of the differences produced by a shuffled clinical table"), Line2D([], [], marker="o", ls="", ms=6.5, mfc="white", mec=INK, mew=1.5, label="hollow: does not meet both criteria (interval excludes zero and beyond the shuffled range)")],
-               loc="lower center", ncol=2, frameon=False, fontsize=10, bbox_to_anchor=(.5, -.2))
-    fig.text(.5, -.245, "Value printed where the interval excludes zero.", ha="center", fontsize=10, color=SECOND)
+               loc="lower center", ncol=2, frameon=False, fontsize=10, bbox_to_anchor=(.5, -.17))
+    fig.text(.5, -.215, "Value printed where the interval excludes zero.", ha="center", fontsize=10, color=SECOND)
     save(fig, "fig3_overall_by_arm.png")
 
 
@@ -257,7 +255,7 @@ def figure_features(correlations):
     fig.supxlabel("Baseline: Spearman correlation between a movement feature and a clinical variable", fontsize=11, color=SECOND, y=.035)
     fig.supylabel("Round two: the same feature and variable", fontsize=11, color=SECOND, x=.045)
     fig.suptitle("Single movement features against the clinical variables: one signal set against the other", fontsize=13.5, fontweight="bold", y=.975)
-    fig.text(.5, -.005, "Each point is one feature and one clinical variable (40 people). On the diagonal the two sets tell the same story.", ha="center", fontsize=10, color=SECOND)
+    fig.text(.5, -.005, "Each point is one feature and one clinical variable (38–40 people). On the diagonal the two sets tell the same story.", ha="center", fontsize=10, color=SECOND)
     save(fig, "fig4_feature_correlations.png")
 
 

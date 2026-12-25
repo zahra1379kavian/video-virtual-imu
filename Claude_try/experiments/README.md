@@ -79,6 +79,7 @@ dataset (`dataset_v4`), offset-corrected scoring (`CLAUDE_TRY_SYNC=1`) and the s
 | `18_recipe_v2` | Second-round recipe | `env_v2.sh`, `stages_explore.sh`, `stages_standing.sh`, `FROZEN_V2.md`, `run_confirm_v2.sh` | `18_recipe_v2/*`, `summary_confirm.md`, `summary_explore.md` | See `ROUND2.md` |
 | `19_fall_v2` | Why the fall-classification gap, and does round two close it? | `a_attenuation.py`, `PLAN.md`, `make_signals_v2.py`, `run_all_v2.sh`, `combined_tests.py` (one model from all six tests; extra row in the AUC figure) | `19_fall_v2/*` | Gap equals what rank agreement predicts; see `ROUND2.md` |
 | `20_report_v2` | Figures 11–17, summary tables | `fig_causes.py`, `fig_results.py`, `make_tables_v2.py` | `figures/` | — |
+| `22_clinical_information` | Do the round-two signals carry more clinical information than the body-model baseline (the two sets behind `figures/fall_combined/*/prior2_auc_by_test.png`)? | `PLAN.md`, `a_trace_signals.py`, `b_clinical.py`, `c_descriptors.py`, `d_concordance.py` (the fall figure's leave-pair-out procedure with each of 43 clinical variables as the outcome; 2,000 shuffles), `e_statistics.py`, `f_features.py`, `g_figures.py`, `run_all.sh`; clean PYTHONPATH | `22_clinical_information/*`, figures in `figures/22_clinical_information/` | No: mean concordance over 35 clinical variables 0.706 against 0.686, +0.020 [−0.006, +0.048]; no variable differs after correction. See `22_clinical_information/RESULTS.md` |
 
 Translator runs of this round (all `03_translator/run.py`, same architecture and settings as `tr_v2`):
 
