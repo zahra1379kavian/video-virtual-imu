@@ -1,0 +1,9 @@
+Stored replication passed
+check@nominal clips 1040 rows 169958
+people max difference 0.0
+agreement_same_clips_body_model max difference 0.0
+icc_same_clips_body_model max difference 5.720116408314269e-09
+amplitude_same_clips_body_model max difference 1.9029455344821145e-08
+agreement_same_clips_report_pipeline max difference 0.0
+icc_same_clips_report_pipeline max difference 0.0
+amplitude_same_clips_report_pipeline max difference 0.0
