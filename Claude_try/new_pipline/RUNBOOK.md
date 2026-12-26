@@ -5,6 +5,8 @@ Use the original repository, study mounts and software environments. Paths below
 ```bash
 # Run from the repository root
 source Claude_try/new_pipline/env.sh
+mkdir -p 01b_body/private 02_tracker/private 02b_recorder/private 02c_source_check/private 08_stitching/private
+unset PIPE_BRANCH
 ```
 
 The variable `py` selects the feature environment. The variable `gp` selects the GVHMR, PyTorch and WIMUSim environment. The server uses a 32-thread CPU and two TITAN RTX cards. The Mac ran the independent CPU and Metal numerical checks using its local PyTorch installation. Keep the study data on the server. The solver checks use synthetic data and do not require the participant files.
@@ -27,7 +29,7 @@ T0 re-extracts the nominal body signals and checks historical means. All new fea
 
 ### Body-model and tracker experiments
 
-The HTD checkout and supplemental imports live under 01b_body/private. The checkpoint is weights/pvanet.pt there. refine.py verifies the full SHA-256 before use. The tracker wrappers expect the local CoTracker and AllTracker code in the study store, the CoWTracker2 checkout and safetensors under 02_tracker/private and the local ffmpeg executable on PATH.
+The [HTD-Refine checkout](https://github.com/ant-research/HTD-Refine) at revision 2fcd6ddef3c4eb75a636062245f80a0136c09b7e is under 01b_body/private/HTD with supplemental imports in 01b_body/private/pkg. The supplied checkpoint is 01b_body/private/weights/pvanet.pt. Its recorded digest is in 01b_body/checksum. refine.py verifies the full SHA-256 before use. The tracker wrappers expect the local CoTracker and AllTracker code in the study store, the CoWTracker2 checkout and safetensors under 02_tracker/private and the local ffmpeg executable on PATH.
 
 ```bash
 "$gp" 01b_body/refine.py audit
@@ -40,8 +42,11 @@ export PATH="$PWD/02_tracker/private:$PATH"
 "$gp" 02_tracker/bench.py prepare lk
 CUDA_VISIBLE_DEVICES=1 "$gp" 02_tracker/bench.py co all cow
 "$gp" 02_tracker/segment.py
+"$gp" 02_tracker/codec.py
 "$gp" 02_tracker/bench.py score
 ```
+
+The [CoWTracker2 code](https://github.com/facebookresearch/cowtracker2) at revision 92daf71bb53d19567094cc565835834e59cce238 is under 02_tracker/private/cowtracker2. The [weights](https://huggingface.co/facebook/cowtracker2) used here have SHA-256 207ddcc0e8aca0edd618d631d7c1089db079dbadb60d41c1a19b76d73b9d8587. The local FFmpeg executable in that private folder is a link to the imageio-ffmpeg distribution.
 
 The comma-free STIMULI environment variable selects jobs by their single-digit IDs. For example, use separate GPU workers with STIMULI=3012 and STIMULI=54. The 901-frame benchmark reports synthetic position noise, drift, coverage, gain and phase. The empirical Stage A diagnostic is fixed to GVHMR and LK. It does not depend on choosing a benchmark winner. Independent GPU benchmarks and the diagnostic can overlap in time. A failed tracker benchmark disqualifies the tested chain as a validated implementation.
 
@@ -65,6 +70,7 @@ The point rows are current frame index, patch index, previous x and y, current x
 ### Fixed diagnostic and simulation
 
 ```bash
+"$py" 03_measurements/check.py
 "$gp" 04_stage_a/check.py cpu cuda
 for branch in "" recorder; do
     export PIPE_BRANCH="$branch"
@@ -93,6 +99,7 @@ Virtual sensor files in 05_simulation/recorder/private contain acc in m/s² incl
 "$py" 11_evaluation/clinical.py main
 "$py" 11_evaluation/t4.py
 "$py" 11_evaluation/figures.py
+"$py" 11_evaluation/paired.py
 ```
 
 Read 10_extractor/FRAMES.md and 11_evaluation/PROTOCOL.md. The secondary T4 analysis has its own folder. The historical, all-method and T4 comparisons have different intersections. Never combine coefficients from different panels as a paired gain. The three-axis waveform metric estimates one proper rotation on the other half of each same-method sample window. Fixed-axis scores are provided as well. The previously estimated video-to-worn lag is used for training and scoring, never generation. TUG boundaries use the same lag. Existing study feature extraction retains the original matched clip windows.
@@ -112,8 +119,19 @@ PYTHONPATH="$PWD/02b_recorder:$PYTHONPATH" "$gp" 02c_source_check/extended.py
 "$gp" 02c_source_check/coverage.py
 unset PIPE_BRANCH
 "$py" 09_connected/gate.py
+"$py" 11_evaluation/report.py
 ```
 
 The additional-view solver uses step innovations in a local camera fitted to the primary body, with no room-coordinate hand-off. Its outputs follow the manifest in 07_multiview/private/views.csv. The source recheck is separate. It verifies new file paths against the original timing and pixel thresholds. The 02c signals and axis records cover newly verified evaluation clips only. They do not overwrite either branch or the prespecified comparisons.
 
 The T9 gate records prerequisite outcomes. A failed Stage A ends the connected-body path. There is no fitted Stage B model in this run.
+
+
+## Output checks and scope
+
+- For the synthetic solver tests on the Mac, pipe 04_stage_a/check.py and then 07_multiview/check.py to its PyTorch Python with arguments `- cpu mps`. The second test invokes the production implementation only on the server. Each test used 4,096 systems per device. Maximum absolute differences from the double-precision references were below 0.00000156 across server CPU, CUDA, Mac CPU and Metal. The server also checked view dropout, unequal measurements, and axis labels against a constructed solution.
+- The clock threshold change applies to the blind branch with peak at least 0.30 and lag magnitude at most 2.2 seconds. The original refined branch requires a narrow peak of at least 0.30 with lag magnitude at most 0.2 seconds. The wide-versus-narrow diagnostic uses refined rows that have both estimates. Its 63 checks cannot certify the 416 accepted groups. Existing study alignments enter the view inventory with their own uncertainty screen.
+- For T3, the held-out task name selects the model file trained without that task. The frozen predictor always uses all.npz. There are two separately fitted versions. The code for applying the fit reads no worn measurement for generation. Worn data are used for development fits, historical timing and scoring.
+- The 11_evaluation results called stage, uniform and atten without a prefix use the older track cache. Names starting with recorder_ use the tracked original video. The router is rout and the round-two archive is a40v2_oe. Conditions without a shared usable key remain blank. The original T0 script reproduces the historical use of stored posture fields. Its nominal re-extraction tests acceleration and gyroscope substitution. The separate HTD extractor recalculates orientation.
+- T7 verification includes a heading audit for nonoverlapping leave-one-pass-out clips and checks the predictions against the single-view solver. Times in coverage.csv count sensor-site seconds and can overlap across sites. The primary and original-screen supports differ. Reconstructed trajectories are stored in 07_multiview/private and signals in 05_simulation/multi/private. The view manifest takes precedence over any cached files.
+- The offline HTML is rebuilt by 11_evaluation/report.py with Python Markdown and Beautiful Soup. It embeds the scientific figures and includes the 54-feature table. The raw tables and source links use their original relative paths. Update README.md when changing the experiment, since its interpretation and summary tables describe this run.

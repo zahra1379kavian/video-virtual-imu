@@ -18,8 +18,7 @@ t=np.arange(901)/30.
 sine=np.sin(2*np.pi*t[:,None]*freq)
 
 cv2.setNumThreads(1)
-def prepare(k):
-    dx=sine@amplitude(k)
+def texture():
     # first archived development chair rise, mid-recording central trunk crop
     r=vimu.catalog('development').query("task=='sit_to_stand'").iloc[0]
     meta=json.loads((Path(r.real_aligned_imu).parent/'alignment.json').read_text())['imu_camera_maps'][r.camera]
@@ -35,6 +34,11 @@ def prepare(k):
     print('crop',x,y)
     image=frame[y-160:y+160,x-208:x+208].astype(float)
     assert image.shape==(320,416,3)
+    cap.release()
+    return image
+def prepare(k):
+    dx=sine@amplitude(k)
+    image=texture()
     z=np.fft.fft(image,axis=1)
     video=np.empty((len(dx),320,320,3),np.uint8)
     for i,d in enumerate(dx):
@@ -87,6 +91,7 @@ def estimate(method,k):
             chunks=[]
             # Each chunk re-queries estimated positions. No access to ground truth after frame zero.
             pos=points.copy()
+            alive=np.ones(len(pos),bool)
             for a in range(0,900,100):
                 clip=torch.from_numpy(video[a:a+101]).permute(0,3,1,2)[None].float()
                 if method=='co':
@@ -101,7 +106,10 @@ def estimate(method,k):
                     valid=vis[0,:,1].cpu().numpy()[:,y,x]>.1
                     valid[0]=True
                     arr[~valid]=np.nan
-                pos=np.where(np.isfinite(arr[-1]),arr[-1],pos)
+                # Never count a re-query at a stale position as the same point.
+                arr[:,~alive]=np.nan
+                alive&=np.isfinite(arr[-1]).all(1)
+                pos=np.where(alive[:,None],arr[-1],pos)
                 chunks.append(arr[int(a>0):])
                 print(method,a,flush=True)
             pred=np.concatenate(chunks)
@@ -133,6 +141,9 @@ def score():
                     y,n=f['delta'][:,0],f['count']
             else:
                 a=np.load(P/f'{name}{k}.npy')[:,:,0]
+                if name in ('all','co'):
+                    for j in range(100,900,100):
+                        assert not np.isfinite(a[j+1:,~np.isfinite(a[j])]).any(), 'stale point at block boundary'
                 n=np.isfinite(a).sum(1)
                 y=np.nanmedian(a,1)
             coverage=n>=4

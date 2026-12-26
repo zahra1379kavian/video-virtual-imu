@@ -4,18 +4,38 @@ import pandas as pd,numpy as np
 from common import ROOT,save,colors,plt
 from clinical import ENTRIES,CAND
 H=Path(__file__).resolve().parent
-LABELS={
-'walking':['Speed','Cadence','Step time','Stride time','Step time SD','Step time CV','Stride time SD','Stride time CV','Double support (%)','Stride length','Harmonic ratio','Acceleration RMS','Step regularity','Stride regularity'],
-'tug':['Total duration','Chair rise','Outward walk','180° turn','Return walk','Turn and sit','Peak turn speed','Mean turn speed','Turn step count'],
-'sit_to_stand':['Five rises','Rising duration','Lowering duration','Peak vertical speed','Power','Relative power','Peak trunk angular speed'],
-'turn_360':['Duration','Peak angular speed','Mean angular speed','Step count']}
-SWAY=['RMS ML','RMS AP','RMS horizontal','Path length','Range ML','Range AP','Centroid frequency ML','Centroid frequency AP','Jerk cost','Ellipse area']
-LABELS.update(sway_eyes_closed=SWAY,sway_eyes_open=SWAY)
+WALK={'gait_speed':'Speed','cadence':'Cadence','step_time':'Step time','stride_time':'Stride time',
+      'step_time_sd':'Step time SD','step_time_cv':'Step time CV','stride_time_sd':'Stride time SD',
+      'stride_time_cv':'Stride time CV','double_support_percent':'Double support (%)','stride_length':'Stride length',
+      'harmonic_ratio':'Harmonic ratio','gait_acceleration_rms':'Acceleration RMS',
+      'step_regularity':'Step regularity','stride_regularity':'Stride regularity'}
+TURN={'turn_peak_angular_speed':'Peak angular speed','turn_mean_angular_speed':'Mean angular speed','turn_step_count':'Step count'}
+TUG={'tug_total_duration':'Total duration','tug_chair_rise_duration':'Chair rise',
+     'tug_outward_walk_duration':'Outward walk','tug_180_turn_duration':'180° turn',
+     'tug_return_walk_duration':'Return walk','tug_chair_turn_and_sit_duration':'Turn and sit',
+     **{k:'Turn '+v.lower() for k,v in TURN.items()}}
+CHAIR={'five_rise_duration':'Five rises','rising_duration':'Rising duration','lowering_duration':'Lowering duration',
+       'sit_to_stand_peak_vertical_velocity':'Peak vertical speed','sit_to_stand_mean_concentric_power':'Power',
+       'relative_sit_to_stand_mean_concentric_power':'Relative power','rising_peak_trunk_angular_speed':'Peak trunk angular speed'}
+SWAY={'sway_acceleration_rms_ML':'RMS ML','sway_acceleration_rms_AP':'RMS AP',
+      'sway_acceleration_rms_horizontal':'RMS horizontal','sway_acceleration_path_length':'Path length',
+      'sway_acceleration_range_ML':'Range ML','sway_acceleration_range_AP':'Range AP',
+      'sway_centroidal_frequency_ML':'Centroid frequency ML','sway_centroidal_frequency_AP':'Centroid frequency AP',
+      'sway_extended_lumbar_acceleration_duration_normalized_jerk_cost':'Jerk cost','sway_acceleration_ellipse_95_area':'Ellipse area'}
+LABELS=dict(walking=WALK,tug=TUG,sit_to_stand=CHAIR,turn_360={'turn_duration':'Duration',**TURN},
+            sway_eyes_open=SWAY,sway_eyes_closed=SWAY)
+assert {(g,k) for g,features in LABELS.items() for k in features}==set(ENTRIES)
+def count_label(n):return str(int(n)) if pd.notna(n) and n>0 else '—'
 GROUPS={'walking':'Walk','tug':'TUG','turn_360':'360° turn','sit_to_stand':'Chair rise','sway_eyes_closed':'Eyes closed','sway_eyes_open':'Eyes open'}
 keys=['group','feature']
 def table(file):
     df=pd.read_csv(H/file)
     assert df.groupby('method').size().eq(54).all()
+    assert ((df['keys']==0)|(df['keys']==df.expected)).all()
+    assert df[['icc','icc_lo','icc_hi']].abs().max().max()<=1.05
+    if file=='same.csv':
+        assert df.strong.dtype==bool and df.strong.notna().all()
+        assert df.loc[df.strong,'n'].ge(20).all()
     return df
 def plot(same,whole,groups,file):
     index=[]; labels=[]; gaps=[]
@@ -24,7 +44,7 @@ def plot(same,whole,groups,file):
         assert len(a)==len(LABELS[group])
         gaps.append(len(index))
         index+=a
-        labels+=LABELS[group]
+        labels+=[LABELS[g][f] for g,f in a]
     n=len(index)
     def get(tab,method):
         return tab[tab.method.eq(method)].set_index(keys).loc[index]
@@ -50,7 +70,7 @@ def plot(same,whole,groups,file):
             ax.hlines(y+.22,x[metric+'_lo'],x[metric+'_hi'],color=colors[0],lw=1.15)
             ax.scatter(x[metric],y+.22,s=19,color=colors[0],label='Recorder A')
             if j==0:
-                ax.set_yticks(y,[label+'   '+(str(int(count)) if count else '—') for label,count in zip(labels,x.n)],fontsize=11)
+                ax.set_yticks(y,[label+'   '+count_label(count) for label,count in zip(labels,x.n)],fontsize=11)
                 ax.legend(fontsize=10,ncol=2,loc='upper center',bbox_to_anchor=(.45,-.04))
         else:
             ax.scatter(x.worn_cfs,y-.18,s=23,marker='+',color=colors[1],label='Worn clips')

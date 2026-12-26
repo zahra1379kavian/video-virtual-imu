@@ -1,0 +1,9 @@
+method,0,1,2,3,4,5
+all,False,False,False,False,False,False
+all_lk,True,False,False,False,False,False
+co,False,False,False,False,False,False
+co_lk,True,False,False,False,False,False
+cow,True,False,False,False,False,False
+cow_lk,True,False,False,False,False,False
+lk,True,False,False,False,False,False
+segment_lk,True,False,False,False,False,False

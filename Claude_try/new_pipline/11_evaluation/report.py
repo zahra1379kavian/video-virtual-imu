@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 import markdown
 import pandas as pd
 import numpy as np
-from figures import GROUPS,LABELS,ENTRIES
+from figures import GROUPS,LABELS,ENTRIES,count_label
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/'figures'/'report.html'
 
@@ -46,11 +46,14 @@ div.wide{overflow:visible}td,th{padding:.28em;font-size:8pt}}
 def scorecard():
     d=pd.read_csv(ROOT/'11_evaluation/scorecard.csv')
     assert list(zip(d.group,d.feature))==ENTRIES and d.method.eq('recorder_stage').all()
+    assert d.strong.dtype==bool and d.strong.notna().all()
+    assert d.loc[d.strong,'n'].ge(20).all()
+    assert (d.loc[d.strong,'keys']==d.loc[d.strong,'expected']).all()
     out=['''<section id="scores"><h2 id="all-features">All 54 movement features</h2>
-<p>Green rows satisfy the strong agreement criteria for matched clips. The table gives the minimum paired sample size across keys, pointwise 95% intervals, average magnitude ratio, and associations with the Clinical Frailty Scale (CFS). A dash marks a missing estimate. The last two columns use the whole worn recording where available.</p>
+<p>This exploratory comparison uses 35 people outside fitting, all previously studied. Keys shows the count scored over the count planned. Green rows satisfy the strong agreement criteria for matched clips. The table gives the minimum paired sample size across keys, pointwise 95% intervals, average magnitude ratio, and associations with the Clinical Frailty Scale (CFS). A dash marks a missing estimate. The last two columns use the whole worn recording where available.</p>
 <input id="strong" type="checkbox"><label for="strong"> Show only features with strong agreement</label>
 <div class="wide"><table><thead><tr>''']
-    for col in ['Measure','n','ρ (95% CI)','ICC (95% CI)','Ratio','CFS, virtual','CFS, worn','Full n','Full ρ']:
+    for col in ['Measure','n','Keys','ρ (95% CI)','ICC (95% CI)','Ratio','CFS, virtual','CFS, worn','Full n','Full ρ']:
         out.append('<th>'+col+'</th>')
     out.append('</tr></thead><tbody>')
     def val(x):return f'{x:.3f}' if np.isfinite(x) else '—'
@@ -60,9 +63,10 @@ def scorecard():
         return val(x)+(f' ({lo:.2f}, {hi:.2f})' if np.isfinite(lo+hi) else '')
     for group,g in d.groupby('group',sort=False):
         assert len(g)==len(LABELS[group])
-        for i,(name,row) in enumerate(zip(LABELS[group],g.itertuples())):
-            fields=[GROUPS[group]+' · '+name,str(row.n or '—'),ci(row,'rho'),ci(row,'icc'),val(row.ratio),
-                    val(row.cfs),val(row.worn_cfs),str(row.whole_n or '—'),val(row.whole_rho)]
+        for row in g.itertuples():
+            name=LABELS[group][row.feature]
+            fields=[GROUPS[group]+' · '+name,count_label(row.n),f'{row.keys}/{row.expected}',ci(row,'rho'),ci(row,'icc'),val(row.ratio),
+                    val(row.cfs),val(row.worn_cfs),count_label(row.whole_n),val(row.whole_rho)]
             out.append('<tr class="'+('good' if row.strong else 'other')+'">'+''.join('<td>'+v+'</td>' for v in fields)+'</tr>')
     return ''.join(out)+'</tbody></table></div></section>'
 def render():
@@ -86,7 +90,7 @@ def render():
             a.replace_with(img)
     html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video and worn IMUs | Research results</title><style>'+CSS+'</style><body><main>'+str(doc)+scorecard()+'</main></body></html>'
     output=BeautifulSoup(html,'html.parser')
-    assert not re.search(r'Sub\d{3}|/home/|/Data/',output.get_text())
+    assert not re.search(r'Sub\d{3}|/home/|/Data/',re.sub(r'data:image/png;base64,[a-zA-Z0-9+/=]+','',html))
     assert len(output.select('#scores tbody tr'))==54
     assert all(output.find(id=a['href'][1:]) for a in output.find_all('a',href=True) if a['href'].startswith('#'))
     assert all(x['src'].startswith('data:image/png;base64,') for x in output.find_all('img'))

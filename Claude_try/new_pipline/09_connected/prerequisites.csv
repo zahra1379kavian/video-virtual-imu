@@ -1,0 +1,7 @@
+test,passed,required,met
+T2   Segment LK,1,6,False
+T2   Eligible trackers,0,1,False
+T3   Cached,45,80,False
+T3   Recorder,45,80,False
+T4   Features,0,4,False
+T5   Orientation,2,2,True

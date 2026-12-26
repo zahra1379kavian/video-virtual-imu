@@ -2,11 +2,11 @@
 
 **Study results · 25 December 2026 · Exploratory analysis**
 
-[Open the offline report](figures/report.html) · [54-feature scorecard](11_evaluation/scorecard.csv) · [Reproduction guide](RUNBOOK.md) · [Original design](PIPELINE.md)
+[Open the offline report](figures/report.html) · [54-feature scorecard](11_evaluation/scorecard.csv) · [Reproduction guide](RUNBOOK.md) · [Original design](PIPELINE.md) · [Review decisions](REVIEW_NOTES.md)
 
 **Keep the previous methods as benchmarks.** The proposed weighting improved trunk acceleration at 1–3 Hz relative to GVHMR. It did not consistently beat simple track replacement, and it fell behind both previous pipelines on standing. Nine movement features agreed strongly with the worn sensors on matched clips. **All nine had identical rank and absolute agreement with GVHMR alone.** The translation correction preserved these strengths without adding to them.
 
-This run produced 15-site virtual signals for 1,040 clips. It tested Stage A as a diagnostic and applied the stopping rules. T3 and T4 failed, so the connected-body Stage B was withheld. The available rig failed the room-position check. Additional cameras were tested for local motion and coverage. There is no validated camera hand-off or reconstructed continuous walk.
+This run produced 15-site virtual signals for 1,040 clips. It tested Stage A as a diagnostic and applied the stopping rules. T2, T3 and T4 failed, so the connected-body Stage B was withheld. The available rig failed the room-position check. Additional cameras were tested for local motion and coverage. There is no validated camera hand-off or reconstructed continuous walk.
 
 ## Agreement with worn IMUs
 
@@ -116,7 +116,26 @@ The acceleration gain over matched smoothing was +0.261 [0.206, 0.309] using a 9
 
 ### T2 · Tracker performance
 
-TRACKER_RESULTS
+**No tested tracker passed a moving stimulus under the joint criteria.** All eight methods had sufficient point coverage throughout. Six passed the static trial only. Both the benchmark and the added safeguards against unmodeled step errors and spurious tones gave the same decision. At 0.01 pixels per tone, even the largest fitted gain among the tested methods and frequencies was 0.732, below 0.90. At one pixel per tone, high position correlation could coexist with step noise above 0.03 pixels per frame.
+
+| One-pixel trial | Position r | Fitted noise in px/frame | Linear drift over 30 s in px | Gain range |
+|---|---:|---:|---:|---:|
+| LK | 0.9996 | 0.060 | 0.017 | 0.995–1.002 |
+| AllTracker | 0.9403 | 0.182 | 1.433 | 0.868–0.938 |
+| CoTracker3 | 0.9903 | 0.068 | 0.720 | 0.983–1.008 |
+| [CoWTracker2](https://github.com/facebookresearch/cowtracker2) | 0.9996 | 0.053 | 0.009 | 0.973–0.998 |
+| CoWTracker2 with template LK | 0.9996 | 0.059 | 0.005 | 0.999–1.002 |
+| Segment LK | 0.9993 | 0.051 | 0.108 | 0.971–1.002 |
+
+Adding first-template LK to the other two learned trackers also produced about 0.059 pixels per frame of fitted noise. The fixed GVHMR plus segment LK run therefore remains exploratory. No task-specific tracker selection was used.
+
+The benchmark imposed horizontal translation on one study texture for 30 seconds, with five simultaneous frequencies from 0.1 to 6 Hz at each of three amplitudes, plus static, fast and mixed-motion trials. It used a 320 × 320 crop at native pixel spacing, 30 Hz HEVC and approximate recorder bits per pixel. The segment LK test uses a square seed mask and the last estimated shift in place of the real pose initialization. It exercises the motion calculation without validating mesh registration.
+
+A supplementary check projected the smallest imposed displacement onto the derivative of the known original texture. At 6 Hz the fitted amplitude was 0.0100 pixels before rounding, 0.00794 after rounding and 0.00085 after encoding and decoding, with −1.4° phase relative to the input. At 0.1 Hz the decoded amplitude was 0.00561 with −16.8° phase. Allowing linear brightness and contrast changes barely affected the in-phase component. This shows that the test video itself attenuated the signal seen by this estimator. It does not establish what all algorithms could recover on other textures or recordings.
+
+[Small-motion input check](02_tracker/codec.png)
+
+[Tracker protocol](02_tracker/PROTOCOL.md) · [Results by stimulus and frequency](02_tracker/bench.csv) · [Encoding diagnostics](02_tracker/codec.csv)
 
 [Known-motion tracking error and gain](02_tracker/bench.png)
 
@@ -132,3 +151,111 @@ The primary inventory yielded 997 original-recorder views for 1,040 clips. The o
 
 [Effect of recovering additional recorder files](02c_source_check/coverage.png)
 
+### T3 · Can uncertainty choose the better source across tasks?
+
+**No, under the specified test.** Each fold fits the mounting rotations and error functions on four tasks from the five development people. The fifth task is scored on other people. Of 80 task × region × band comparisons, **45 passed with cached LK and 45 with the recorder rerun**. The rule required all comparisons to be within 0.02 of the stronger of GVHMR and uniform tracks, with a positive lower bound over GVHMR in each fast trunk and arm band. Recorder Stage A passed all 16 standing comparisons, seven in walking, eight in TUG, nine in 360° turning and five in chair rise. On chair-rise arms at 3–6 Hz it fell 0.218 below the better control.
+
+On the same well-supported recorder windows, the supplementary analysis removed fit residual and ambiguity together, then refit with speed and point count retained. Their inclusion improved within-region discrimination of when tracks beat the body. ROC AUC increased from 0.565 to 0.588 at 1–3 Hz and from 0.563 to 0.615 at 3–6 Hz. The gains were +0.023 [0.017, 0.029] and +0.052 [0.042, 0.063]. Slow-band improvement was uncertain. Absolute log error-ratio discrepancies **increased** in all bands. The diagnostics helped rank measurements, but the fitted error sizes gave poor weights. Comparing the cached run directly with the recorder run does not isolate this effect because the inputs, support and taper also differ.
+
+[Image scale and site support](03_measurements/recorder/support.png)
+
+[Body error and attenuation by region](03b_uncertainty/recorder/uncertainty.png)
+
+[Quality diagnostics with and without point residuals and ambiguity](03b_uncertainty/recorder/quality_check.png)
+
+[Held-task correlation changes relative to GVHMR](03b_uncertainty/recorder/held_task.png)
+
+[Original T3](03b_uncertainty/gate.csv) · [Recorder T3](03b_uncertainty/recorder/gate.csv) · [Point diagnostic comparison](03b_uncertainty/recorder/quality_check.csv)
+
+### Stage A and simulation · What was implemented
+
+1. Use locally fitted camera axes and scale, subtract background flow and convert image steps to metric increments, including the scale-change term. Accumulate the discrepancy from projected body motion. The synthetic perspective test recovered a 1 mm, 4 Hz displacement with cumulative numerical error below 10⁻¹⁰ m. This checks the formula in an ideal case. Reseeded points measure relative steps and do not provide drift-free absolute segment positions.
+2. Fit error scales by region, direction and approximate band. Use nonnegative effects of track diagnostics in log squared error, then combine the sources by inverse estimated error. The sources share a pose estimate, so the independence assumption is approximate. Support tapers through gaps. Weight changes themselves contribute 0.003–0.031 m/s² RMS by task, compared with 0.034–0.166 m/s² for the full in-plane update.
+3. The printed correction penalty alone would preserve unsupported motion along the view normal. To implement the stated attenuation, add an explicit zero-motion penalty above 1 Hz and fit the suppression fraction on development data. Apply the same attenuation in both controls. This is a per-site, per-band approximation. The [equation and controls](04_stage_a/PROTOCOL.md) and [measurement assumptions](03_measurements/BRANCH.md) are recorded separately.
+4. Keep nominal sensor placement. Pool the round-two rotation fit across movements to use one constant rotation per site, avoiding a task-selected mount. Use WIMUSim for the acceleration increment from each corrected trajectory with fixed orientation. Verify against the independent rotated second derivative clip by clip. Save mounted acceleration including gravity, angular velocity, quaternion, position corrections, per-band weights and dominant axis sources. Dominant-axis flags describe the local displacement update before final filtering and differentiation. They cannot uniquely assign each final acceleration sample or gravity to a source.
+
+The refinement takes no movement label. The existing study catalog, accepted clock screen and feature extractor are task-aware. The clock screen uses the walking exception in the design. This run therefore establishes the behavior of a task-independent refinement inside the existing study workflow. It does not demonstrate end-to-end operation on unlabelled video.
+
+[Example of sensor support, position correction and real versus virtual acceleration](04_stage_a/example.png)
+
+[Track dominance by band and body region](04_stage_a/flags.png)
+
+[Change from calibrated acceleration by task](05_simulation/recorder/simulation.png)
+
+### T4 and T5 · Clinical targets and orientation
+
+- **Standing failed.** Mean ρ over 20 entries was 0.367 versus 0.310 for GVHMR. The change was +0.056 [−0.034, +0.167]. The report reached 0.605, leaving a −0.238 difference [−0.368, −0.108], outside the 0.05 allowance.
+- **Chair-rise peak vertical velocity failed.** ICC was 0.302 versus 0.306 for GVHMR in 22 people. The change was −0.004 [−0.025, +0.015]. The magnitude ratio was 0.771. The planned ICC target was above 0.43.
+- **Preservation.** No observed entry with baseline ρ ≥ 0.75 lost more than 0.05. The full panel cannot certify preservation on gait speed or stride length because too few clips matched round two. The [supplementary T4 comparison](11_evaluation/t4/same.csv) restricts the panel to the methods requested for T4 plus calibration and recovers all 48 estimable entries. Preservation held, standing was unchanged and chair velocity ICC remained low at 0.360 in 31 people. Gait speed and stride length ranked reasonably (0.802 and 0.820, minimum n = 28), with ICC 0.699 and 0.628 and magnitude ratios 1.103 and 1.133.
+- **Orientation passed.** All 1,040 simulated gyroscopes and quaternions were identical to calibration alone. All eight evaluable turning entries had zero rank change. This verifies invariance, including the weak 3–6 Hz trunk gyroscope correlation of 0.051. The first extraction attempt mixed mounted axes and anatomical axes. After [diagnosing the mismatch](10_extractor/FRAMES.md), the known constant mount was inverted for the nominal-axis extractor and world-frame equivalence checked. Thus calibration alone and GVHMR produce identical features by construction. Mounted waveforms remain separate.
+
+[Feature agreement versus the body model and report](11_evaluation/comparison.png)
+
+[Target comparisons](11_evaluation/contrasts.csv) · [Gyroscope check](11_evaluation/gyro_guard.csv) · [Turning check](11_evaluation/turning.csv)
+
+### T6 and T7 · What the other cameras add
+
+The requested looser clock screen used peak separation of 0.12, or 0.04 for walking, instead of 0.15 and 0.05. It retained 416 camera groups versus 394. On the subset with two offset estimates the original screen had 59/59 within 10 ms. The relaxation added four checked cases, three within 10 ms and one differing by 498 ms. This compares wide and narrow offsets on refined rows using the same videos. It cannot validate each blind estimate against a separate clock. Previously aligned study views are retained under both screens.
+
+There was no measured lens or room calibration. Rerunning GVHMR on both views of five eligible development pairs from two people gave median joint discrepancies of **0.446–1.599 m** in the assumed rig, well above 0.05 m. Even hip-centred discrepancies were 0.062–0.431 m. These combine geometry, sampling, timing and body-estimation error. Per T6, the full per-camera room reconstruction and position fusion were dropped. T7 uses local motion anchored to one primary body.
+
+[Clock consistency](06_clocks/clock.png)
+
+[Between-view joint discrepancies](06_clocks/geometry.png)
+
+**T7 failed.** Both clock settings gave 922 multiview solutions among 995 evaluation clips with candidate views. Another 37 lacked primary support and 36 lacked a usable additional fit. Single-view reduction was verified against the saved position changes, axis flags and accelerations. Each comparison below uses identical windows within its own clock setting.
+
+| Relaxed screen | People | Single → multiple | Ratio, single → multiple | Paired gain, 95% interval |
+|---|---:|---:|---:|---:|
+| Walking-direction trunk acceleration, 1–3 Hz | 23 | 0.474 → 0.482 | 0.944 → 0.948 | +0.008 [0.004, 0.012] |
+| Walking-direction trunk acceleration, 3–6 Hz | 23 | 0.080 → 0.086 | 2.067 → 2.089 | +0.006 [0.001, 0.013] |
+| Anterior-posterior sway RMS, mean ρ over both eye conditions | 15 | 0.170 → 0.207 | 1.008 → 1.064 | +0.038 [−0.014, 0.140] |
+| Far wrist in 360° turns | 1 | Insufficient data | — | — |
+
+Walking used 310 clips and 1,825 site-seconds. Heading alignment for scoring excluded the evaluated pass. The 1–3 Hz result remained below 0.50 and below the attenuation-only result of 0.492. Under the original screen it rose from 0.469 to 0.478 on 288 clips and 1,721 site-seconds. The paired standing subset had 30 clips with median lumbar coverage 99.5%. Both screens gave the same standing comparison. In turning, 32 people had some paired wrist visibility, three had 2.5 contiguous seconds and only one met the additional far-side duration rule. None met both duration rules under the original screen. No inference about far-side improvement is possible.
+
+[Multiview change in agreement](07_multiview/gain.png)
+
+[Motion-only method](07_multiview/PROTOCOL.md) · [Comparisons](07_multiview/results.csv) · [Walking coverage](07_multiview/walking_support.csv) · [Wrist coverage](07_multiview/wrist_support.csv) · [Standing coverage](07_multiview/standing_support.csv)
+
+### T8 · Longer observation and stride variability
+
+**The pooled worn-sensor estimate reached the 0.50 point target.** This test detected strides on the full worn recording, then retained complete cycles within visible straight segments with no gaps crossed. It used all 40 people and averaged left and right ranks for the CFS comparison. Full-recording SDs matched the archived full values for all 35 with stored results.
+
+| Worn stride-time SD | People | Median cycles per side | CFS ρ [95% interval] | Ratio to full SD |
+|---|---:|---:|---:|---:|
+| Full worn recording | 40 | 152.5 | 0.635 [0.364, 0.811] | 1.000 |
+| Pool complete visible cycles | 40 | 72 | 0.590 [0.327, 0.776] | 1.006 |
+| Median of individual visible-window SDs | 32 | 70 | 0.305 [−0.039, 0.604] | 0.616 |
+
+The lower bound for pooled cycles was below 0.50. Shrinking the intervals, including clock-overlay estimates, or bridging short gaps changed the point estimate to 0.588, 0.589 and 0.583, respectively. Pooling includes across-pass differences and depends here on full-recording event detection. This is evidence for investigating pooled cycles, with no demonstration yet that a video system detects those cycles accurately.
+
+[Visible cycle counts and CFS association](08_stitching/stitching.png)
+
+### T9 · Connected body
+
+The [prerequisite check](09_connected/prerequisites.csv) records why the connected-body model was withheld. T3 and T4 fail even if the tracker criterion is set aside. The four T4 items shown below are completeness, preservation across the entire panel, standing and chair velocity. The supplementary panel passed the first two only. The analysis of Stage A describes a fixed diagnostic. There is no Stage B performance estimate.
+
+[Required checks by test](09_connected/prerequisites.png)
+
+### T10 · Missing features and phase detection
+
+Before restricting to the all-method sample, 43 of 54 entries had some matched output for at least 30 of 40 people. This screen measures availability, independently of agreement.
+
+- Only one of 38 chair-rise participants had eligible power metadata. No paired power or relative power was returned. Height and chair-height inputs were missing or ineligible for 37.
+- Five worn participants and zero Stage A participants had enough same-side cycles and valid timing in a usable walking window for regularity.
+- No TUG clip yielded the full required sequence even for the worn extractor. Only three people had a detected complete lowering on worn clips, one virtually. Turn-and-sit was paired for one person.
+- Compared with worn algorithm phases, the TUG 180° turn overlapped by at least 50% for 32 people. The corresponding count was 22 for rise and 22 for return walking. Median participant overlap scores including unmatched phases were 0.912, 0.770 and 0.516, respectively. This is agreement between two extractor outputs. Manual annotations were not used to establish true boundaries.
+
+[Phase detection and boundary errors](10_extractor/phases.png)
+
+[Availability for every method](10_extractor/availability.csv) · [Extractor checks](10_extractor/eligibility.csv) · [Phase table](10_extractor/phases.csv)
+
+## Interpretation and priorities
+
+1. Retain the simpler baseline for timing and turning while testing it in new people. Report availability with agreement, especially for repeated chair rises and turns.
+2. Investigate how to estimate the **size** of tracking and depth errors, including shared body errors, before adding body constraints. The ranking gains alone did not justify the proposed weights. Strong attenuation can reduce error while losing real motion.
+3. For gait variability, test pooled, independently detected complete cycles against worn cycles using identical eligibility rules. Acquire measured camera geometry for any future position hand-off. Restore chair metadata and verify TUG boundaries against annotations before claiming power or total time.
+4. Keep the development decisions fixed for a new cohort. This exploratory run cannot establish accuracy outside the current study.
+
+The [runbook](RUNBOOK.md) maps files to commands. Each numbered folder contains code, aggregate results and local plots. Review notes record Claude's pre-execution feedback on the relevant code, including issues addressed in later revisions. Tracker and body benchmarks ran concurrently with independent, fixed diagnostic checks. No tracker or body result was used to retune the diagnostic. The server processed the study files on CPU and both TITAN RTX cards. Mac CPU and Metal GPU checks used synthetic equations. Fitted models, original data and participant-level signals remain local.
