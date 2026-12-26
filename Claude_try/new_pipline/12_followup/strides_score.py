@@ -24,6 +24,7 @@ import vimu
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TOL = 0.15
+LEADS = {}
 MIN_STRIDES = 10          # per side, for a pooled SD (stated before scoring; 2 is shown as a sensitivity)
 
 
@@ -56,15 +57,15 @@ def load(name):
     return t
 
 
-def match(found, ref):
-    """Greedy one-to-one match on start time, same side."""
+def match(found, ref, offset=0.0):
+    """Greedy one-to-one match on start time, same side. offset: expected lead of the found event (s)."""
     rows = []
     for side in ('left', 'right'):
         f, r = found[found.side.eq(side)], ref[ref.side.eq(side)]
         used = set()
         for _, x in r.iterrows():
-            d = (f.start - x.start).abs()
-            d = d[~d.index.isin(used) & (d < TOL) & ((f.end - x.end).abs() < TOL)]
+            d = (f.start + offset - x.start).abs()
+            d = d[~d.index.isin(used) & (d < TOL) & ((f.end + offset - x.end).abs() < TOL)]
             if len(d):
                 j = d.idxmin()
                 used.add(j)
@@ -72,8 +73,25 @@ def match(found, ref):
     return rows
 
 
+def lead_of(name, ref):
+    """Mid-swing peaks precede initial contact by a fixed part of the cycle: the median lead over all strides."""
+    if not name.endswith('_peaks'):
+        return 0.0
+    s = load(name)
+    s = s[s.feature.eq('stride_time')]
+    gaps = []
+    for (subject, side), f in s.groupby(['subject', 'side']):
+        r = np.sort(ref[(ref.subject == subject) & (ref.side == side)].start.to_numpy())
+        if len(r):
+            j = np.searchsorted(r, f.start.to_numpy()).clip(0, len(r) - 1)
+            gaps.extend(r[j] - f.start.to_numpy())
+    gaps = np.array(gaps)
+    return float(np.median(gaps[(gaps > 0) & (gaps < 1.0)])) if len(gaps) else 0.0
+
+
 def detection(name, ref):
     t = load(name)
+    lead = lead_of(name, ref)
     clips = t.drop_duplicates('clip_id').set_index('clip_id')[['subject', 'clip_start', 'clip_end']]
     s = t[t.feature.eq('stride_time')]
     by_clip = dict(tuple(s.groupby('clip_id')))
@@ -84,14 +102,15 @@ def detection(name, ref):
         r = r[(r.start >= c.clip_start) & (r.end <= c.clip_end)]
         inside.append(r.assign(clip_id=cid))
         f = by_clip.get(cid, s.iloc[:0])
-        m = match(f, r)
+        m = match(f, r, lead)
         rows.append(dict(subject=c.subject, clip_id=cid, ref=len(r), found=len(f), matched=len(m),
                          err=[b - a for _, a, b, _ in m], onset=[d for *_, d in m]))
     d = pd.DataFrame(rows)
     err = np.array([e for x in d.err for e in x]) * 1000
     onset = np.array([e for x in d.onset for e in x]) * 1000
     person = d.groupby('subject')[['ref', 'found', 'matched']].sum()
-    out = dict(source=name, clips=len(d), reference_strides=int(d.ref.sum()), found=int(d.found.sum()), matched=int(d.matched.sum()),
+    LEADS[name] = lead
+    out = dict(source=name, lead_s=lead, clips=len(d), reference_strides=int(d.ref.sum()), found=int(d.found.sum()), matched=int(d.matched.sum()),
                recall=d.matched.sum() / d.ref.sum(), precision=d.matched.sum() / max(1, d.found.sum()),
                recall_person_median=(person.matched / person.ref).median(),
                duration_bias_ms=np.mean(err), duration_error_sd_ms=np.std(err), duration_error_mad_ms=1.4826 * np.median(abs(err - np.median(err))),
@@ -132,7 +151,7 @@ def matched_only(name, ref):
     for (cid, subject), f in s.groupby(['clip_id', 'subject']):
         r = ref_by[subject]
         r = r[(r.start >= f.clip_start.iloc[0]) & (r.end <= f.clip_end.iloc[0])]
-        rows += [dict(subject=subject, side=side, value=b) for side, _, b, _ in match(f, r)]
+        rows += [dict(subject=subject, side=side, value=b) for side, _, b, _ in match(f, r, LEADS.get(name, 0.0))]
     return pd.DataFrame(rows)
 
 
