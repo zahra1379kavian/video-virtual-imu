@@ -1,0 +1,32 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/concurrent/futures/process.py", line 246, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/lib/python3.10/concurrent/futures/process.py", line 205, in _process_chunk
+    return [fn(*args) for args in chunk]
+  File "/usr/lib/python3.10/concurrent/futures/process.py", line 205, in <listcomp>
+    return [fn(*args) for args in chunk]
+  File "/home/zkavian/video-virtual-imu/Claude_try/new_pipline/01b_body/audit.py", line 17, in check
+    assert np.all(np.diff(c['mot_times'])>0) and c['mot_times'][0]<=c['video_t'][0] and c['mot_times'][-1]>=c['video_t'][-1]
+AssertionError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/zkavian/video-virtual-imu/Claude_try/new_pipline/01b_body/audit.py", line 24, in <module>
+    with ProcessPoolExecutor(12) as p: data=pd.DataFrame(p.map(check,vimu.catalog().to_dict('records')))
+  File "/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/pandas/core/frame.py", line 847, in __init__
+    data = list(data)
+  File "/usr/lib/python3.10/concurrent/futures/process.py", line 575, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+AssertionError

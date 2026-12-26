@@ -1,0 +1,60 @@
+/home/zkavian/video-virtual-imu/Claude_try/new_pipline/01_coverage/run.py:135: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  ax.boxplot([valid.loc[valid.camera==n,key] for n in names],vert=False,labels=[f'{n} ({(valid.camera==n).sum()})' for n in names],medianprops={'color':colors[1]})
+/home/zkavian/video-virtual-imu/Claude_try/new_pipline/01_coverage/run.py:135: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  ax.boxplot([valid.loc[valid.camera==n,key] for n in names],vert=False,labels=[f'{n} ({(valid.camera==n).sum()})' for n in names],medianprops={'color':colors[1]})
+              median  count
+camera                     
+bridged          NaN      0
+ch1        88.616667     40
+ch2        62.683333     40
+ch3        36.416667     40
+ch4        27.466667     40
+ch5       177.283333     40
+eroded           NaN      0
+union            NaN      0
+with OCR         NaN      0 count    360.000000
+mean     354.704446
+std       20.638965
+min      243.320364
+25%      359.777754
+50%      359.984772
+75%      359.984772
+max      359.992584
+Name: record_s, dtype: float64
+           count      mean       std  ...       50%       75%       max
+clock                                 ...                              
+body OCR    28.0  0.000000  0.000000  ...  0.000000  0.000000  0.000000
+ocr          1.0  0.000000       NaN  ...  0.000000  0.000000  0.000000
+reference   40.0  0.000000  0.000000  ...  0.000000  0.000000  0.000000
+track       11.0  0.000286  0.030255  ... -0.002683  0.023035  0.046053
+
+[4 rows x 8 columns] conflict
+False    153
+Name: count, dtype: int64
+           n  left  right  ...  longest_s  max_bilateral  five
+camera                     ...                                
+bridged   40  74.0   68.0  ...   4.031450            2.0     9
+ch1       35  21.0   25.0  ...   2.300000            1.0     0
+ch2       37   7.0   11.0  ...   1.800000            0.0     0
+ch3       27   0.0    0.0  ...   1.033333            0.0     0
+ch4       14   0.5    0.5  ...   1.550000            0.0     0
+ch5       40  46.5   37.0  ...   3.378425            2.0     3
+eroded    40  71.0   66.0  ...   4.031450            2.0     8
+union     40  73.5   68.0  ...   4.031450            2.0     9
+with OCR  40  73.5   68.5  ...   4.031450            2.0     9
+
+[9 rows x 8 columns] camera    status  
+bridged   proxy       40
+ch1       no clock     5
+          ok          35
+ch2       no clock     3
+          ok          37
+ch3       no clock    13
+          ok          27
+ch4       no clock    26
+          ok          14
+ch5       ok          40
+eroded    proxy       40
+union     proxy       40
+with OCR  proxy       40
+dtype: int64
