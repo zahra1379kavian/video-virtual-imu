@@ -1,0 +1,7 @@
+# Extraction audit
+
+The first mounted extraction mixed the local calibrated sensor frame with the study extractor's nominal anatomical axes. Among other effects, the chair-rise velocity feature became unavailable on almost all round-two clips. The full matching table from this failed check remains in 11_evaluation/mounted. The extractor calls virtual_mount to declare nominal axes and reads pitch and sagittal gyroscope directly. Use the known inverse sensor change of basis before calling this extractor. This preserves world specific force and the archived nominal orientation. It makes calibration alone identical to nominal body for features by construction. Keep mounted signals for all waveform comparisons, including fixed-axis scores. Check for a constant proper rotation for each sensor, time alignment and forward equivalence on every clip. The HTD comparison has no added mount and uses its own recalculated orientations.
+
+Keep the predeclared same-clip clinical inclusion and pass rules. Any unavailable endpoint stays unavailable and cannot count as success.
+
+The simulated trial contains only Accelerometer, Gyroscope, Angles and Orientation. Assert this on every invocation. No derived acceleration data are cached in these trials. Orientation and angles stay identical to the nominal archived values for fixed-orientation variants. Round two reads already-assembled files from the study's a40v2_oe prediction folder. CLAUDE_TRY_STAGES was unset and no assembly was rerun.

@@ -1,0 +1,11 @@
+task,condition,feature,measure,side,axis,unit,sensors,signal_source,sway_feature_id,group,_merge
+sit_to_stand,5x,five_rise_duration,,,,s,,,,sit_to_stand,left_only
+sit_to_stand,5x,sit_to_stand_peak_vertical_velocity,,,,m/s,6360,phase_endpoint_lumbar_vertical_v1,,sit_to_stand,left_only
+tug,3m_walkway,tug_180_turn_duration,,,,s,,,,tug,left_only
+tug,3m_walkway,tug_chair_rise_duration,,,,s,,,,tug,left_only
+tug,3m_walkway,tug_outward_walk_duration,,,,s,,,,tug,left_only
+tug,3m_walkway,tug_return_walk_duration,,,,s,,,,tug,left_only
+walk,6min,gait_speed,mean,left,,m/s,7469,,,walking,left_only
+walk,6min,gait_speed,mean,right,,m/s,7452,,,walking,left_only
+walk,6min,stride_length,mean,left,,m,7469,,,walking,left_only
+walk,6min,stride_length,mean,right,,m,7452,,,walking,left_only

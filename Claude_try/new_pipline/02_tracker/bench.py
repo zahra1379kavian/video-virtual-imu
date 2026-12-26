@@ -124,14 +124,18 @@ def lk(gray,points,initial):
 def score():
     rows=[]
     fig,ax=plt.subplots(1,2,figsize=(11,4.5),layout='constrained')
-    for name in ['lk','all','co','cow','all_lk','co_lk','cow_lk']:
+    for name in ['lk','all','co','cow','all_lk','co_lk','cow_lk','segment_lk']:
         for k in range(6):
             amp=amplitude(k)
             dx=sine@amp
-            a=np.load(P/f'{name}{k}.npy')[:,:,0]
-            n=np.isfinite(a).sum(1)
+            if name=='segment_lk':
+                with np.load(P/f'segment{k}.npz') as f:
+                    y,n=f['delta'][:,0],f['count']
+            else:
+                a=np.load(P/f'{name}{k}.npy')[:,:,0]
+                n=np.isfinite(a).sum(1)
+                y=np.nanmedian(a,1)
             coverage=n>=4
-            y=np.nanmedian(a,1)
             design=np.column_stack([np.ones(len(t)),t,sine,np.cos(2*np.pi*t[:,None]*freq)])
             beta=np.linalg.lstsq(design[coverage],y[coverage],rcond=None)[0]
             gain=np.hypot(beta[2:7],beta[7:])/np.where(amp>0,amp,np.nan)
@@ -141,11 +145,15 @@ def score():
             residual=y-design@beta
             noise=np.sqrt(np.mean(np.diff(residual)[ok]**2))
             drift=abs(beta[1]*30)
-            passed=bool(coverage.all() and noise<=.03 and drift<=.03 and np.all(((gain>=.9)&(gain<=1.1)&(abs(phase)<=10))|(amp==0)))
+            benchmark=bool(coverage.all() and noise<=.03 and drift<=.03 and np.all(((gain>=.9)&(gain<=1.1)&(abs(phase)<=10))|(amp==0)))
+            # Pre-scoring safeguards against fitting away spurious static motion.
+            step_rmse=np.sqrt(np.mean(np.diff(error)[ok]**2))
+            spurious=np.hypot(beta[2:7],beta[7:])[amp==0]
+            passed=bool(benchmark and step_rmse<=.03 and np.all(spurious<=.03))
             for i,(f,g,b) in enumerate(zip(freq,gain,amp)):
                 rows.append(dict(method=name,stimulus=k,hz=f,px=b,gain=g,phase_deg=phase[i] if b else np.nan,
                     observed_px=np.hypot(beta[2+i],beta[7+i]),noise_px=noise,drift_px=drift,available=coverage.mean(),
-                    min_points=n.min(),total_step_rmse=np.sqrt(np.mean(np.diff(error)[ok]**2)),passed=passed,
+                    min_points=n.min(),total_step_rmse=np.sqrt(np.mean(np.diff(error)[ok]**2)),passed=passed,benchmark=benchmark,
                     r=np.corrcoef(y[coverage],dx[coverage])[0,1] if k else np.nan))
             if k==3:
                 ax[0].plot(t[coverage],error[coverage],lw=.8,label=name)

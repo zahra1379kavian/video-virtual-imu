@@ -1,0 +1,13 @@
+screen,criterion,site_clips,clips,people
+loose,input,2238,746,33
+loose,covered,2207,745,32
+loose,heading,2111,738,32
+loose,paired,2111,738,32
+loose,long_enough,579,321,24
+loose,displaced,553,310,23
+strict,input,2238,746,33
+strict,covered,2191,745,32
+strict,heading,2099,738,32
+strict,paired,2099,738,32
+strict,long_enough,535,296,24
+strict,displaced,521,288,23

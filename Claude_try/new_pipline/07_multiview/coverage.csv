@@ -1,0 +1,7 @@
+mode,endpoint,band,site_seconds,n,clips
+loose,Far wrist,high,1.2889799999999885,1,1
+loose,Far wrist,mid,1.2889799999999885,1,1
+loose,Walking direction,high,1824.9300720002948,23,310
+loose,Walking direction,mid,1824.9300720002948,23,310
+strict,Walking direction,high,1720.569564000278,23,288
+strict,Walking direction,mid,1720.569564000278,23,288

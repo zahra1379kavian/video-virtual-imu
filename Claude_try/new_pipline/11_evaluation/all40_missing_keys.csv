@@ -1,0 +1,3 @@
+task,condition,feature,measure,side,axis,unit,sensors,signal_source,sway_feature_id,group,_merge
+walk,6min,gait_speed,mean,left,,m/s,7469,,,walking,left_only
+walk,6min,stride_length,mean,left,,m,7469,,,walking,left_only

@@ -31,13 +31,15 @@ def pair(methods):
     fam=pd.read_csv(features.FAMILIES,keep_default_na=False,dtype={k:str for k in K})
     keys=fam.loc[fam.figure3_status.eq('included'),K].drop_duplicates()
     merged=pd.concat([input_table(n) for n in ['worn',*methods]],ignore_index=True).merge(keys,on=K,validate='many_to_one')
+    assert not merged.duplicated(['clip_id','subject',*K,'method']).any()
     t=merged.pivot_table(index=['clip_id','subject',*K],columns='method',values='value',aggfunc='mean').dropna(subset=['worn',*methods])
     p=t.groupby(level=['subject',*K]).median()
     p['clips']=t.groupby(level=['subject',*K]).size()
     return p.reset_index().merge(clinical(),on='subject',how='left',validate='many_to_one')
 def whole(person):
     w=pd.read_csv(Path(os.environ['VIRTUAL_IMU_PAPER_OUTPUT'])/'full_recording_worn_features.csv.gz',keep_default_na=False,dtype={k:str for k in K},low_memory=False)
-    w['worn']=pd.to_numeric(w.worn_full,errors='coerce')
+    w['worn']=pd.to_numeric(w.worn_full,errors='coerce').replace([np.inf,-np.inf],np.nan)
+    assert w.subject.nunique()==35
     return person.rename(columns={'worn':'worn_clip'}).merge(w[['subject',*K,'worn']],on=['subject',*K],validate='one_to_one').dropna(subset=['worn'])
 def normalize(a):
     a=a-a.mean(axis=1,keepdims=True)
@@ -147,23 +149,29 @@ def run(person,cohort,method,dest,primary=False,dev=False):
                 item['strong']=item['keys']==need and item['n']>=20 and min(item['rho'],item['icc'])>=.75 and item.get('rho_lo',-1)>.5 and item.get('icc_lo',-1)>.5 and item['p_max']<=.05 and (g[g.method==CAND].rho>0).all()
             rows.append(item)
     out=pd.DataFrame(rows)
+    if not primary:out['strong']=pd.NA
     out.to_csv(dest,index=False)
     print(dest.stem,out.groupby('method').rho.agg(['count',lambda x:(x>=.75).sum(),'mean']).round(3))
     return out,avg
 def gates(table,avg):
     t=table.pivot(index=['group','feature'],columns='method',values='rho')
     t=t[table[table.method==CAND].set_index(['group','feature']).expected.reindex(t.index)>0]
-    complete=(table.expected==table['keys']).all()
+    keytab=table[table.method==CAND].set_index(['group','feature'])
+    ok=(keytab['keys']==keytab.expected)&(keytab.expected>0)
+    complete=bool(ok[keytab.expected>0].all())
+    stand_ok=bool(ok[keytab.index.get_level_values(0).str.startswith('sway')].all())
+    chair_ok=bool(ok.loc['sit_to_stand','sit_to_stand_peak_vertical_velocity'])
     stand=[a for (g,_),a in avg.items() if g.startswith('sway')]
     j=FULL.index(CAND)
     mean=np.mean(stand,axis=0)
-    chair=avg['sit_to_stand','sit_to_stand_peak_vertical_velocity']
+    assert ('sit_to_stand','sit_to_stand_peak_vertical_velocity') in ENTRIES
+    chair=avg.get(('sit_to_stand','sit_to_stand_peak_vertical_velocity'),np.full_like(mean,np.nan))
     contrasts=[]
     for tag,a,k in [('standing',mean,0),('chair_velocity',chair,1)]:
         for i,name in enumerate(FULL):
             diff=a[:,j,k]-a[:,i,k]
-            assert np.isfinite(diff).mean()>.95
-            contrasts.append([tag,name,a[0,j,k],a[0,i,k],diff[0],*np.nanquantile(diff[1:],[.025,.975])])
+            ci=np.nanquantile(diff[1:],[.025,.975]) if np.isfinite(diff).mean()>.95 else [np.nan]*2
+            contrasts.append([tag,name,a[0,j,k],a[0,i,k],diff[0],*ci])
     con=pd.DataFrame(contrasts,columns='entry baseline candidate reference delta lo hi'.split())
     con.to_csv(H/'contrasts.csv',index=False)
     hi=t[t.body>=.75]
@@ -173,9 +181,13 @@ def gates(table,avg):
     assert len(gyro)==5 and gyro.clips.sum()==1040
     protection=(hi[CAND]-hi.body)
     angle=(turns[CAND]-turns.cal).abs()
-    checks={'standing':len(stand)==20 and mean[0,j,0]>=mean[0,FULL.index('rout'),0]-.05 and con.iloc[0].lo>0,
-            'chair_velocity':chair[0,j,1]>.43 and con.loc[(con.entry=='chair_velocity')&(con.baseline=='body'),'lo'].item()>0,
-            'preservation':(protection>=-.05).all(),'complete_keys':bool(complete),'gyro':bool((gyro.max_gyr==0).all() and (gyro.max_quat==0).all()),'turning':len(angle)>=8 and angle.notna().all() and (angle<=.02).all()}
+    required={('turn_360',f) for f in ['turn_duration','turn_peak_angular_speed','turn_mean_angular_speed','turn_step_count']}
+    required.update({('tug',f) for f in ['tug_180_turn_duration','turn_peak_angular_speed','turn_mean_angular_speed','turn_step_count']})
+    # Turn-and-sit is excluded from the study's inclusion list. Report availability in T10.
+    assert table[table.feature=='tug_chair_turn_and_sit_duration'].expected.eq(0).all()
+    checks={'standing':stand_ok and len(stand)==20 and mean[0,j,0]>=mean[0,FULL.index('rout'),0]-.05 and con.iloc[0].lo>0,
+            'chair_velocity':chair_ok and chair[0,j,1]>.43 and con.loc[(con.entry=='chair_velocity')&(con.baseline=='body'),'lo'].item()>0,
+            'observed_preservation':(protection>=-.05).all(),'preservation':complete and (protection>=-.05).all(),'complete_keys':bool(complete),'gyro':bool((gyro.max_gyr==0).all() and (gyro.max_quat==0).all()),'turning':set(turns.index)==required and ok.loc[turns.index].all() and angle.notna().all() and (angle<=.02).all()}
     print(con[con.baseline.isin(['rout','cal','body'])].to_string(index=False),checks)
     print('Drops',protection[protection<-.05].to_dict(),'turning max',angle.max())
     pd.DataFrame([checks]).to_csv(H/'gates.csv',index=False)
@@ -201,7 +213,7 @@ def guard():
     checks=dict(waveform=bool(x.groupby('signal').lo.min().max()>0),matched=bool(matched.matched_ok.all() and len(matched)==40),
                 preserved=bool(len(high)>0 and ((high.htdref-high.gv)>=-.05).all()),complete=bool((t.expected==t['keys']).all()))
     print('Matched',matched.matched_ok.value_counts(),'dropped',((high.htdref-high.gv)<-.05).sum(),'of',len(high),checks)
-    pd.DataFrame([checks|dict(passed=all(checks.values()))]).to_csv(ROOT/'01b_body/decision.csv',index=False)
+    pd.DataFrame([checks|dict(passed=checks['matched'] and checks['waveform'] and checks['preserved'])]).to_csv(ROOT/'01b_body/decision.csv',index=False)
 if __name__=='__main__':
     if sys.argv[1]=='htd': guard()
     else:

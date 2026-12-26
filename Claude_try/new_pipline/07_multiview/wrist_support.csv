@@ -1,0 +1,11 @@
+screen,criterion,site_clips,clips,people
+loose,input,66,33,33
+loose,covered,58,32,32
+loose,paired,58,32,32
+loose,long_enough,4,3,3
+loose,far_ok,1,1,1
+strict,input,66,33,33
+strict,covered,58,32,32
+strict,paired,58,32,32
+strict,long_enough,3,3,3
+strict,far_ok,0,0,0

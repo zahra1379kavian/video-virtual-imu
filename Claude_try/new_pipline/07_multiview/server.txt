@@ -1,0 +1,4 @@
+pybullet build time: Jan 29 2025 23:16:28
+cpu 2.3.0+cu121 4096 max abs error 1.334678182862703e-06 dropout error 1.334678182862703e-06
+cuda 2.3.0+cu121 4096 max abs error 1.5569940650800307e-06 dropout error 1.5569940650800307e-06
+Production solve passed unequal measurements, dropout, coverage, axis labels
