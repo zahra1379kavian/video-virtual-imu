@@ -1,0 +1,22 @@
+outcome,a,b,entries,mean_a,mean_b,difference,low,high
+"primary (lumbar acceleration, moving tasks)",candidate,body model,3,0.441,0.596,-0.155,-0.429,0.17
+"primary (lumbar acceleration, moving tasks)",candidate,control,3,0.441,0.51,-0.069,-0.318,0.215
+"primary (lumbar acceleration, moving tasks)",control,body model,3,0.51,0.596,-0.086,-0.217,0.038
+"primary (lumbar acceleration, moving tasks)",variant A,body model,3,0.467,0.596,-0.129,-0.401,0.184
+"primary (lumbar acceleration, moving tasks)",variant B,body model,3,0.576,0.596,-0.019,-0.299,0.289
+"primary (lumbar acceleration, moving tasks)",variant B,candidate,3,0.576,0.441,0.136,-0.057,0.33
+guard (body model at 0.9 or more),candidate,body model,7,0.968,0.968,0.0,0.0,0.0
+guard (body model at 0.9 or more),variant A,body model,7,0.968,0.968,0.0,0.0,0.0
+guard (body model at 0.9 or more),variant B,body model,7,0.968,0.968,0.0,0.0,0.0
+all moving-task entries,candidate,body model,28,0.654,0.67,-0.017,-0.046,0.019
+all moving-task entries,variant A,body model,28,0.657,0.67,-0.014,-0.043,0.02
+all moving-task entries,variant B,body model,28,0.668,0.67,-0.002,-0.034,0.031
+"standing, 20 entries",candidate,body model,20,0.588,0.404,0.184,0.032,0.339
+"standing, 20 entries",variant B,body model,20,0.59,0.404,0.186,0.038,0.335
+"standing, 20 entries",variant A,body model,20,0.575,0.404,0.171,0.01,0.332
+"standing, 20 entries",report's pipeline,body model,20,0.596,0.404,0.192,0.05,0.338
+"standing, 20 entries",candidate,report's pipeline,20,0.588,0.596,-0.008,-0.135,0.1
+"standing, 20 entries",variant B,report's pipeline,20,0.59,0.596,-0.006,-0.128,0.089
+"standing, 20 entries",variant A,report's pipeline,20,0.575,0.596,-0.02,-0.134,0.076
+"standing, 20 entries",variant B,variant A,20,0.59,0.575,0.015,-0.033,0.062
+"standing, 20 entries",candidate,variant B,20,0.588,0.59,-0.002,-0.032,0.025

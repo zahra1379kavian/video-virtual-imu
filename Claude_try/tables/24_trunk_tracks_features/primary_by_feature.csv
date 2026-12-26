@@ -1,0 +1,17 @@
+task,feature,a,b,mean_a,mean_b,difference,low,high
+sit_to_stand,sit_to_stand_peak_vertical_velocity,candidate,body model,0.813,0.73,0.083,-0.088,0.267
+sit_to_stand,sit_to_stand_peak_vertical_velocity,candidate,control,0.813,0.721,0.092,-0.086,0.281
+walking,gait_acceleration_rms,candidate,body model,0.587,0.635,-0.048,-0.371,0.253
+walking,gait_acceleration_rms,candidate,control,0.587,0.564,0.023,-0.343,0.366
+walking,harmonic_ratio,candidate,body model,-0.078,0.422,-0.499,-1.215,0.491
+walking,harmonic_ratio,candidate,control,-0.078,0.244,-0.322,-1.075,0.62
+walking,stride_time_sd,candidate,body model,0.191,0.191,0.0,0.0,0.0
+walking,stride_time_sd,candidate,control,0.191,0.191,0.0,0.0,0.0
+walking,step_time_sd,candidate,body model,0.663,0.663,0.0,0.0,0.0
+walking,step_time_sd,candidate,control,0.663,0.663,0.0,0.0,0.0
+walking,gait_speed,candidate,body model,0.683,0.683,0.0,0.0,0.0
+walking,gait_speed,candidate,control,0.683,0.683,0.0,0.0,0.0
+tug,tug_chair_rise_duration,candidate,body model,-0.028,-0.028,0.0,0.0,0.0
+tug,tug_chair_rise_duration,candidate,control,-0.028,-0.028,0.0,0.0,0.0
+sit_to_stand,rising_duration,candidate,body model,0.755,0.755,0.0,0.0,0.0
+sit_to_stand,rising_duration,candidate,control,0.755,0.755,0.0,0.0,0.0
