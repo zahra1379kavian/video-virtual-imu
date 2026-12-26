@@ -316,3 +316,20 @@ fixed in the script before each test is scored.
 | Trunk-track feature test | `Claude_try/experiments/24_trunk_tracks_features/`, `Claude_try/tables/24_trunk_tracks_features/` |
 | Tracks by body region and task | `Claude_try/tables/13_translation/b_tat_accelerometer_by_group.csv` |
 | Round two and the clock offset between video and worn sensors | `Claude_try/ROUND2.md` |
+
+## 10. Corrections after the first run (26 Dec 2026)
+
+Four statements above were wrong or could not be tested as written. The text above is left as it was run; the
+corrected versions and their results are in `12_followup/README.md`.
+
+| Where | Statement | Why it was wrong | Corrected version |
+|---|---|---|---|
+| T1b | "no entry at 0.75 or more drops by over 0.05", on five people | With five people a rank correlation moves in steps of 0.1, and the smoothing control failed the same guard | Run on the evaluation people; judge by paired intervals per entry and per group |
+| T2 | Noise at most 0.03 pixel per frame, gain 0.9-1.1 from 0.01 pixel | Not tied to the signal; at 0.01 pixel the recorder's compression keeps 9-56% of the motion | Tracker noise as an acceleration against the worn signal in the same band |
+| Step 4 and section 5.1 | Orientation is left to the body model; standing expected at 0.6 | In quiet stance the sway signal is mostly gravity through the body's lean, which a position correction does not change. The 0.6 came from experiment 24, which included the lean | A quiet-stance term sets the lean from the tracks, gated by measured stillness |
+| Sections 5.2 and 5.3 | Gait variability needs more observation time | T8: the clips hold enough strides; stride detection on short clips is what fails | A stride detector for short clips and pooling across clips |
+
+Step 3 (weights fitted from track quality) is withdrawn: the first run's T3 showed that these measures barely
+separate good from bad tracks (ROC AUC 0.59-0.62), and using the tracks wherever they are supported gave better
+signals at the trunk and arms.
+

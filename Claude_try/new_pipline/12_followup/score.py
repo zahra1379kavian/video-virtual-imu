@@ -21,7 +21,8 @@ K = features.KEYS
 MINE = HERE / 'private/features'
 BASE = {'body_quiet': 'cal', 'stage_quiet': 'recorder_stage', 'stage_quiet_dn': 'recorder_stage',
         'stage_quiet_2hz': 'recorder_stage', 'stage_quiet_fuse': 'recorder_stage', 'stage_quiet_fuse_dn': 'recorder_stage',
-        'uniform_quiet_dn': 'recorder_uniform', 'body_quiet_dn': 'cal', 'htd_quiet_dn': 'htdref'}
+        'uniform_quiet_dn': 'recorder_uniform', 'body_quiet_dn': 'cal', 'htd_quiet_dn': 'htdref',
+        'htd_uniform_quiet_dn': 'htd_uniform'}
 
 
 def raw(method):
