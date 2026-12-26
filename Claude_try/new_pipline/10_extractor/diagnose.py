@@ -33,7 +33,7 @@ def phase_scores(t):
                 union=np.maximum(ref[:,1,None],est[:,1])-np.minimum(ref[:,0,None],est[:,0])
                 score=overlap/np.maximum(union,1e-9)
                 a,b=linear_sum_assignment(-score)
-                good=score[a,b]>0
+                good=score[a,b]>=.5
                 a,b=a[good],b[good]
                 mae=abs(ref[a]-est[b])
                 rows.append([r.subject,r.clip_id,label,name,len(ref),len(est),len(a),
@@ -65,14 +65,20 @@ def power():
 if __name__=='__main__':
     cat=vimu.catalog()
     table=[]
+    paired=[]
     for name in ['worn',*FULL]:
         x=input_table(name).dropna(subset=['value'])
         x['group']=[category(*r) for r in x[K[:3]].itertuples(index=False,name=None)]
+        if name=='worn':ref=x.copy()
+        common=x.merge(ref,on=['clip_id','subject','group',*K],suffixes=('_v','_r'))
         for label,f in ENTRIES:
+            z=common[common.group.eq(label)&common.feature.eq(f)]
+            paired.append(z.subject.nunique())
             q=x[x.group.eq(label)&x.feature.eq(f)]
             table.append([label,f,name,q.subject.nunique(),q.clip_id.nunique()])
     raw=pd.DataFrame(table,columns='group feature method people clips'.split())
-    raw['available']=raw.people>=30
+    raw['paired']=paired
+    raw['available']=raw.paired>=30
     raw.to_csv(H/'availability.csv',index=False)
     d=pd.concat([pd.read_pickle(p) for p in (P/CAND).glob('*.checks')])
     d.groupby(['task','method','criterion','subject']).eligible.max().groupby(level=[0,1,2]).agg(['sum','size']).to_csv(H/'eligibility.csv')
@@ -85,7 +91,7 @@ if __name__=='__main__':
     labels=['Chair rise','Outward walk','Turn','Return walk','Turn and sit']
     y=np.arange(5)
     for i,k in enumerate(['reference','predicted','matches']):
-        ax[0].barh(y+(i-1)*.25,a[k],height=.23,color=colors[i],label=['Worn','Stage A','Overlap'][i])
+        ax[0].barh(y+(i-1)*.25,a[k],height=.23,color=colors[i],label=['Worn','Stage A','IoU ≥ 0.5'][i])
     for i,k in enumerate(['start_mae','end_mae']):
         ax[1].barh(y+(i-.5)*.35,a[k],height=.33,color=colors[i],label=['Start','End'][i])
     for j,z in enumerate(ax):z.set_yticks(y,labels if not j else []);z.legend(fontsize=10)

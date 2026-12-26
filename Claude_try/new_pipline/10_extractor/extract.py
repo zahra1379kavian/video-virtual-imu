@@ -15,7 +15,7 @@ from feature_status import MAIN
 P=Path(__file__).resolve().parent/'private'
 SELECT={s for g in MAIN.values() for s,_ in g}
 def one(job):
-    r,spec=job
+    r,spec,mode=job
     cid=r['clip_id']
     real,body,rout=followup.unpack(r)
     dt=np.diff(body['video_t'])
@@ -38,10 +38,11 @@ def one(job):
             d=[dict(method=label,subject=r['subject'],task=r['task'],criterion=k,eligible=bool(v)) for label,u in [('worn',real),('body',body),(name,trial)] for k,v in checks(u,r['task']).items()]
             pd.DataFrame(d).to_pickle(P/name/f'{cid}.checks')
         if r['task']=='tug':
-            phase=ext.extract(trial)
+            from eligibility import prepared
+            phase=ext.extract(prepared(trial))
             intervals=pd.DataFrame([x for x in phase_intervals(trial,phase) if x['lane']=='task'])
             intervals.to_pickle(P/name/f'{cid}.phases')
-        if folder is None and name!="body": continue
+        if mode=='phases' or folder is None and name!="body": continue
         with TemporaryDirectory() as tmp:
             rows,_=m.movement_features(trial,dict(r),Path(tmp))
         t=pd.DataFrame(rows).reindex(columns=[*m.p.FEATURE_KEYS,'value'])
@@ -53,25 +54,27 @@ def one(job):
         data.to_pickle(dst.with_suffix('.tmp'))
         dst.with_suffix('.tmp').replace(dst)
         out.append(data)
-    return pd.concat(out,ignore_index=True)
+    return pd.concat(out,ignore_index=True) if out else pd.DataFrame()
 if __name__=='__main__':
     mode=sys.argv[1]
     cat=vimu.catalog('development' if mode=='htd' else None)
     if mode=='htd': spec={n:ROOT/'01b_body/private'/n for n in ['gv','htdref','matched']}
-    elif mode=='cached':
+    elif mode in ('cached','phases'):
         spec={n:ROOT/'05_simulation/private'/n for n in ['cal','atten','stage','uniform']}
         spec.update(round2=vimu.PRIVATE/'pred/a40v2_oe',body=None,worn=None,rout=None)
     else:
         spec={mode+'_'+n:ROOT/'05_simulation'/mode/'private'/n for n in sys.argv[2:]}
     for name in spec: (P/name).mkdir(exist_ok=True,parents=True)
     rows=followup.catalog()
-    jobs=[(r,spec) for r in rows[rows.clip_id.isin(cat.clip_id)].to_dict('records')]
+    if mode=='phases': cat=cat[cat.task=='tug']
+    jobs=[(r,spec,mode) for r in rows[rows.clip_id.isin(cat.clip_id)].to_dict('records')]
     assert len(jobs)==len(cat)
     with ProcessPoolExecutor(12) as pool:
         data=[]
         for j,d in enumerate(pool.map(one,jobs)):
             data.append(d)
             if j%100==0: print(j,len(jobs),flush=True)
+    if mode=='phases': sys.exit(0)
     allrows=pd.concat(data,ignore_index=True)
     allrows.groupby('method').clip_id.nunique().to_csv(P/(mode+'_completed.csv'))
     if mode=='cached':
