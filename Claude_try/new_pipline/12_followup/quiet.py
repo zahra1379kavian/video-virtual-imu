@@ -65,7 +65,7 @@ def gate(clip, height_m):
     return q, stretches
 
 
-def view_displacement(view_id, height_m, t, window):
+def view_displacement(view_id, height_m, t, window, band=BAND, tracker='lk30'):
     """lib/sway.view_displacement restricted to one stretch: axes, path and filter use only its frames."""
     lk = tracks.load_lk(view_id)
     if lk is None:
@@ -73,41 +73,110 @@ def view_displacement(view_id, height_m, t, window):
     inside = (lk['t'] >= window[0]) & (lk['t'] <= window[1])
     if inside.sum() < 5 * 30:
         return None
-    times, step, xy = lk['t'][inside], lk['step'][inside].copy(), lk['xy'][inside]
-    axes = sway.ground_axes(xy, height_m)
+    axes = sway.ground_axes(lk['xy'][inside], height_m)
     if axes is None:
         return None
+    if tracker == 'lk30':
+        times, step = lk['t'][inside], lk['step'][inside].copy()
+    else:
+        src = tracks.load_at(view_id)
+        if src is None:
+            return None
+        keep = (src['t'] >= window[0]) & (src['t'] <= window[1])
+        if keep.sum() < 50:
+            return None
+        times, step = src['t'][keep], src['step'][keep].copy()
+        step[0] = 0.0
     fps = 1.0 / np.median(np.diff(times))
     inv = np.linalg.inv(axes.T)
     out = np.full((len(t), 15, 2), np.nan)
     for j in range(15):
-        filled, seen = tat.fill_steps(step[:, j], 3)
+        filled, seen = tat.fill_steps(step[:, j], 3 if tracker == 'lk30' else 1)
         if seen.mean() < 0.83:
             continue
         path = np.cumsum(filled, axis=0) @ inv
-        path = sosfiltfilt(butter(2, [BAND[0], min(BAND[1], 0.4 * fps)], btype='bandpass', fs=fps, output='sos'),
+        path = sosfiltfilt(butter(2, [band[0], min(band[1], 0.4 * fps)], btype='bandpass', fs=fps, output='sos'),
                            path - path.mean(0), axis=0)
         ok = (t >= times[0]) & (t <= times[-1])
         out[ok, j] = CubicSpline(times, path, axis=0)(t[ok])
     return out
 
 
-def displacement(clip_id, height_m, t, window):
-    """Weighted mean over the clip's views, weights as in lib/sway.displacement."""
+def displacement(clip_id, height_m, t, window, band=BAND, denoise=False, fs=128.0, tracker='lk30'):
+    """Weighted mean over the clip's views, weights as in lib/sway.displacement.
+
+    denoise: the cameras measure the same displacement, so their scatter about the mean estimates how much of the
+    mean's power is measurement noise. Per site and frequency band the mean is scaled by sqrt(1 - noise share)
+    (the study's idea, lib/sway.displacement). It uses no worn data. Views that cover at least 95% of the stretch
+    take part, on the samples they share; with fewer than two such views nothing is changed.
+    Returns the displacement, the number of views and the median noise share of the lumbar site (NaN if not used).
+    """
     views, weights = [], []
     for view in tracks.views(clip_id).to_dict('records'):
-        d = view_displacement(f"{clip_id}__{view['camera']}", height_m, t, window)
+        d = view_displacement(f"{clip_id}__{view['camera']}", height_m, t, window, band, tracker)
         if d is None:
             continue
         views.append(d)
         weights.append(max(1.0, view['height_px']) ** 2 / (1 + 5 * view['clock_uncertainty_s']))
     if not views:
-        return np.full((len(t), 15, 2), np.nan), 0
+        return np.full((len(t), 15, 2), np.nan), 0, np.nan
     views, weights = np.array(views), np.array(weights)
     ok = np.isfinite(views).all(3, keepdims=True)
     w = ok * weights[:, None, None, None]
     total = w.sum(0)
-    return np.where(total > 0, (np.where(ok, views, 0.0) * w).sum(0) / np.maximum(total, 1e-30), np.nan), len(views)
+    out = np.where(total > 0, (np.where(ok, views, 0.0) * w).sum(0) / np.maximum(total, 1e-30), np.nan)
+    if not denoise or len(views) < 2:
+        return out, len(views), np.nan
+    inside = (t >= window[0]) & (t <= window[1])
+    result, lumbar = out.copy(), np.nan
+    for j in range(15):
+        full = ok[:, inside, j, 0].mean(1) >= 0.95
+        if full.sum() < 2:
+            continue
+        common = np.zeros(len(t), bool)
+        common[inside] = ok[full][:, inside, j, 0].all(0)
+        run = vimu.longest(common)
+        if run.stop - run.start < 5 * fs:
+            continue
+        wj = weights[full] / weights[full].sum()
+        mean = (views[full][:, run, j] * wj[:, None, None]).sum(0)
+        shaped, shares = np.zeros_like(mean), []
+        for lo, hi in sway.NOISE_BANDS:
+            if lo >= band[1]:
+                continue
+            m = vimu.band(mean, fs, lo, min(hi, band[1]))
+            parts = np.array([vimu.band(v[run, j], fs, lo, min(hi, band[1])) for v in views[full]])
+            scatter = (wj[:, None, None] * (parts - m) ** 2).sum()
+            noise = scatter / max(1.0 - (wj ** 2).sum(), 1e-6) * (wj ** 2).sum()
+            share = min(noise / max((m ** 2).sum(), 1e-30), 1.0)
+            shares.append(share)
+            shaped += np.sqrt(max(1.0 - share, 0.0)) * m
+        result[run, j] = shaped
+        if j == 0:
+            lumbar = float(np.median(shares))
+    return result, len(views), lumbar
+
+
+def fused(clip_id, height_m, t, window, denoise=False, fs=128.0, crossover=0.5):
+    """Slow part from the long-range tracker (AllTracker, 10 Hz), fast part from the 30 Hz Lucas-Kanade tracks.
+
+    Summed frame-to-frame steps drift; a tracker that follows points over long windows does not (lib/sway
+    .fused_displacement, experiment 15c). Complementary zero-phase filters at 0.5 Hz, on the samples of the stretch.
+    Where only one tracker has support, that one is used alone.
+    """
+    slow, n_a, _ = displacement(clip_id, height_m, t, window, (0.1, 2.0), denoise, fs, 'at10')
+    fast, n_l, share = displacement(clip_id, height_m, t, window, BAND, denoise, fs, 'lk30')
+    sos = butter(2, crossover, fs=fs, output='sos')
+    out = np.full_like(fast, np.nan)
+    for j in range(15):
+        a, b = np.isfinite(slow[:, j]).all(1), np.isfinite(fast[:, j]).all(1)
+        both = vimu.longest(a & b)
+        out[b, j] = fast[b, j]
+        only = a & ~b
+        out[only, j] = slow[only, j]
+        if both.stop - both.start > 5 * fs:
+            out[both, j] = sosfiltfilt(sos, slow[both, j], axis=0) + fast[both, j] - sosfiltfilt(sos, fast[both, j], axis=0)
+    return out, max(n_a, n_l), share
 
 
 def pendulum(clip, disp, sl):
@@ -116,15 +185,18 @@ def pendulum(clip, disp, sl):
     return sway.pendulum(part, disp[sl], True)[0]
 
 
-def apply(clip, clip_id, height_m, acc):
+def apply(clip, clip_id, height_m, acc, band=BAND, denoise=False, fuse=False):
     """acc (15, T, 3) in the body model's nominal sensor frames -> gated signal, gate and a note."""
     q, stretches = gate(clip, height_m)
     out = acc.astype(float).copy()
-    note = dict(gated=float(q.mean()), stretches=len(stretches), views=0, replaced=0.0)
+    note = dict(gated=float(q.mean()), stretches=len(stretches), views=0, replaced=0.0, noise_share=np.nan)
     t = clip['video_t'].astype(float)
     used = np.zeros(len(t))
     for sl in stretches:
-        disp, n = displacement(clip_id, height_m, t, (t[sl.start], t[sl.stop - 1]))
+        window = (t[sl.start], t[sl.stop - 1])
+        disp, n, share = (fused(clip_id, height_m, t, window, denoise, float(clip['fs'])) if fuse else
+                          displacement(clip_id, height_m, t, window, band, denoise, float(clip['fs'])))
+        note['noise_share'] = share
         note['views'] = max(note['views'], n)
         if not n:
             continue

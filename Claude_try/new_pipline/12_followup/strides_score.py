@@ -105,6 +105,37 @@ def pooled(strides, minimum):
     return out.unstack('side')
 
 
+def trimmed(strides, minimum, k=3.0):
+    """SD after removing strides further than k scaled MADs from the person's median (same rule for every source)."""
+    def sd(v):
+        v = v.to_numpy()
+        med = np.median(v)
+        mad = 1.4826 * np.median(abs(v - med))
+        keep = v[abs(v - med) <= k * max(mad, 1e-3)]
+        return np.std(keep, ddof=1) if len(keep) >= minimum else np.nan
+    return strides.groupby(['subject', 'side']).value.apply(sd).unstack('side')
+
+
+def mad_sd(strides, minimum):
+    def sd(v):
+        v = v.to_numpy()
+        return 1.4826 * np.median(abs(v - np.median(v))) if len(v) >= minimum else np.nan
+    return strides.groupby(['subject', 'side']).value.apply(sd).unstack('side')
+
+
+def matched_only(name, ref):
+    """Diagnostic only (needs the reference): the source's own durations of the strides that match a reference stride."""
+    t = load(name)
+    s = t[t.feature.eq('stride_time')]
+    ref_by = dict(tuple(ref.groupby('subject')))
+    rows = []
+    for (cid, subject), f in s.groupby(['clip_id', 'subject']):
+        r = ref_by[subject]
+        r = r[(r.start >= f.clip_start.iloc[0]) & (r.end <= f.clip_end.iloc[0])]
+        rows += [dict(subject=subject, side=side, value=b) for side, _, b, _ in match(f, r)]
+    return pd.DataFrame(rows)
+
+
 def clip_median(strides):
     per = strides.groupby(['subject', 'side', 'clip_id']).value.agg(['std', 'size'])
     return per[per['size'] >= 2].groupby(['subject', 'side'])['std'].median().unstack('side')
@@ -172,13 +203,17 @@ if __name__ == '__main__':
         det.append(d)
         inside = inside_now if inside is None else inside
     refs['reference strides inside the clips'] = pooled(inside, MIN_STRIDES)
+    refs['reference inside clips, 3-MAD trimmed'] = trimmed(inside, MIN_STRIDES)
     for label, est in refs.items():
         table += agreement('worn reference: ' + label, est, {'full': refs['full']} if label != 'full' else {}, cfs)
         people.append(est.assign(estimate='reference: ' + label))
     for name in names:
         s = load(name)
         s = s[s.feature.eq('stride_time')]
-        variants = {f'{name}: pooled over clips': pooled(s, MIN_STRIDES), f'{name}: pooled, at least 2 strides': pooled(s, 2),
+        variants = {f'{name}: pooled over clips': pooled(s, MIN_STRIDES),
+                    f'{name}: pooled, 3-MAD trimmed': trimmed(s, MIN_STRIDES),
+                    f'{name}: pooled, MAD-based SD': mad_sd(s, MIN_STRIDES),
+                    f'{name}: pooled, matched strides only (diagnostic)': pooled(matched_only(name, ref), MIN_STRIDES),
                     f'{name}: median of clip SDs': clip_median(s)}
         for label, est in variants.items():
             table += agreement(label, est, refs, cfs)
@@ -190,4 +225,4 @@ if __name__ == '__main__':
     pd.concat(people).to_csv(HERE / 'private/strides_people.csv')
     pd.set_option('display.width', 250, 'display.max_rows', 500, 'display.max_columns', 30)
     print(det.round(3).to_string(index=False))
-    print(table.round(3).to_string(index=False))
+    print(table[table.against.isin(['full', 'reference strides inside the clips', 'CFS'])].round(3).to_string(index=False))
