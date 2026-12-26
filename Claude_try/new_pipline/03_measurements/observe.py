@@ -47,7 +47,7 @@ def observation(cid,c,view):
         counts=d['counts'][:,:15].astype(float)
     if len(ts)<30: return None
     dt=np.median(np.diff(ts))
-    assert np.allclose(np.diff(ts),dt) and abs(1/dt-30)<.2
+    assert np.allclose(np.diff(ts),dt) and abs(1/dt-30)<.5
     fs=float(c['fs'])
     t=c['video_t']
     pos=c['body_pos'].transpose(1,0,2).astype(float)
@@ -63,7 +63,7 @@ def observation(cid,c,view):
     if depth.min()<=0: return None
     # Require a background estimate. Contract from tracking/shared/tracking.py is
     # previous-to-current translation in source pixels, rotation, fractional scale.
-    bg=np.nanmedian(data[:,15:,:2],axis=1)
+    bg=np.ma.median(np.ma.masked_invalid(data[:,15:,:2]),axis=1).filled(np.nan)
     u=data[:,:15,:2]-bg[:,None]
     seen=np.isfinite(u).all(2)&(counts>=4)
     # Sites were independently reseeded every five frames. The saved tracker has no

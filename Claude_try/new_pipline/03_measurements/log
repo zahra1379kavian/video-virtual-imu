@@ -1,66 +1,19 @@
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1217: RuntimeWarning: All-NaN slice encountered
-  return function_base._ureduce(a, func=_nanmedian, keepdims=keepdims,
-concurrent.futures.process._RemoteTraceback: 
-"""
-Traceback (most recent call last):
-  File "/usr/lib/python3.10/concurrent/futures/process.py", line 246, in _process_worker
-    r = call_item.fn(*call_item.args, **call_item.kwargs)
-  File "/usr/lib/python3.10/concurrent/futures/process.py", line 205, in _process_chunk
-    return [fn(*args) for args in chunk]
-  File "/usr/lib/python3.10/concurrent/futures/process.py", line 205, in <listcomp>
-    return [fn(*args) for args in chunk]
-  File "/home/zkavian/video-virtual-imu/Claude_try/new_pipline/03_measurements/observe.py", line 96, in one
-    result=observation(cid,c,cam)
-  File "/home/zkavian/video-virtual-imu/Claude_try/new_pipline/03_measurements/observe.py", line 50, in observation
-    assert np.allclose(np.diff(ts),dt) and abs(1/dt-30)<.2
-AssertionError
-"""
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/zkavian/video-virtual-imu/Claude_try/new_pipline/03_measurements/observe.py", line 108, in <module>
-    notes=pd.DataFrame(pool.map(one,zip(cat.clip_id,cat.camera),chunksize=3),columns=['clip_id','usable','support','mm_px','p90_mm'])
-  File "/home/zkavian/fall_project/.venv/lib/python3.10/site-packages/pandas/core/frame.py", line 847, in __init__
-    data = list(data)
-  File "/usr/lib/python3.10/concurrent/futures/process.py", line 575, in _chain_from_iterable_of_lists
-    for element in iterable:
-  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
-    yield _result_or_cancel(fs.pop())
-  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
-    return fut.result(timeout)
-  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 451, in result
-    return self.__get_result()
-  File "/usr/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
-    raise self._exception
-AssertionError
+                n  usable   support     mm_px    p90_mm
+task                                                   
+sit_to_stand   38      38  0.949595  2.061185  2.471067
+sway           79      79  0.930818  2.137016  0.097238
+tug            78      78  0.868817  2.791329  4.609349
+turn_360       38      38  0.839849  2.279043  3.871158
+walk          807     807  0.883221  2.751438  4.711394        usable      support        mm_px       p90_mm
+count  1040.0  1040.000000  1040.000000  1040.000000
+mean      1.0     0.866694     2.650475     4.422046
+std       0.0     0.104445     0.364910     1.745011
+min       1.0     0.399302     1.130091     0.062138
+25%       1.0     0.835728     2.535831     3.751400
+50%       1.0     0.887410     2.715015     4.502656
+75%       1.0     0.930853     2.892006     5.378315
+max       1.0     0.997347     3.515942     9.751076
+/home/zkavian/video-virtual-imu/Claude_try/new_pipline/03_measurements/observe.py:116: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  a.boxplot([notes[notes.task.eq(x)][k].dropna()*(100 if k=='support' else 1) for x in out.index],vert=False,labels=['Chair rise','Standing','TUG','Turn','Walk'])
+/home/zkavian/video-virtual-imu/Claude_try/new_pipline/03_measurements/observe.py:116: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  a.boxplot([notes[notes.task.eq(x)][k].dropna()*(100 if k=='support' else 1) for x in out.index],vert=False,labels=['Chair rise','Standing','TUG','Turn','Walk'])
