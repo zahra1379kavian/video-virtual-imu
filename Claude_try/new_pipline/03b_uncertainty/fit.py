@@ -9,7 +9,8 @@ from scipy.spatial.transform import Rotation
 import vimu,sync
 from observe import bands,P,smooth,filt
 from common import plt,save,colors
-H=Path(__file__).resolve().parent
+from observe import BRANCH
+H=Path(__file__).resolve().parent/BRANCH
 GROUPS=['trunk','arm','leg','foot']
 region=np.array([GROUPS.index(x) for x in vimu.GROUP])
 def read(cid):
@@ -109,6 +110,7 @@ def fit(rows,cache):
         coeff.append(np.r_[base.body,result.x,depth_share])
     return mount,np.array(coeff)
 if __name__=='__main__':
+    H.mkdir(exist_ok=True)
     dev=vimu.catalog('development')
     assert dev.subject.nunique()==5
     cache={cid:moment(cid) for cid in dev.clip_id}
@@ -124,6 +126,8 @@ if __name__=='__main__':
         print(hold,len(rows),np.round(B[:,8:12],3))
     pd.DataFrame(params,columns=['held_out','band',*[f'body_{s}' for s in GROUPS],*[f'track_{s}' for s in GROUPS],
                                 'rough','speed','scale','count',*[f'atten_{s}' for s in GROUPS]]).to_csv(H/'coefficients.csv',index=False)
+    if BRANCH:
+        pd.read_csv(H/'coefficients.csv').rename(columns={'rough':'fit_rms','scale':'ambiguity'}).to_csv(H/'coefficients.csv',index=False)
     fig,ax=plt.subplots(1,2,figsize=(9.4,3.6),layout='constrained')
     for i,s in enumerate(GROUPS):
         ax[0].plot(range(3),np.exp(B[:,i]/2),'o-',color=colors[i],label=s)

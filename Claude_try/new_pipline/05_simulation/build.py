@@ -10,10 +10,11 @@ import torch
 from wimusim.utils import simulate_imu
 from scipy.spatial.transform import Rotation
 import vimu
-from refine_a import refine,flags,read,MODELS
+from refine_a import mixing_error,refine,flags,read,MODELS
 from fit import dd
 from common import ROOT,save,plt,colors
-H=Path(__file__).resolve().parent
+from observe import BRANCH
+H=Path(__file__).resolve().parent/BRANCH
 P=H/'private'
 NAMES=['cal','atten','uniform','stage']
 def delta_imu(c,d):
@@ -44,7 +45,8 @@ def run(c,cid,model,keep=False):
         results[name]=dict(acc=x,gyr=gyr,quat=quat)
     if keep:
         # Code 0 body, 1 track, 2 attenuated. Gyroscope always 0.
-        np.savez_compressed(ROOT/'04_stage_a/private'/f'{cid}.npz',correction_m=changes['stage'].astype('f'),
+        np.savez_compressed(ROOT/'04_stage_a'/BRANCH/'private'/f'{cid}.npz',correction_m=changes['stage'].astype('f'),
+            mixing=mixing_error(o,w,float(c['fs'])),
             track_fraction=w.astype('f'),depth_attenuation=a.astype('f'),flags=flags(c,M,o,w,a),gyro_flag=0)
     return results
 def one(row):
@@ -54,6 +56,9 @@ def one(row):
     for name,d in results.items():
         np.savez(P/name/f'{cid}.npz',**d)
     out={'clip_id':cid,'task':row['task'],'subject':row['subject']}
+    with np.load(ROOT/'04_stage_a'/BRANCH/'private'/f'{cid}.npz') as f:
+        out['mixing'],out['plane_change']=f['mixing']
+        for i in range(3): out['flag'+str(i)]=np.mean(f['flags']==i)
     for name,d in results.items():
         out[name]=float(np.sqrt(np.mean((d['acc']-results['cal']['acc'])**2)))
         np.testing.assert_array_equal(d['gyr'],results['cal']['gyr'])
@@ -61,10 +66,11 @@ def one(row):
     return out
 if __name__=='__main__':
     torch.set_num_threads(1)
-    for d in [ROOT/'04_stage_a/private',*[P/name for name in NAMES]]: d.mkdir(parents=True,exist_ok=True)
+    for d in [ROOT/'04_stage_a'/BRANCH/'private',*[P/name for name in NAMES]]: d.mkdir(parents=True,exist_ok=True)
     with ProcessPoolExecutor(8) as pool: notes=pd.DataFrame(pool.map(one,vimu.catalog().to_dict('records')))
     notes.to_csv(P/'sim.csv',index=False)
     out=notes.groupby(['task','subject'])[NAMES].median().groupby('task').mean()
+    notes.groupby(['task','subject'])[['mixing','plane_change','flag0','flag1','flag2']].median().groupby('task').mean().to_csv(H/'diagnostics.csv')
     print(out)
     out.to_csv(H/'change_rms.csv')
     fig,ax=plt.subplots(figsize=(8,3.4),layout='constrained')

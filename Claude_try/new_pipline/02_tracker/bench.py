@@ -162,7 +162,7 @@ if __name__=='__main__':
     for method in sys.argv[1:]:
         if method=='score': score()
         else:
-            for k in [3,0,1,2,4,5]:
+            for k in [int(x) for x in __import__('os').environ.get('STIMULI','301245')]:
                 print(method,k,flush=True)
                 if method=='prepare': prepare(k)
                 elif not (P/f'{method}{k}.npy').exists() or (method!='lk' and not (P/f'{method}_lk{k}.npy').exists()): estimate(method,k)

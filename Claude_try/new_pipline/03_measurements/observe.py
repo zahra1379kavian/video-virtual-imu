@@ -12,6 +12,10 @@ from scipy.signal import butter,sosfiltfilt
 import vimu,keypoints as kp,tracks
 from common import save,plt,colors
 H=Path(__file__).resolve().parent
+BRANCH=os.environ.get('PIPE_BRANCH','')
+assert BRANCH in ('','recorder')
+SOURCE=H.parent/'02b_recorder/private/tracks'
+H=H/BRANCH
 P=H/'private'
 def smooth(x,fs,width=.15):
     return gaussian_filter1d(x,fs*width,axis=0)
@@ -38,16 +42,17 @@ def innovation(t,pos,axes,depth,ts,xy,uu,seen,centres=None):
     seen[1:]=valid
     return np.concatenate((np.zeros_like(uu[:1]),np.where(valid[...,None],metric-expected,0)))
 def observation(cid,c,view):
-    f=tracks.lk_path(cid+'__'+view)
-    if f is None: return None
+    f=SOURCE/f'{cid}__{view}.npz' if BRANCH else tracks.lk_path(cid+'__'+view)
+    if f is None or not Path(f).is_file(): return None
     with np.load(f) as d:
         ts=d['times'].astype(float)
         xy=d['xy'].astype(float)
-        data=d['deltas'].astype(float)
-        counts=d['counts'][:,:15].astype(float)
+        data=d['fits' if BRANCH else 'deltas'].astype(float)
+        counts=np.nan_to_num(data[:,:15,4]) if BRANCH else d['counts'][:,:15].astype(float)
     if len(ts)<30: return None
-    dt=np.median(np.diff(ts))
-    assert np.allclose(np.diff(ts),dt) and abs(1/dt-30)<.5
+    dt=1/30 if BRANCH else np.median(np.diff(ts))
+    if not BRANCH: assert np.allclose(np.diff(ts),dt) and abs(1/dt-30)<.5
+    assert np.all(np.diff(ts)>0)
     fs=float(c['fs'])
     t=c['video_t']
     pos=c['body_pos'].transpose(1,0,2).astype(float)
@@ -74,14 +79,33 @@ def observation(cid,c,view):
     residual=np.linalg.norm(uu-trend,axis=-1)
     speed=np.linalg.norm(uu,axis=-1)
     loss=np.nan_to_num(abs(data[:,:15,3]),nan=1)
+    if BRANCH:
+        duration=np.diff(ts,prepend=ts[0])
+        seen&=((duration>=.015)&(duration<=.051))[:,None]
+        speed*=dt/np.maximum(duration[:,None],.015)
+        assert np.isfinite(data[:,:15,6:8][seen]).all()
+        residual=np.nan_to_num(data[:,:15,6],nan=0.)
+        # Fraction lost and reverse-consistency relative to the tracking screen.
+        ambiguity=1-counts/np.maximum(1,np.nan_to_num(data[:,:15,5]))+np.nan_to_num(data[:,:15,7])/.7
+        loss=ambiguity/30
+        assert np.all(ambiguity>=0)
     step=innovation(t,pos,axes,depth,ts,xy,uu,seen)
     path=np.cumsum(step,axis=0)
+    grid=ts
+    if BRANCH:
+        grid=np.linspace(ts[0],ts[-1],int(round(np.ptp(ts)*30))+1)
+        if len(grid)<30: return None
+        dt=grid[1]-grid[0]
+        # Linear interpolation avoids cubic overshoot across missed frames.
+        from scipy.interpolate import interp1d
+        path=interp1d(ts,path,axis=0)(grid)
     path=sosfiltfilt(butter(4,6,fs=1/dt,output='sos'),path,axis=0)
-    delta=CubicSpline(ts,path)(np.clip(t,ts[0],ts[-1]))
+    delta=CubicSpline(grid,path)(np.clip(t,ts[0],ts[-1]))
     # Exclude held ends. A gap is downweighted on BOTH sides to avoid differentiation spikes.
     idx=np.searchsorted(ts,t).clip(0,len(ts)-1)
     obs=seen[idx]&seen[np.maximum(idx-1,0)]&good[:,None]&(t>=ts[0])[:,None]&(t<=ts[-1])[:,None]
     support=smooth(obs.astype(float),fs,.12)**3
+    if BRANCH: support*=smooth(obs.astype(float),fs,.04)
     q=np.stack([np.log1p(residual),np.log1p(speed),np.log1p(30*loss),np.sqrt(36/np.maximum(1,counts))],-1)
     q=smooth(q[idx]*obs[...,None],fs,.2)/np.maximum(smooth(obs.astype(float),fs,.2)[...,None],1e-6)
     # Split displacement first, then lift each band. Avoid rotating an arbitrary integration constant.
@@ -102,7 +126,7 @@ def one(job):
     return [cid,1,(result['support']>.5).mean(),np.median(result['depth'])*1000,
             np.percentile(np.linalg.norm(result['plane'][2],axis=-1),90)*1000]
 if __name__=='__main__':
-    P.mkdir(exist_ok=True)
+    P.mkdir(parents=True,exist_ok=True)
     cat=vimu.catalog()
     with ProcessPoolExecutor(16) as pool:
         notes=pd.DataFrame(pool.map(one,zip(cat.clip_id,cat.camera),chunksize=3),columns=['clip_id','usable','support','mm_px','p90_mm'])
