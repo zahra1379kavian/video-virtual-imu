@@ -75,7 +75,7 @@ def match(found, ref, offset=0.0):
 
 def lead_of(name, ref):
     """Mid-swing peaks precede initial contact by a fixed part of the cycle: the median lead over all strides."""
-    if not name.endswith('_peaks'):
+    if not name.endswith(('_peaks', '_zeros')):
         return 0.0
     s = load(name)
     s = s[s.feature.eq('stride_time')]
@@ -226,17 +226,26 @@ if __name__ == '__main__':
     for label, est in refs.items():
         table += agreement('worn reference: ' + label, est, {'full': refs['full']} if label != 'full' else {}, cfs)
         people.append(est.assign(estimate='reference: ' + label))
-    for name in names:
+    def variants_of(name):
         s = load(name)
         s = s[s.feature.eq('stride_time')]
-        variants = {f'{name}: pooled over clips': pooled(s, MIN_STRIDES),
-                    f'{name}: pooled, 3-MAD trimmed': trimmed(s, MIN_STRIDES),
-                    f'{name}: pooled, MAD-based SD': mad_sd(s, MIN_STRIDES),
-                    f'{name}: pooled, matched strides only (diagnostic)': pooled(matched_only(name, ref), MIN_STRIDES),
-                    f'{name}: median of clip SDs': clip_median(s)}
-        for label, est in variants.items():
-            table += agreement(label, est, refs, cfs)
-            people.append(est.assign(estimate=label))
+        return {'pooled over clips': pooled(s, MIN_STRIDES), 'pooled, 3-MAD trimmed': trimmed(s, MIN_STRIDES),
+                'pooled, MAD-based SD': mad_sd(s, MIN_STRIDES),
+                'pooled, matched strides only (diagnostic)': pooled(matched_only(name, ref), MIN_STRIDES),
+                'median of clip SDs': clip_median(s)}
+
+    def detector(name):
+        return name.rpartition('_')[2] if name.endswith(('_peaks', '_zeros')) else 'extractor'
+
+    worn_same = {detector(n): variants_of(n) for n in names if n.startswith('worn')}
+    for name in names:
+        for label, est in variants_of(name).items():
+            targets = dict(refs)
+            if not name.startswith('worn') and detector(name) in worn_same:
+                # like for like: the worn sensors on the same clips, same detector, same estimator
+                targets['worn sensors, same clips and method'] = worn_same[detector(name)][label]
+            table += agreement(f'{name}: {label}', est, targets, cfs)
+            people.append(est.assign(estimate=f'{name}: {label}'))
     det = pd.DataFrame(det)
     table = pd.DataFrame(table)
     det.to_csv(HERE / 'strides_detection.csv', index=False)
@@ -244,4 +253,4 @@ if __name__ == '__main__':
     pd.concat(people).to_csv(HERE / 'private/strides_people.csv')
     pd.set_option('display.width', 250, 'display.max_rows', 500, 'display.max_columns', 30)
     print(det.round(3).to_string(index=False))
-    print(table[table.against.isin(['full', 'reference strides inside the clips', 'CFS'])].round(3).to_string(index=False))
+    print(table[table.against.isin(['full', 'worn sensors, same clips and method', 'CFS'])].round(3).to_string(index=False))

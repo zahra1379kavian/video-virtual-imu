@@ -32,6 +32,9 @@ OUT = HERE / 'private/strides'
 SHANK = {'left': 5, 'right': 6}
 
 
+EVENT = 'peak'      # 'peak': mid-swing maximum; 'zero': the downward zero crossing that ends the swing
+
+
 def strides(gyr, t, fs):
     """Peak times and stride intervals of one shank. gyr (T, 3) on a contiguous stretch."""
     if len(gyr) < 2.5 * fs or not np.isfinite(gyr).all():
@@ -51,6 +54,13 @@ def strides(gyr, t, fs):
     peaks, _ = find_peaks(s, distance=max(1, int(0.6 * period * fs)), height=0.5 * top, prominence=0.3 * top)
     times = []
     for p in peaks:
+        if EVENT == 'zero':
+            stop = min(len(s), p + int(0.6 * period * fs))
+            below = np.flatnonzero(s[p:stop] <= 0)
+            if len(below) and below[0] > 0:
+                k = p + below[0]
+                times.append(t[k - 1] + (t[k] - t[k - 1]) * s[k - 1] / (s[k - 1] - s[k]))
+            continue
         if 0 < p < len(s) - 1:
             a, b, c = s[p - 1], s[p], s[p + 1]
             shift = 0.5 * (a - c) / (a - 2 * b + c) if (a - 2 * b + c) != 0 else 0.0
@@ -82,7 +92,7 @@ def one(job):
             with np.load(path) as f:
                 gyr = f['gyr']
             valid, shift = c['body_valid'], 0.0
-        base = dict(source=name + '_peaks', clip_id=cid, subject=row['subject'], status='ok',
+        base = dict(source=name + '_' + EVENT + 's', clip_id=cid, subject=row['subject'], status='ok',
                     clip_start=video_t[0], clip_end=video_t[-1], lag_s=lag)
         found = False
         for side, i in SHANK.items():
@@ -97,6 +107,8 @@ def one(job):
 
 
 if __name__ == '__main__':
+    import os
+    EVENT = os.environ.get('STRIDE_EVENT', 'peak')
     specs = [tuple((arg.split(':', 1) + [None])[:2]) for arg in sys.argv[1:]]
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = [(r, specs) for r in vimu.catalog().query("task=='walk'").to_dict('records')]

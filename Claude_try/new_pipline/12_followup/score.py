@@ -81,6 +81,22 @@ def groups(avg, methods):
     return pd.DataFrame(rows), pd.DataFrame(cons)
 
 
+def by_entry(avg, methods):
+    """Paired difference of every pair of methods for every entry (rank agreement and ICC), with intervals."""
+    rows = []
+    for (group, feature), a in avg.items():
+        for j, cand in enumerate(methods):
+            for i, comp in enumerate(methods):
+                if i == j:
+                    continue
+                for z, label in [(0, 'rho'), (1, 'icc')]:
+                    d = a[:, j, z] - a[:, i, z]
+                    lo, hi = np.nanquantile(d[1:], [.025, .975]) if np.isfinite(d[1:]).mean() > .95 else (np.nan, np.nan)
+                    rows.append(dict(group=group, feature=feature, measure=label, candidate=cand, comparator=comp,
+                                     value=a[0, j, z], reference=a[0, i, z], delta=d[0], lo=lo, hi=hi))
+    return pd.DataFrame(rows)
+
+
 if __name__ == '__main__':
     panel, methods = sys.argv[1], sys.argv[2].split(',')
     cohort = sys.argv[3] if len(sys.argv) > 3 else 'evaluation'
@@ -89,6 +105,7 @@ if __name__ == '__main__':
     g, c = groups(avg, methods)
     g.to_csv(HERE / f'{panel}_groups.csv', index=False)
     c.to_csv(HERE / f'{panel}_contrasts.csv', index=False)
+    by_entry(avg, methods).to_csv(HERE / f'{panel}_entry_contrasts.csv', index=False)
     pd.set_option('display.width', 250, 'display.max_rows', 500, 'display.max_columns', 30)
     print(g.round(3).to_string(index=False))
     people = data[data.subject.isin(set(clinical.vimu.catalog(cohort).subject))].subject.nunique()
