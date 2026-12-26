@@ -99,6 +99,20 @@ all cameras ─┬─> body model per camera ──────┐
 - It is the starting estimate for everything and the final word on orientation.
 - Today it is run on one camera per clip. The multi-camera steps need it on every camera.
 
+**Choice of body model (checked 25 Dec 2026 on the papers' own tables).** GVHMR stays as the base.
+
+| Candidate | What it is | Why it does or does not fit this study |
+|---|---|---|
+| GVHMR | Offline, uses the whole clip; strongest of the compared models with static cameras | Fixed cameras and offline processing are exactly this study's setting |
+| HTD-Refine (CVPR 2026) | Not a replacement: a refinement run on top of GVHMR that matches predicted joint velocities and accelerations | Worth testing. Static-camera benchmark (RICH): acceleration error 6.8 to 4.8 m/s^2, jitter 13.0 to 3.6. Its optimisation has the same form as step 4 |
+| Human3R (2025) | Online, several people, scene and camera in one pass | Not suitable. Static cameras: position error 184.9 against 126.3 mm for GVHMR; acceleration error 143 against 10 m/s^2; its state is reset every 100 frames |
+| OnlineHMR (2026) | Causal (no future frames) version of TRAM for streaming | Not needed. Less accurate than GVHMR in camera space (43.7 against 37.0 mm on 3DPW) and less smooth than offline TRAM |
+
+Cautions for HTD-Refine: its benchmarks are 30 frames/s recordings of young, healthy people; no test on fast or
+very small motion was found, and lower jitter can also come from smoothing; its velocity predictor is trained on
+BEDLAM, RICH and H36M; release of code and weights was not confirmed. No benchmark measures what an IMU needs in
+older adults, so the choice is made by test T1b on this study's own data.
+
 ### Step 2. Tracks tied to the body
 
 - Many points on each of the body segments are tracked in each camera.
@@ -109,7 +123,7 @@ all cameras ─┬─> body model per camera ──────┐
 - Tracker: the refinement needs positions that do not drift over a 30 s clip and steps that are precise to a few
   hundredths of a pixel. CoWTracker2 is the first candidate for the drift-free part. A Lucas-Kanade refinement on
   the full-resolution frames is added only if test T2 shows that its noise is too high. In standing, Lucas-Kanade
-  and AllTracker already gave the same feature agreement, so the choice is not expected to be decisive.
+  and AllTracker already gave the same feature agreement, so choose AllTracker which is newer.
 
 ### Step 3. An uncertainty for every measurement
 
@@ -221,6 +235,35 @@ Two stages of the same idea:
 | TUG chair-rise and return-walk durations, turn step count in the TUG | Phase boundaries and step counting on short events (0.45-0.51) | Not yet diagnosed: check the phase detection on virtual signals before any modelling |
 | Chair-rise power, TUG total time | The extractor does not return them (power: one person even for worn sensors) | Extractor repair |
 
+### 5.3 Can training on public walking data close these gaps?
+
+Not the coverage gap. What is missing is observation time, not model skill: the worn sensor itself, cut to the
+video windows, loses the feature (section 2.3). A model trained elsewhere can only predict the long-walk value from
+what the clips show, and that is a prediction, not a measurement.
+
+- In this cohort such a prediction would mostly restate two features the pipeline already measures. The whole-walk
+  worn stride-time SD is tracked by the virtual step-time SD on the clips at 0.66 and by virtual gait speed at
+  -0.63. Once those two are accounted for, its remaining relation to frailty is 0.19 (39 people; not
+  distinguishable from zero).
+- Public motion data under-represent older adults. Yu, Wang and Zheng (arXiv 2511.11713, 2025) surveyed 41 public
+  motion-capture walking datasets: eight include older adults (121 people), and the general-purpose sets that give
+  ages include none. "Old-style" walking performed by young actors showed about 30% of the speed variability of
+  the young group, the opposite of real ageing. A model trained on such data would pull a frail person's gait
+  towards regular gait, which is the wrong direction for variability features.
+- No public set with raw video, worn sensors, older adults and long walks was found: Toronto Older Adults Gait
+  Archive 14 people; MoVi 90 people with video, motion capture and IMUs (ages not checked); WearGait-PD 100
+  patients and 85 age-matched controls with wearables and a walkway, video used for annotation (search summary
+  only, release of the video not confirmed).
+
+Public data does help in two places:
+
+1. **How much walking must the cameras see?** A large worn-sensor set with long walks can be cut into video-like
+   windows to find the stride count at which each feature keeps its clinical relation. This is test T8 with more
+   people and needs no video.
+2. **Fitting and checking the pipeline outside this cohort.** The frozen settings of step 3 can be fitted on an
+   external set with video and worn sensors (MoVi is the candidate), so that the 40 participants are only tested,
+   and the whole pipeline can be validated there.
+
 ## 6. Tests and experiments
 
 Order matters: each test decides whether the next one is worth running. Every pass bar is relative to a baseline on
@@ -231,6 +274,7 @@ fixed in the script before each test is scored.
 |---|---|---|---|---|
 | T0 Scoring | Can any new signal set be scored on the same clips? | Run the extractor per clip for new sets (`lib/features.py extract`), then the same-clips table | Body model reproduces section 2.2 | Fix before anything else |
 | T1 Coverage map | How much continuous steady walking do the five cameras see, per person? | For every camera, the time the whole body is visible over the full recording; strides per uninterrupted stretch | Reported, no bar | Decides whether the features of 5.2 are reachable with this rig |
+| T1b Body-model bench | Does HTD-Refine on top of GVHMR give a better starting body? | Five development people, same clips; gyroscope and accelerometer by band, amplitude along the line of sight, main features; comparators: GVHMR, and GVHMR smoothed to the same jitter (to separate measurement from smoothing) | Better than both comparators with the interval above zero on accelerometer or gyroscope at 1-6 Hz; no entry at 0.75 or more drops by over 0.05 | Keep plain GVHMR |
 | T2 Tracker bench | Which tracker meets step 2? | Insert known sub-pixel motion (0.01-1 pixel, 0.1-6 Hz) and limb-speed motion into the study's own frames, re-encode like the recorder; measure noise, gain and drift for Lucas-Kanade, AllTracker, CoTracker3, CoWTracker2 | Noise at most 0.03 pixel per frame, gain 0.9-1.1, no drift over 30 s | Add the Lucas-Kanade refinement |
 | T3 Uncertainty (core) | Does a label-free uncertainty predict where tracks beat the body model? | Fit step 3 on four tasks, score the fifth, for each of the five tasks; existing tracks; accelerometer by body region and band | Held-out task: at least as good as the better of body model and uniform tracks minus 0.02 in every region; better than the body model at trunk and arms with the interval above zero | No general model of this kind on this rig; report it as the answer to question 3 |
 | T4 Stage A on features | Does stage A move the main features? | All sites, all tasks, one setting; same-clips table; comparators: body model, attenuation-only control, uniform tracks, report's pipeline | Standing above the body model (0.41) with the interval above zero and not below the report's pipeline (0.64) by more than 0.05; chair-rise ICC above 0.43 with the interval above zero; no entry at 0.75 or more drops by over 0.05 | Stage B is not justified |
