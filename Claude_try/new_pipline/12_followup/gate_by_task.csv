@@ -1,0 +1,6 @@
+task,clips,open_clips,median_share,mean_share,longest_s
+sit_to_stand,38,0,0.0,0.0,0.0
+sway,79,73,0.982749178532311,0.9026388032292133,29.451240000004756
+tug,78,0,0.0,0.0,0.0
+turn_360,38,0,0.0,0.0,0.0
+walk,807,0,0.0,0.0,0.0
