@@ -10,7 +10,7 @@ import quiet
 
 def one(r):
     c = vimu.load(r['clip_id'])
-    q, st = quiet.gate(c, r['height_m'])
+    q, st = quiet.gate(c, quiet.body_height(r))
     fs = float(c['fs'])
     return dict(clip_id=r['clip_id'], subject=r['subject'], task=r['task'], cohort=r['cohort'], seconds=len(q) / fs,
                 gated=float(q.mean()), stretches=len(st), longest=max([(s.stop - s.start) / fs for s in st], default=0.0))

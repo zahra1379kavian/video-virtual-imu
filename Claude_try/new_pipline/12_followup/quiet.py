@@ -36,6 +36,11 @@ def lowpass(x, fs, hz=1.0):
     return sosfiltfilt(butter(2, hz, fs=fs, output='sos'), x, axis=0)
 
 
+def body_height(row):
+    """Measured height where the study has it, else the body model's own height (two people lack the measurement)."""
+    return float(row['height_m']) if np.isfinite(row['height_m']) else float(row['mesh_height_m'])
+
+
 def gate(clip, height_m):
     """q (T,) in [0, 1] and the list of gated stretches (sample slices)."""
     fs = float(clip['fs'])
