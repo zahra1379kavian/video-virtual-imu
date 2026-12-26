@@ -8,8 +8,10 @@ Three steps, each reported:
   C agreement   rank agreement and ICC(A,1) of B with the worn reference, and its relation to frailty (CFS)
 The rank composite over the two sides and the bootstrap follow T8.
 Output: strides_detection.csv, strides_agreement.csv (aggregates); private/strides_people.csv
+STRIDES_OUT=NAME writes NAME_detection.csv, NAME_agreement.csv and private/NAME_people.csv instead.
 """
 import importlib.util
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -25,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TOL = 0.15
 LEADS = {}
+PREFIX = os.environ.get('STRIDES_OUT', 'strides')
 MIN_STRIDES = 10          # per side, for a pooled SD (stated before scoring; 2 is shown as a sensitivity)
 
 
@@ -248,9 +251,9 @@ if __name__ == '__main__':
             people.append(est.assign(estimate=f'{name}: {label}'))
     det = pd.DataFrame(det)
     table = pd.DataFrame(table)
-    det.to_csv(HERE / 'strides_detection.csv', index=False)
-    table.to_csv(HERE / 'strides_agreement.csv', index=False)
-    pd.concat(people).to_csv(HERE / 'private/strides_people.csv')
+    det.to_csv(HERE / f'{PREFIX}_detection.csv', index=False)
+    table.to_csv(HERE / f'{PREFIX}_agreement.csv', index=False)
+    pd.concat(people).to_csv(HERE / f'private/{PREFIX}_people.csv')
     pd.set_option('display.width', 250, 'display.max_rows', 500, 'display.max_columns', 30)
     print(det.round(3).to_string(index=False))
     print(table[table.against.isin(['full', 'worn sensors, same clips and method', 'CFS'])].round(3).to_string(index=False))

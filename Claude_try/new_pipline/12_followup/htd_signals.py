@@ -3,6 +3,10 @@
 Calls 01b_body/compare.py::one unchanged (same WIMUSim path for GVHMR, the jerk-matched smoothing control and
 HTD-Refine; same checks that the re-simulated GVHMR equals the stored body signals). Results per clip are kept in
 private/htd_meta/<clip_id>.pkl so the run can be resumed while the refinement is still going.
+
+26 clips whose only raw files are in the study's archive fail here and are left out: the archive motion is not the
+motion their stored signals were made from (it does not cover 12 of the clips in time, and for the other 14 the
+re-simulated gyroscope correlates at most 0.999 and at the median 0.84 with the stored one, against the 0.9999 required).
 Output: 01b_body/private/{gv,htdref,matched}/<clip_id>.npz (acc, gyr, quat, pos), htd_jerk_depth.csv
 """
 import pickle

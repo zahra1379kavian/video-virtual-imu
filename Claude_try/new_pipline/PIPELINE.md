@@ -329,11 +329,12 @@ corrected versions and their results are in `12_followup/README.md`.
 | Step 4 and section 5.1 | Orientation is left to the body model; standing expected at 0.6 | In quiet stance the sway signal is mostly gravity through the body's lean, which a position correction does not change. The 0.6 came from experiment 24, which included the lean | A quiet-stance term sets the lean from the tracks, gated by measured stillness |
 | Sections 5.2 and 5.3 | Gait variability needs more observation time | T8: the clips hold enough strides; stride detection on short clips is what fails | A stride detector for short clips and pooling across clips |
 
-Outcome of the corrected T1b (222 evaluation clips, 34 people): HTD-Refine raises trunk accelerometer agreement
-at 1-3 Hz from 0.26 to 0.53 and the trunk gyroscope from 0.27 to 0.35, both beyond the smoothing control, and
-leaves the moving-task features where they were (-0.025 [-0.077, 0.024]). The step-time drop seen on five people
-does not repeat (0.880 to 0.890). The choice of body model under Step 1 is therefore revised: GVHMR refined by
-HTD-Refine.
+Outcome of the corrected T1b (969 of the 1,000 evaluation clips, 35 people, after the raw GVHMR files of the
+other clips were regenerated): HTD-Refine raises trunk accelerometer agreement at 1-3 Hz from 0.29 to 0.57 and
+the trunk gyroscope from 0.29 to 0.37, both beyond the smoothing control, and leaves the moving-task features
+where they were (+0.005 [-0.034, 0.044]; on the first 222 clips -0.025 [-0.077, 0.024]). The step-time drop seen
+on five people does not repeat (0.96 to 0.97). The choice of body model under Step 1 is therefore revised: GVHMR
+refined by HTD-Refine. The relation of the main features to frailty is the same as with GVHMR.
 
 Step 3 (weights fitted from track quality) is withdrawn: the first run's T3 showed that these measures barely
 separate good from bad tracks (ROC AUC 0.59-0.62), and using the tracks wherever they are supported gave better
