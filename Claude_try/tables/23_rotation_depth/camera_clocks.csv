@@ -1,0 +1,5 @@
+task,cameras_with_study_offset,cameras_without,kept_with_study_offset,kept_without,blind_test_cameras,blind_within_50ms,blind_test_kept_by_rule,kept_within_50ms
+sit_to_stand,22,108,22,100,22,1.0,22,1.0
+tug,55,79,53,8,55,0.545,3,1.0
+turn_360,21,125,19,75,21,0.905,14,1.0
+walk,48,148,46,71,48,0.771,20,1.0
