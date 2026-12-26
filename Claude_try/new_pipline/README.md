@@ -2,6 +2,9 @@
 
 **Study results · 25 December 2026 · Exploratory analysis**
 
+**Follow-up of 26 December:** [corrected rules and a revised model](12_followup/README.md). It supersedes the
+decisions on the body model (T1b), the tracker bench (T2), standing (T4) and gait variability (T8) below.
+
 [Open the offline report](figures/report.html) · [54-feature scorecard](11_evaluation/scorecard.csv) · [Reproduction guide](RUNBOOK.md) · [Original design](PIPELINE.md) · [Review decisions](REVIEW_NOTES.md)
 
 **Keep the previous methods as benchmarks.** The proposed weighting improved trunk acceleration at 1–3 Hz relative to GVHMR. It did not consistently beat simple track replacement, and it fell behind both previous pipelines on standing. Nine movement features agreed strongly with the worn sensors on matched clips. **All nine had identical rank and absolute agreement with GVHMR alone.** The translation correction preserved these strengths without adding to them.
