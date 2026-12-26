@@ -19,12 +19,21 @@ listed under "Gaps".
 |---|---|
 | `feature_status.csv` | The 54 entries: literature source, relation to the Clinical Frailty Scale (worn and virtual), agreement of each virtual set with the worn sensors. Aggregates only. |
 | `feature_status.py` | Holds the list and its sources, and writes the table. |
+| `feature_status_same_clips.csv` | The same entries with worn and virtual values taken from the same video clips, and the relation to frailty on those clips. Use this table for agreement. |
+| `feature_status_same_clips.py` | Writes it from the study's stored clip-level values. |
 | `papers/` | Plain-text copies of the six open-access papers (Creative Commons Attribution licence), converted from the Europe PMC full-text XML. |
 
 Columns of the table: `frailty_*` is the Spearman correlation with the Clinical Frailty Scale over people;
 `agreement_*` is the Spearman correlation between the virtual and the worn feature over people; `people_*` is the
 number of people with a value. Sets: `body_model` (GVHMR + WIMUSim), `report_pipeline` (the routed export),
 `round_two` (`a40v2_oe`). The table is exploratory: every participant has been used before.
+
+**Caution about `feature_status.csv`.** Its virtual features come from the video clips (in walking about 22 passes
+of 6 s per person), its worn features from the whole recording (the full 6-minute walk). Agreement in that table
+therefore mixes reconstruction error with different time coverage. On the same clips stride-time SD agrees at 0.75
+(0.19 in that table), gait speed at 0.87 (0.68) and the TUG 180-degree turn duration at 0.88 (0.44). On those
+short windows the worn stride-time SD no longer relates to frailty (-0.05, against 0.63 over the whole walk), so
+that gap is one of coverage. `feature_status_same_clips.csv` is the like-for-like table.
 
 ## Sources
 
