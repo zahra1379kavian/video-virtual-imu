@@ -1,10 +1,10 @@
-"""Participant-level correlations for the revised model in README section 6.
+"""Participant-level correlations for the revised model and the GVHMR baseline.
 
 From the repository root, run
     source Claude_try/new_pipline/env.sh
     "$py" 12_followup/clinical_heatmap.py
 
-The two PNGs use the evaluation cohort and all matched participants respectively.
+Each method produces evaluation and full-cohort PNGs in new_pipline/figures.
 Only feature definitions come from the agreement panel. A valid virtual measurement
 does not require a matching worn measurement or a prediction from any other model.
 """
@@ -27,7 +27,10 @@ CLINICAL = Path(
     "/mnt/TeamShare/Data_Masterfile/H20-00572_All-Dressed/Zahra-Thesis-Data/"
     "fall_datasets/preprocessed/Demographic_files/csv_files/clinical_combined.csv"
 )
-METHOD = "htd_quiet_dn"
+METHODS = {
+    "htd_quiet_dn": ("HTD-Refine + quiet stance", "clinical_heatmap"),
+    "gv": ("GVHMR + WIMUSim", "clinical_heatmap_gvhmr"),
+}
 MEASURES = {
     "cfs": "Frailty\n(CFS)",
     "fried": "Frailty\n(Fried)",
@@ -92,16 +95,16 @@ TASKS = {
 }
 
 
-def inputs(clinical_path):
+def inputs(clinical_path, method="htd_quiet_dn"):
     """One median per person and exact study key, before any clinical comparisons."""
     keys = pd.read_csv(HERE / "all_entries_keys.csv", dtype=str, keep_default_na=False,
                        usecols=[*score.K, "group", "method"])
-    keys = keys.loc[keys.method.eq(METHOD), ["group", *score.K]]
+    keys = keys.loc[keys.method.eq(method), ["group", *score.K]]
     parts = ["group", "feature", "side", "axis"]
     if keys.duplicated(parts).any():
         raise ValueError("Multiple study keys map to the same feature, side and axis")
-    # score.table replaces complete clips where the quiet-stance gate opened.
-    clips = score.table(METHOD)
+    # Only the revised model replaces clips where the quiet-stance gate opened.
+    clips = score.table(method)
     catalog = vimu.catalog()[["clip_id", "subject", "task", "condition", "cohort"]]
     matched = clips.merge(catalog, on=["clip_id", "subject", "task", "condition"],
                           how="left", validate="many_to_one")
@@ -111,9 +114,13 @@ def inputs(clinical_path):
     raw = matched.merge(keys, on=score.K, validate="many_to_one")
     medians = raw.groupby([*parts, "subject"]).value.median().unstack("subject")
     if len(medians) != len(keys):
-        raise ValueError("Missing virtual IMU keys from the revised pipeline")
+        raise ValueError(f"Missing virtual IMU keys for {method}")
 
-    peaks = strides_score.load("htdref_peaks")
+    # Quiet stance changes trunk acceleration only. Use the underlying model's shank gyroscopes.
+    source = score.BASE.get(method, method) + "_peaks"
+    peaks = strides_score.load(source)
+    if not peaks.source.eq(source).all():
+        raise ValueError(f"Unexpected stride source for {method}")
     walk = matched.loc[matched.task.eq("walk"), ["clip_id", "subject"]].drop_duplicates()
     peak_clips = peaks[["clip_id", "subject"]].drop_duplicates()
     if not peak_clips.merge(walk, how="outer", indicator=True)._merge.eq("both").all():
@@ -124,7 +131,7 @@ def inputs(clinical_path):
     scores = pd.read_csv(clinical_path, usecols=["subject", *MEASURES]).set_index("subject", verify_integrity=True)
     scores = scores[list(MEASURES)].apply(pd.to_numeric).replace([np.inf, -np.inf], np.nan)
     people = cohort.index.intersection(scores.index).sort_values()
-    print(f"Matched {len(people)} of {len(scores)} clinical records and {len(cohort)} virtual IMU participants")
+    print(f"{method} matched {len(people)} of {len(scores)} clinical records and {len(cohort)} virtual IMU participants")
     return medians, sides, scores.loc[people], cohort.loc[people]
 
 
@@ -148,7 +155,7 @@ def correlations(medians, sides, scores):
     bounds = pd.DataFrame({"low": n.min().min(axis=1), "high": n.max().max(axis=1)})
     expected = {(group, f) for group, (_, labels) in TASKS.items() for f in labels}
     if set(rho.index) != expected:
-        raise ValueError("Heatmap labels and revised model features disagree")
+        raise ValueError("Heatmap labels and model features disagree")
     return rho, bounds
 
 
@@ -205,7 +212,7 @@ def heatmap(rho, bounds, cohort, injury_count, path):
     fig = plt.figure(figsize=(w / 72, h / 72), facecolor="white")
     fig.text(10 / w, 1 - 24 / h, "Virtual IMU features and clinical measures", fontsize=23,
              weight="bold", va="center", color=INK)
-    fig.text(.5, 1 - 24 / h, cohort, ha="center", va="center", color=MUTED, fontsize=17)
+    fig.text(.53, 1 - 24 / h, cohort, ha="center", va="center", color=MUTED, fontsize=17)
     fig.text(1 - 295 / w, 1 - 24 / h, "Spearman ρ", ha="right", va="center", color=INK, fontsize=16)
     scale = fig.add_axes([1 - 280 / w, 1 - 21 / h, 255 / w, 10 / h])
     scale.imshow(np.linspace(-1, 1, 513)[None, :], cmap=CMAP, aspect="auto", extent=(-1, 1, 0, 1))
@@ -229,19 +236,21 @@ def heatmap(rho, bounds, cohort, injury_count, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--clinical", type=Path, default=CLINICAL)
-    parser.add_argument("--output-dir", type=Path, default=HERE)
+    parser.add_argument("--output-dir", type=Path, default=HERE.parent / "figures")
     args = parser.parse_args()
     font_manager.findfont("Times New Roman", fallback_to_default=False)
     mpl.rcParams.update({"font.family": "Times New Roman"})
-    medians, sides, clinical, cohort = inputs(args.clinical)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    for suffix, people, title in [
-        ("", clinical.loc[cohort.eq("evaluation")], "Evaluation cohort"),
-        ("_all", clinical, "Full cohort"),
-    ]:
-        rho, bounds = correlations(medians, sides, people)
-        heatmap(rho, bounds, f"{title}   ·   {len(people)} participants", people.injurious_falls.gt(0).sum(),
-                args.output_dir / f"clinical_heatmap{suffix}.png")
+    for method, (label, stem) in METHODS.items():
+        medians, sides, clinical, cohort = inputs(args.clinical, method)
+        for suffix, people, title in [
+            ("", clinical.loc[cohort.eq("evaluation")], "Evaluation cohort"),
+            ("_all", clinical, "Full cohort"),
+        ]:
+            rho, bounds = correlations(medians, sides, people)
+            heading = f"{label}   ·   {title} (n = {len(people)})"
+            heatmap(rho, bounds, heading, people.injurious_falls.gt(0).sum(),
+                    args.output_dir / f"{stem}{suffix}.png")
 
 
 if __name__ == "__main__":
