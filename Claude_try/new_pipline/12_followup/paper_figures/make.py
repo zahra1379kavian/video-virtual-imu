@@ -14,11 +14,13 @@ from concurrent.futures import ProcessPoolExecutor
 from diagnostics import make_diagnostics
 from features_panel import make_features
 from frailty import make_frailty
+from reviewer_panels import make_checks
 from stride_panels import make_strides
 from waveforms import make_waves
 
 SECTIONS = {"features": make_features, "waveforms": make_waves,
-            "diagnostics": make_diagnostics, "strides": make_strides, "frailty": make_frailty}
+            "diagnostics": make_diagnostics, "strides": make_strides, "frailty": make_frailty,
+            "checks": make_checks}
 
 
 def main():
