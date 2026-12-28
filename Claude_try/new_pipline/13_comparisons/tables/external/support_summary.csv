@@ -1,0 +1,4 @@
+mask,finite_clip_keys,scored_clip_keys,scored_clips,people,keys,entries,min_n,max_n,reference_rho,reference_icc
+paper,7955,7955,929,35,71,48,15,35,0.6957262809390875,0.5836057850304732
+paper_restricted_to_joint_keys,7955,5855,928,35,56,45,15,35,0.7107159877172745,0.604351190809989
+joint,2865,2564,563,35,56,45,10,34,0.7075016179251334,0.5661505198102071
