@@ -65,13 +65,13 @@ def gate(clip, height_m):
     return q, stretches
 
 
-def view_displacement(view_id, height_m, t, window, band=BAND, tracker='lk30'):
+def view_displacement(view_id, height_m, t, window, band=BAND, tracker='lk30', min_frames=5 * 30):
     """lib/sway.view_displacement restricted to one stretch: axes, path and filter use only its frames."""
     lk = tracks.load_lk(view_id)
     if lk is None:
         return None
     inside = (lk['t'] >= window[0]) & (lk['t'] <= window[1])
-    if inside.sum() < 5 * 30:
+    if inside.sum() < min_frames:
         return None
     axes = sway.ground_axes(lk['xy'][inside], height_m)
     if axes is None:
@@ -102,7 +102,7 @@ def view_displacement(view_id, height_m, t, window, band=BAND, tracker='lk30'):
     return out
 
 
-def displacement(clip_id, height_m, t, window, band=BAND, denoise=False, fs=128.0, tracker='lk30'):
+def displacement(clip_id, height_m, t, window, band=BAND, denoise=False, fs=128.0, tracker='lk30', min_frames=5 * 30):
     """Weighted mean over the clip's views, weights as in lib/sway.displacement.
 
     denoise: the cameras measure the same displacement, so their scatter about the mean estimates how much of the
@@ -113,7 +113,7 @@ def displacement(clip_id, height_m, t, window, band=BAND, denoise=False, fs=128.
     """
     views, weights = [], []
     for view in tracks.views(clip_id).to_dict('records'):
-        d = view_displacement(f"{clip_id}__{view['camera']}", height_m, t, window, band, tracker)
+        d = view_displacement(f"{clip_id}__{view['camera']}", height_m, t, window, band, tracker, min_frames)
         if d is None:
             continue
         views.append(d)
