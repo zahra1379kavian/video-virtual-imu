@@ -1,0 +1,17 @@
+method,clinical,cells,nominal,map_bh,joint_bh
+gv,cfs,49,33,15,14
+gv,falls,49,2,0,0
+gv,fried,49,21,12,12
+gv,gait_speed,49,22,19,19
+gv,grip,49,10,2,2
+gv,injurious_falls,49,2,0,0
+gv,medications_count,49,9,0,0
+gv,muscle_cm,49,2,0,0
+htd_quiet_dn,cfs,49,32,17,17
+htd_quiet_dn,falls,49,4,0,0
+htd_quiet_dn,fried,49,23,9,9
+htd_quiet_dn,gait_speed,49,26,18,18
+htd_quiet_dn,grip,49,16,3,3
+htd_quiet_dn,injurious_falls,49,1,0,0
+htd_quiet_dn,medications_count,49,10,0,0
+htd_quiet_dn,muscle_cm,49,2,0,0

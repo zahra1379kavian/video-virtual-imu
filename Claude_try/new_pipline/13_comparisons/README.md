@@ -2,6 +2,8 @@
 
 **Results from 35 participants and 969 clips** · 28 December 2026
 
+The [reviewer checks for items 3–8](reviewer_checks/README.md) cover limits of agreement, subgroup errors, timing and sensor placement, clinical correlations after multiple testing, failure cases and the limits of retest coverage.
+
 The clearest benefit of **HTD-Refine** was better reconstruction of the acceleration waveform during movement. The **Lucas–Kanade stance correction** accounted for most of the gain in average feature rank agreement. The correction combines tracking, several views and a physical model of sway. A separate tracker comparison tested which part of that benefit depended on Lucas–Kanade.
 
 The full pipeline had the highest **1–3 Hz trunk/head acceleration correlation** of the six pipelines tested, r = 0.649. IMUSim was the closest replacement at 0.619. The difference was +0.030 [0.017, 0.042]. Mean feature rank agreement did not reliably distinguish these two simulators. Several alternatives lost many walking observations at the feature extraction stage. This matters for interpreting their scores.

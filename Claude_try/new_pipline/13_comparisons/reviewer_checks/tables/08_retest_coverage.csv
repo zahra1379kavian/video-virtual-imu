@@ -1,0 +1,7 @@
+task,condition,participants,clips,people_multiple_clips,max_clips,people_multiple_worn_recordings,keys,min_people_repeat_key,max_people_repeat_key,keys_with_10_repeats
+sit_to_stand,5x,28,28,0,1,0,5,0,0,0
+sway,eyes_closed,32,32,0,1,0,10,0,0,0
+sway,eyes_open,34,34,0,1,0,10,0,0,0
+tug,3m_walkway,35,70,28,4,0,10,0,7,0
+turn_360,1x,31,31,0,1,0,8,0,0,0
+walk,6min,35,774,35,31,0,28,10,35,28
