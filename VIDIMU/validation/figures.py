@@ -159,7 +159,7 @@ def rank_table(q):
         text(ax,.883,j,score(item,True))
     save(fig,'01_feature_rank_agreement')
 
-def summary_table(q,metric):
+def summary_table(q,metric,clips):
     d=q[(q.metric==metric)&q.group.isin(GROUP)].set_index(['group','method'])
     cols=[g for g in GROUP if g in d.index.get_level_values(0)]
     n=int(d.loc[('All entries','gv'),'entries'])
@@ -177,7 +177,7 @@ def summary_table(q,metric):
             text(ax,x,j,score(d.loc[(g,m)]),size=12.3)
     for j,m in enumerate(NAMES):
         text(ax,.01,j,m,align='left',size=12.6)
-    save(fig,f'table_{metric}_208_clips_{n}_entries')
+    save(fig,f'table_{metric}_{clips}_clips_{n}_entries')
 
 def strides(measures):
     m=measures[(measures.group=='Mid-swing')&(measures.feature=='Stride time (s)')]
@@ -245,9 +245,14 @@ def main():
     task_plot(s)
     orientation(s)
     delta_plot(s)
-    strides(read('measurements'))
-    for metric in ['rho','icc']:summary_table(q,metric)
+    measurements,audit=read('measurements'),read('eligibility')
+    strides(measurements)
+    keys=['task','group','feature','site']
+    matched=measurements.pivot(index=['clip',*keys],columns='source',values='value')[SOURCES].dropna().reset_index()
+    eligible=audit[audit.included & audit.group.isin(GROUPS)]
+    clips=matched.merge(eligible,on=keys,validate='many_to_one')['clip'].nunique()
+    for metric in ['rho','icc']:summary_table(q,metric,clips)
     for group in [*GROUPS,'Mid-swing']:
-        details(read('by_feature'),read('eligibility'),group)
+        details(read('by_feature'),audit,group)
 
 if __name__=='__main__':main()

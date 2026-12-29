@@ -55,8 +55,10 @@ def feature_stats(d):
         for row in estimates(z,['rho','icc']):
             entry_rows.append(dict(zip(keys,k))|dict(keys=len(sites),n_min=sites.n.min(),n_max=sites.n.max())|row)
     summaries=[]
-    for group in ['All entries',*GROUPS,'Mid-swing']:
-        subset=[val for k,val in entries.items() if (k[0] in GROUPS if group=='All entries' else k[0]==group)]
+    families={'All entries':GROUPS,'Lower body':GROUPS[:2],
+              **{g:[g] for g in [*GROUPS,'Mid-swing']}}
+    for group,groups in families.items():
+        subset=[val for k,val in entries.items() if k[0] in groups]
         if not subset:continue
         for row in estimates(np.mean(subset,axis=0),['rho','icc']):
             summaries.append(dict(group=group,entries=len(subset))|row)

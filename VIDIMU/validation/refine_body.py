@@ -1,5 +1,6 @@
 """HTD-Refine static SMPL-X settings from 01b_body/refine.py, no study catalogue dependency."""
 import hashlib
+import os
 import sys
 import time
 import traceback
@@ -46,9 +47,15 @@ if __name__=='__main__':
     assert h.hexdigest()=='a6e5f95a287a45dc1e4944fe7381e7d0c5fe02d4009c5794b09717077a4e1a26'
     model=pva.load_full_model(weights,device='cuda')
     clips=ids()[int(sys.argv[1])::int(sys.argv[2])]
+    completed=0
     for c in clips:
         dest=WORK/'htd'/c
         if (dest/'done').exists(): continue
+        # The optimizer retains CUDA allocations across trials. Reload only between
+        # completed trials so the original FP32 settings fit on a 24 GiB card.
+        if completed>=44:
+            print('Reloading refinement worker between trials',flush=True)
+            os.execv(sys.executable,[sys.executable,'-u',*sys.argv])
         while not (WORK/'gvhmr'/c/'hmr4d_results.pt').exists():
             if (WORK/'body.done').exists():break
             time.sleep(2)
@@ -56,6 +63,7 @@ if __name__=='__main__':
         try:
             torch.cuda.reset_peak_memory_stats()
             one(c,model,dest)
+            completed+=1
             print('done',c,round(time.monotonic()-tic,2),'GB',round(torch.cuda.max_memory_allocated()/1e9,2),flush=True)
         except Exception:
             traceback.print_exc()

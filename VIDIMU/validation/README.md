@@ -2,6 +2,42 @@
 
 This study uses the [revised pipeline](../../Claude_try/new_pipline/12_followup/README.md) with the model selected in the [paper figure code](../../Claude_try/new_pipline/12_followup/paper_figures/labels.py), `htd_quiet_dn`. It compares GVHMR and HTD-Refine plus the quiet-standing correction on the same recordings. No VIDIMU sensor measurements enter reconstruction, model training or parameter selection. Timing alignment and scoring use measured data.
 
+## Results
+
+**Refinement modestly improved angular-velocity agreement. The feature estimates do not show a clear overall improvement.** All 16 participants completed all 13 tasks. We matched 1,040 site–trial pairs over 97.1 minutes of common recording time. These results are for the supplied paired subset. With just 16 people, estimates for individual features have substantial uncertainty.
+
+[Rank agreement](figures/revised/paper/01_feature_rank_agreement.png) · [Trunk by task](figures/revised/paper/02_trunk_angular_velocity_by_task.png) · [Orientation error](figures/revised/paper/03_orientation_mae_by_region.png) · [Angular velocity by region](figures/revised/paper/04_angular_velocity_by_region.png) · [Stride time](figures/revised/paper/05_mid_swing_stride_time.png)
+
+| Measure | GVHMR | Frozen pipeline | Paired change [95% CI] |
+| --- | ---: | ---: | ---: |
+| Angular velocity r, 0.1–6 Hz | 0.517 | 0.533 | +0.016 [0.012, 0.020] |
+| Angular speed r, no axis fit | 0.527 | 0.541 | +0.015 [0.009, 0.022] |
+| Angular velocity RMSE (rad/s) | 0.343 | 0.338 | −0.006 [−0.007, −0.004] |
+| Mean absolute inclination error (°) | 8.92 | 8.96 | +0.04 [−0.10, 0.18] |
+| Mean absolute 0.5 s rotation change error (°) | 5.03 | 4.93 | −0.10 [−0.12, −0.08] |
+| [Mean Spearman ρ, 47 entries](figures/revised/paper/table_rho_192_clips_47_entries.png) | 0.708 | 0.715 | +0.007 [−0.041, 0.039] |
+| [Mean ICC(A,1), 47 entries](figures/revised/paper/table_icc_192_clips_47_entries.png) | 0.631 | 0.626 | −0.005 [−0.046, 0.031] |
+| Mean Spearman ρ, 20 lower-body entries | 0.626 | 0.616 | −0.010 [−0.127, 0.072] |
+| Mean ICC(A,1), 20 lower-body entries | 0.532 | 0.507 | −0.025 [−0.124, 0.057] |
+
+Changes use unrounded estimates. Lower error is better. The refined angular-velocity r was 0.703 for A01–A04 and 0.458 for A05–A13. Across lower-body trials, using N-pose axes without fitting a cross-half rotation yielded 0.689.
+
+**Feature coverage.** The main feature tables use 192 trials and 13–16 paired participants per eligible key. They combine 16 [walking](figures/revised/supplement/features_walking.png) and four [chair-rise](figures/revised/supplement/features_chair_rises.png) entries with 27 additional [wrist](figures/revised/supplement/features_arm_tasks.png) entries. These task–feature combinations differ from the original paper plots. The five-rise duration estimate agreed closely with the IMU-derived estimate (mean absolute error 0.26 s, ρ 0.993, ICC 0.996). Some other measures agreed poorly, including double support and peak trunk rate.
+
+The standard detector yielded only 0–5 paired people per key for backward walking. All eight A02 entries fell below the ten-person minimum. All 16 backward walks contributed to waveform analyses and the separate [mid-swing analysis](figures/revised/supplement/features_mid-swing.png). Its refined stride-time ρ was 0.922 for forward walking, 0.881 for backward walking and 0.970 for line walking. This secondary analysis stays outside the 47-entry mean.
+
+**Quality checks.** The quiet-standing gate opened on 43 trials. The tracking branch replaced some lumbar acceleration on 27. The remaining 16 lacked usable displacement support for that correction. All output signals were finite. The verification script recomputed 176 method–key rank and ICC pairs with independent Spearman and two-way ANOVA calculations.
+
+| Timing and data sensitivity, 0.1–6 Hz | Trials | GVHMR r | Frozen r | Change [95% CI] |
+| --- | ---: | ---: | ---: | ---: |
+| Main analysis | 208 | 0.517 | 0.533 | +0.016 [0.012, 0.020] |
+| Omit first 6.5 s of both streams | 208 | 0.511 | 0.528 | +0.017 [0.011, 0.023] |
+| Duration difference ≤ 0.5 s | 188 | 0.549 | 0.569 | +0.020 [0.014, 0.025] |
+| Both timing checks | 188 | 0.544 | 0.562 | +0.018 [0.011, 0.026] |
+| Exclude any worn rotation jump over 30° in 20 ms | 193 | 0.508 | 0.525 | +0.017 [0.012, 0.022] |
+
+The largest absolute duration gap was 10.83 s (S54_A01_T03). About 10.6% of adjacent orientations were unchanged on average across trial–site pairs. The largest single-sample rotation was 152° (S54_A08_T02, right wrist). These sensitivity checks are descriptive. Repeated samples, sensor fusion and timing errors can affect the angular velocity derivative.
+
 ## What VIDIMU can test
 
 The [VIDIMU paper](https://arxiv.org/pdf/2303.16150) describes a single fixed RGB camera and five wearable sensors moved between two configurations. The supplied paired subset has 16 people and one selected trial per person for each of 13 activities. The 208 videos comprise 179,076 frames, about 99.5 minutes at the authors' nominal 30 Hz. That is 5.0–7.5 minutes per participant. Individual clips span 10.7–69.6 s with a median of 26.4 s. Trial selection follows the [authors' notebook](../vidimu-tools/synchronize/EstimateFileSynchronization.ipynb) and the original `videoandimus` archive, including S48.

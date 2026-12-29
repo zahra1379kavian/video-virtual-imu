@@ -2,3 +2,4 @@
 /private/
 /archive
 __pycache__/
+*.png

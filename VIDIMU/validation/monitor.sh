@@ -2,6 +2,11 @@
 # Read-only progress report, including any per-clip worker errors.
 source "$(dirname "$0")/env.sh"
 date -Is
+if [[ ! -f "$VIDIMU_WORK/clips.txt" && -f archive/SHA256SUMS ]]; then
+    echo "Published and verified in $(readlink -f archive)"
+    cat archive/analysis/checks.json
+    exit 0
+fi
 "$AP" - <<'PY'
 from paths import WORK,ids
 for pattern in ['pose/{}.npz','gvhmr/{}/hmr4d_results.pt','htd/{}/done','signals/htd_quiet_dn/{}.npz']:
