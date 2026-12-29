@@ -4,8 +4,8 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
@@ -46,9 +46,9 @@ def stage_pairs(archive, work, subjects, activities):
     with ZipFile(archive) as z:
         # The supplied ZIP has extra bytes later in the archive. zipfile treats
         # these as a prefix, but the first local header actually starts at zero.
-        offset = z.getinfo("dataset/").header_offset
+        offset = z.infolist()[0].header_offset
         if offset:
-            if (offset, archive.stat().st_size) != (95975699, 432795341):
+            if (offset, archive.stat().st_size) != (95_975_699, 432_795_341):
                 raise ValueError(f"Unrecognized ZIP offset {offset} in {archive}")
             print(f"Using unadjusted ZIP offsets for videoandimus ({offset:,} extra bytes).")
 
@@ -83,20 +83,21 @@ def run_notebook(archive, work, full):
     cells = json.loads(NOTEBOOK.read_text())["cells"]
     scope = {"__name__": "__main__"}
     old_dir = Path.cwd()
-    os.chdir(NOTEBOOK.parent)  # the notebook imports ../utils from its working directory
+    # The notebook imports ../utils relative to its working directory.
+    os.chdir(NOTEBOOK.parent)
     try:
         for index, cell in enumerate(cells):
             if cell["cell_type"] != "code":
                 continue
             source = "".join(cell["source"])
-            if index == 10:  # activity loop
+            if index == 10:  # Activity loop in the pinned notebook
                 if not full:
                     scope["subjects"] = scope["subjects"][:4]
                     scope["dataset_activities"] = scope["dataset_activities"][:1]
                     scope["activities_legend"] = scope["activities_legend"][:1]
                 stage_pairs(archive, work, scope["subjects"], scope["dataset_activities"])
             exec(compile(source, f"{NOTEBOOK.name} cell {index}", "exec"), scope)
-            if index == 4:  # dataset root setting in the upstream README
+            if index == 4:  # Dataset root setting in the upstream README
                 scope["fulldatasetpath"] = str(work)
     finally:
         os.chdir(old_dir)
@@ -115,7 +116,7 @@ def verify_figure(fig):
     """Independently check the plotted samples, title values, trial IDs and shifts."""
     print("Trial         Smooth   Center   Shift   Cut IMU   Cut video")
     for i, expected in enumerate(PAPER):
-        a, b, c, d, e = fig.axes[5 * i:5 * i + 5]
+        a, b, c, d, e = fig.axes[5 * i : 5 * i + 5]
         trial = a.get_title().split(".")[0]
         if "knee_angle_l" not in a.get_title() or not b.get_title().startswith(trial + ".csv"):
             raise ValueError(f"Wrong joint or video for {trial}")
@@ -129,7 +130,13 @@ def verify_figure(fig):
                 raise ValueError(f"RMSE label disagrees with plotted data for {trial}")
             errors.append(rmse)
         cuts = re.search(r"cut imu:(\d+), cut vid:(\d+)", e.get_title())
-        actual = (trial, *errors, *map(int, cuts.groups()))
+        if not cuts:
+            raise ValueError(f"Missing shift labels for {trial}")
+        shifts = tuple(map(int, cuts.groups()))
+        # A shift of k must leave the last 180-k samples of D at the start of E.
+        for before, after, k in zip(d.lines, e.lines, shifts):
+            np.testing.assert_array_equal(before.get_ydata()[k:], after.get_ydata()[:180-k])
+        actual = (trial, *errors, *shifts)
         print("{:<13} {:>6}   {:>6}  {:>6}   {:>7}   {:>9}".format(*actual))
         if actual != expected:
             raise ValueError(f"Figure 5 mismatch: {actual} vs paper {expected}")
@@ -141,6 +148,8 @@ def export_figure(fig):
     for panel in fig.axes[20:]:
         panel.remove()
     fig.set_size_inches(30, 12.8)
+    # Start both exports with the same margins, regardless of the original row count.
+    fig.subplots_adjust(left=0.03, right=0.99, bottom=0.05, top=0.9, wspace=0.15, hspace=0.45)
     grid = fig.add_gridspec(4, 5)
     for i, panel in enumerate(fig.axes):
         panel.set_subplotspec(grid[i])
@@ -160,13 +169,18 @@ def export_figure(fig):
         text.set_fontfamily(family)
     grid.tight_layout(fig, rect=(0, 0, 1, 0.955), pad=0.6, h_pad=1.2, w_pad=1.2)
     headings = [
-        "A. IMU estimate", "B. Video estimate", "C. Smoothed signals (6 s)",
-        "D. Mean removed (6 s)", "E. Synchronized signals (6 s)",
+        "A. IMU estimate",
+        "B. Video estimate",
+        "C. Smoothed signals (6 s)",
+        "D. Mean removed (6 s)",
+        "E. Synchronized signals (6 s)",
     ]
     for panel, label in zip(fig.axes[:5], headings):
         box = panel.get_position()
-        fig.text((box.x0 + box.x1) / 2, 0.948, label, ha="center", va="center",
-                 family=family, fontsize=19, weight="bold")
+        fig.text(
+            (box.x0 + box.x1) / 2, 0.948, label, ha="center", va="center",
+            family=family, fontsize=19, weight="bold",
+        )
     path = ROOT / "results" / "figure5.png"
     path.parent.mkdir(exist_ok=True)
     fig.savefig(path, dpi=160, bbox_inches="tight", pad_inches=0.12)
