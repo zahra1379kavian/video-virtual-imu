@@ -1,0 +1,84 @@
+{
+  "checkpoint_sha256": {
+    "SMPLX_NEUTRAL.npz": "bdf06146e27d92022fe5dadad3b9203373f6879eca8e4d8235359ee3ec6a5a74",
+    "epoch=10-step=25000.ckpt": "2dcf79638109781d1ae5f5c44fee5f55bc83291c210653feead9b7f04fa6f20e",
+    "gvhmr_siga24_release.ckpt": "4fae7da2de388d5da3514cb27a2d003f364dacb280e9cf88972b710e589c6b91",
+    "pvanet.pt": "a6e5f95a287a45dc1e4944fe7381e7d0c5fe02d4009c5794b09717077a4e1a26",
+    "rtmdet_m_8xb32-300e_coco_20220719_112220-229f527c.pth": "229f527ca88498e8894a778a62a878a322b4a3ea2cae09ea537d34b7e907792b",
+    "rtmw-dw-x-l_simcc-cocktail14_270e-384x288-20231122.pth": "afa589fa16bf8b9bab0807c806538a43bead39ed0151b79f41adcf551e3bcfb0"
+  },
+  "environments": {
+    "AP": {
+      "packages": {
+        "av": "17.1.0",
+        "h5py": "3.16.0",
+        "matplotlib": "3.10.9",
+        "numpy": "1.24.4",
+        "opencv-python-headless": "4.10.0.84",
+        "pandas": "2.3.3",
+        "scipy": "1.15.3"
+      },
+      "python": "3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]"
+    },
+    "GP": {
+      "packages": {
+        "av": "13.0.0",
+        "h5py": "3.16.0",
+        "hydra-core": "1.3.0",
+        "matplotlib": "3.10.9",
+        "numpy": "1.23.5",
+        "opencv-python": "4.11.0.86",
+        "pandas": "2.3.3",
+        "pytorch-lightning": "2.6.6",
+        "pytorch3d": "0.7.6",
+        "scipy": "1.15.3",
+        "smplx": "0.1.28",
+        "torch": "2.3.0+cu121"
+      },
+      "python": "3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]"
+    },
+    "PP": {
+      "packages": {
+        "av": "13.1.0",
+        "h5py": "3.16.0",
+        "matplotlib": "3.10.9",
+        "mmcv": "2.1.0",
+        "mmdet": "3.2.0",
+        "mmengine": "0.10.7",
+        "mmpose": "1.3.2",
+        "numpy": "1.24.4",
+        "opencv-python": "4.10.0.84",
+        "pandas": "2.3.3",
+        "scipy": "1.15.3",
+        "torch": "2.1.2+cu118"
+      },
+      "python": "3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]"
+    }
+  },
+  "model_training": false,
+  "simulation_hz": 50,
+  "simulation_lowpass_hz": 6,
+  "study_source_sha256": {
+    "Claude_try/lib/vimu.py": "22a4351ab5bfb17a0b9b09df635a3657782db0852c6f1acbabe6a5114e08348b",
+    "Claude_try/new_pipline/01b_body/private/HTD/scripts/demo_optimization.py": "5d15e0b4d1d4f772833a640fe814cd7aa39a439e4854adf92af7d53e11125ae0",
+    "Claude_try/new_pipline/01b_body/private/HTD/scripts/demo_pvanet.py": "f4d2b788213e50ae32cacff663ea20792b92b0328613616fa293a3bf5fc183a0",
+    "Claude_try/new_pipline/11_evaluation/clinical.py": "04c4a49a5954826e4a4d60590d1e82fae6dc665a83fbe4d63a28caa63503416a",
+    "Claude_try/new_pipline/12_followup/paper_figures/labels.py": "1266afd16b523647b297eb413ec0a19689f49b2b9c438f3078e840ed83d35fe4",
+    "Claude_try/new_pipline/12_followup/paper_figures/layout.py": "b3209aedd5a0a582ddbfc4f23b3d8f2e498173a8f1a0d1d7e69cd2e01e09f741",
+    "Claude_try/new_pipline/12_followup/quiet.py": "6137660243fd9170154ff49303be7813670a406002a1f650fcb418c6942c3da9",
+    "Claude_try/new_pipline/12_followup/stride_peaks.py": "b0c436edc47a065264cee3435671f9912ab83e869dec1ba9ee3946a02b0b6a6c",
+    "movement_features/main_code/extract_imu_features.py": "dc5c1d71768095d2976cd0efab1e20d1810a39887b76a93d1b10e7391a323799",
+    "preprocessing/imu/movement_phase/algorithms.py": "349dde1ee9115fb8f6c8d471f6a268bc3ba328642966e7830e38f0484a6c2826",
+    "preprocessing/pose_quality.py": "f14c0ba2eb7eb26ec9a4c60c1f54f83500ee94a8f5cfeb8ee120c86d8cb44b29",
+    "preprocessing/run_pose_pipeline.py": "f4d79c7a81de0b6c40f44e99fa6745e83eafdabb5052e7b6042824785807aa4f",
+    "sensor_reconstruction/baselines/gvhmr_wimusim/pipeline/virtual_imu.py": "7b312987d6a3cc113391262c45bb537b3e4c2eb9142f88aa1a06fb0d4c3f225a",
+    "sensor_reconstruction/track_fusion/tracking/shared/tracking.py": "45eced92ede235bd5bea86e39294040d561afe7c620ff5b19a63de92eb738f02"
+  },
+  "target": "htd_quiet_dn",
+  "vendor_commits": {
+    "GVHMR": "ee960bb6e2ea2d381aa97f08e9b71ef320b624b1",
+    "WIMUSim": "770d65a819b7988356834e3d51b00a201a3b9f5b"
+  },
+  "video_hz": 30,
+  "vidimu_fine_tuning": false
+}

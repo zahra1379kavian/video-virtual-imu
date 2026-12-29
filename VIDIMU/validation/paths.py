@@ -9,6 +9,5 @@ ARCHIVE = DATA / 'frozen_validation'
 WORK = Path(os.environ.get('VIDIMU_WORK', '/Data/zkavian/VIDIMU'))
 VENDOR = Path.home() / 'fall_project/reconstruct_sensors_by_camera/vendor'
 HTD = P / '01b_body/private'
-OUT = HERE / 'results'
 def ids():
     return (WORK / 'clips.txt').read_text().splitlines()

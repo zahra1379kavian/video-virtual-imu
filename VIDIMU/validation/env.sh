@@ -10,6 +10,12 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_TH
 export TMPDIR="$VIDIMU_WORK/tmp"
 export GP="$VIRTUAL_IMU_STUDY_STORE/envs/gvhmr/bin/python"
 export PP="$HOME/fall_project/.venv/bin/python"
+export AP="$ROOT/.venv/bin/python"
 umask 077
 cd "$HERE"
 mkdir -p "$TMPDIR" logs
+export VIRTUAL_IMU_PAPER_OUTPUT="$VIDIMU_WORK"
+export VIRTUAL_IMU_TRACKING_CACHE="$VIDIMU_WORK/cache"
+export CLAUDE_TRY_PRIVATE="$VIDIMU_WORK/private"
+export PYTHONPATH="$PYTHONPATH:$ROOT/sensor_reconstruction/track_fusion/tracking"
+export CLAUDE_TRY="$ROOT/Claude_try"
