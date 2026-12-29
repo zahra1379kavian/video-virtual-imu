@@ -54,7 +54,7 @@ def task_plot(s):
     for k,(ax,b) in enumerate(zip(axs,DTYPE)):
         axes(ax,list(TASKS.values()),k==0)
         ax.set_title(LABEL[k],fontsize=15,weight='bold',pad=5)
-        ax.set_xticks(np.arange(left,1.01,.25))
+        ax.set_xticks(np.arange(left,1.01,.25) if left>=-.25 else np.arange(-.5,1.01,.5))
         ax.set_xlim(left-.03,1.03)
         ax.axhline(3.5,color=L.RULE,lw=1)
         for j,a in enumerate(TASKS):

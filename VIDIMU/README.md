@@ -1,5 +1,7 @@
 # VIDIMU Figure 5 reproduction
 
+For the separate [frozen video-to-IMU validation on the 16 paired participants](validation/README.md), see [the new figures](validation/figures/revised/paper/).
+
 **All four trials matched [Figure 5 on page 6](https://arxiv.org/pdf/2303.16150#page=6).** The test compares left knee angles during walking forward (A01). All 12 root mean squared errors (RMSEs) match to the published two decimal places. All eight sample counts match exactly.
 
 [Open the full-resolution figure](results/figure5.png) · [Run script](reproduce_figure5.py) · [Original notebook](vidimu-tools/synchronize/EstimateFileSynchronization.ipynb)

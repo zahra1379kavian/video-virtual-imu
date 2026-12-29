@@ -86,7 +86,7 @@ def virtual_only(job):
     tr=trial(c,t,sensors,method)
     values,_=ext.extract_features(tr,None)
     wanted={k for k,_ in MAIN['walking' if tr['task']=='walk' else tr['task']]}
-    return [dict(clip=c,method_id=method,activity=c[4:7],**row) for row in values if row['feature'] in wanted]
+    return [dict(clip=c,method_id=method,activity=c[4:7],**(row | {'source':str(tr['path'].relative_to(WORK))})) for row in values if row['feature'] in wanted]
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
