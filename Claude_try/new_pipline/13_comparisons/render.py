@@ -49,7 +49,7 @@ LABEL = {
     "ws_q": "WHAM + SmoothNet",
     "wsi_q": "WHAM + SmoothNet + IMUSim",
     "gv_q": "No HTD-Refine",
-    "htdref": "No stance correction",
+    "htdref": "No sway correction",
     "gv": "Neither component",
     "gravity": "Gravity term only",
     "translation": "Translation term only",
@@ -76,7 +76,7 @@ BRIEF = {
     "ws_q": "WHAM +\nSmoothNet",
     "wsi_q": "All three\nreplaced",
     "gv_q": "No HTD-\nRefine",
-    "htdref": "No stance\ncorrection",
+    "htdref": "No sway\ncorrection",
     "gv": "Neither",
 }
 COMPONENTS = {
@@ -119,11 +119,11 @@ def main_table(panel):
         gyr = wave.loc[m, "gyr", "trunk", "mid"]
         row.extend([fmt(acc.r), fmt(acc.ratio, 2), fmt(gyr.r)])
         rows.append(highlight(row, m))
-    heads = ["Body", "Refinement", "Simulator"] if external else ["HTD-Refine", "Stance\ncorrection"]
+    heads = ["Body", "Refinement", "Simulator"] if external else ["HTD-Refine", "Sway\ncorrection"]
     i = len(heads)
     spans = [
         (i + j * 2, i + j * 2 + 2, f"{label} ({int(groups.loc[REF, g].entries)})")
-        for j, (g, label) in enumerate([("all", "All"), ("moving", "Moving"), ("standing", "Standing")])
+        for j, (g, label) in enumerate([("all", "All"), ("moving", "Other tests"), ("standing", "Sway")])
     ]
     title = "01_replacements" if external else "03_factorial_ablation"
     table(
@@ -154,7 +154,7 @@ def paired_plot(panel):
         wspace=0.135,
     )
     for ax, metric, title, color in zip(
-        axes, ("rho", "r"), ("Feature rank agreement (ρ)", "Trunk and head acceleration (r)"), (TEAL, BLUE)
+        axes, ("rho", "r"), ("Ranking accuracy (ρ)", "Trunk and head acceleration (r)"), (TEAL, BLUE)
     ):
         frame = s.xs(metric, level="metric").loc[methods]
         pos = np.arange(len(frame))
@@ -211,12 +211,12 @@ def stance_tables():
             v = tasks.loc[m, "acc", "trunk", "sway", band]
             row.extend([fmt(v.r), fmt(v.ratio, 2)])
         rows.append(highlight(row, m))
-    spans = [(1, 3, "Standing features")] + [
+    spans = [(1, 3, "Sway measures")] + [
         (3 + 2 * j, 5 + 2 * j, label + " Hz") for j, label in enumerate(("0.1–1", "1–3", "3–6"))
     ]
     table(
         FIG / "05_standing_mechanisms",
-        ["Stance variant", "ρ", "ICC"] + ["Acc. r", "RMS ratio"] * 3,
+        ["Sway correction", "ρ", "ICC"] + ["Acc. r", "RMS ratio"] * 3,
         rows,
         spans=spans,
         breaks=[1, 2, 4, 6, 8],
@@ -239,9 +239,9 @@ def stance_tables():
         rows.append(highlight(row, m))
     table(
         FIG / "06_gate_sensitivity",
-        ["Rule", "Standing", "Moving", "ρ", "ICC", "ρ", "ICC", "Standing acc. r\n1–3 Hz"],
+        ["Rule", "Sway", "Other tests", "ρ", "ICC", "ρ", "ICC", "Sway acc. r\n1–3 Hz"],
         rows,
-        spans=[(1, 3, "Activated clips"), (3, 5, "Standing"), (5, 7, "Moving")],
+        spans=[(1, 3, "Activated clips"), (3, 5, "Sway"), (5, 7, "Other tests")],
         breaks=[1, 3, 5, 7],
         pad=8,
         row=23,
@@ -250,27 +250,38 @@ def stance_tables():
 
 def component_effects():
     """The two additions conditional on the other component being present."""
-    tasks = list(labels.TASK)
+    tasks = {
+        "walk": "Walking",
+        "tug": "TUG",
+        "sit_to_stand": "Chair rises",
+        "turn_360": "360° turn",
+        "sway": "Sway",
+    }
     features = lookup("ablation", "tasks", "task", "method")
     acc = lookup("ablation", "trunk_task_contrasts", "task", "signal", "band", "first", "second")
-    fig = canvas(783, 268)
+    fig = canvas(708, 198)
     axes = fig.subplots(1, 3, sharey=True)
-    fig.subplots_adjust(left=0.159, right=0.98, top=0.80, bottom=0.176, wspace=0.128)
+    fig.subplots_adjust(left=0.106, right=0.982, top=0.887, bottom=0.18, wspace=0.133)
     specs = [
-        ("gv_q", TEAL, "o", "Add HTD-Refine", -0.135),
-        ("htdref", BLUE, "s", "Add stance correction", 0.135),
+        ("gv_q", TEAL, "o", "HTD-Refine", -0.16),
+        ("htdref", BLUE, "s", "Sway correction", 0.16),
     ]
     handles = [
         Line2D([], [], color=c, marker=marker, markersize=7, label=label, lw=1.8)
         for _, c, marker, label, _ in specs
     ]
-    fig.legend(handles=handles, ncol=2, loc="upper center", borderaxespad=0)
+    fig.legend(
+        handles=handles, ncol=2, loc="lower center", borderaxespad=0,
+        handlelength=1.8, handletextpad=0.6, borderpad=0.15,
+    )
     for ax, metric, title in zip(
-        axes, ("rho", "icc", "r"), ("Feature ρ", "Feature ICC", "Acceleration r, 1–3 Hz")
+        axes,
+        ("rho", "icc", "r"),
+        ("Ranking accuracy (Δρ)", "Accuracy of values (ΔICC)", "Acceleration (Δr, 1–3 Hz)"),
     ):
-        ax.set_title(title, fontsize=14.5, weight="bold", pad=8)
-        ax.set_yticks(np.arange(5), list(labels.TASK.values()), color=INK, fontsize=14)
-        ax.set_ylim(4.5, -0.5)
+        ax.set_title(title, fontsize=15, weight="bold", pad=6)
+        ax.set_yticks(np.arange(len(tasks)), list(tasks.values()), color=INK, fontsize=14)
+        ax.set_ylim(len(tasks) - 0.56, -0.44)
         ax.set_axisbelow(True)
         ax.set_xticks([-0.1, 0, 0.1, 0.2, 0.3, 0.4, 0.5], ["−0.1", "0", "0.1", "0.2", "0.3", "0.4", "0.5"])
         ax.set_xlim(-0.12, 0.52)
@@ -293,11 +304,6 @@ def component_effects():
                 ax.scatter(
                     point, y, color=c, marker=marker, s=46, edgecolor="white", linewidth=0.65, zorder=3
                 )
-    fig.supxlabel(
-        "Full pipeline minus pipeline without the indicated component, paired 95% intervals",
-        fontsize=14,
-        y=0.012,
-    )
     save(fig, FIG / "08_effects_by_task", tight=True)
 
 
