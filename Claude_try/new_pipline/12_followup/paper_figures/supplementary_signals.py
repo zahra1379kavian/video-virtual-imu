@@ -46,7 +46,7 @@ def examples():
         count = min(length, int(SECONDS[task] * fs))
         start = (length - count) // 2
         segment = {k: x[start:start + count] for k, x in traces.items()}
-        print(f"{title}: {length/fs:.2f} s, GVHMR {correlations['gv']:.4f}, "
+        print(f"{title}: {length/fs:.2f} s, Baseline {correlations['gv']:.4f}, "
               f"MobiVIMU {correlations[MODEL]:.4f}")
         yield title, np.arange(count) / fs, segment, correlations
 
@@ -90,7 +90,7 @@ def main():
     fig.supylabel("Lumbar acceleration (m/s²)", x=(left - 2 * DPI / 72) / fig.bbox.width,
                   y=.575, ha="right", fontsize=15)
     keys = [Line2D([], [], color=color, lw=2) for color in (WORN, BLUE, TEAL)]
-    fig.legend(keys, ["Worn IMU", "GVHMR", "MobiVIMU"], ncol=3, loc="lower center",
+    fig.legend(keys, ["Worn IMU", "Baseline", "MobiVIMU"], ncol=3, loc="lower center",
                bbox_to_anchor=(.5, .049), columnspacing=2.7, handlelength=1.9,
                handletextpad=.65, borderaxespad=0, borderpad=0)
     save(fig, SUPP / "02_waveforms" / "figS1_lumbar_acceleration", tight=True)
