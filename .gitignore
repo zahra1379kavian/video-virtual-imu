@@ -32,3 +32,6 @@ results/problem2/figures
 good_results
 bad_results
 WearGait
+
+# Local study writing skill
+/.agents/skills/virtual-imu-terminology/
