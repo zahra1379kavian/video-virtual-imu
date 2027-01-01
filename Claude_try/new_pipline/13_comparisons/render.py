@@ -277,9 +277,9 @@ def component_effects():
     for ax, metric, title in zip(
         axes,
         ("rho", "icc", "r"),
-        ("Ranking accuracy (Δρ)", "Accuracy of values (ΔICC)", "Acceleration (Δr, 1–3 Hz)"),
+        ("Ranking accuracy (Δρ)", "Accuracy of mobility measures (ΔICC)", "Acceleration (Δr, 1–3 Hz)"),
     ):
-        ax.set_title(title, fontsize=15, weight="bold", pad=6)
+        ax.set_title(title, fontsize=14.5, weight="bold", pad=6)
         ax.set_yticks(np.arange(len(tasks)), list(tasks.values()), color=INK, fontsize=14)
         ax.set_ylim(len(tasks) - 0.56, -0.44)
         ax.set_axisbelow(True)
